@@ -1,5 +1,5 @@
 // Bewaart de app op de telefoon, zodat hij ook zonder internet opent. Voordrachten blijven streamen.
-const V = 'islam-app-23d5f54f01';
+const V = 'islam-app-e18099e09b';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2',
   'fonts/amiri-quran-arabic-400-normal.woff2', 'data/quran-ar.json', 'data/quran-nl.json'];
