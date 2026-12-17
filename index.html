@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islam-app (werktitel)</title>
-<meta name="claude:search" content="Werkend prototype van een Nederlandstalige islam-app: gebedstijden voor Amsterdam met aftelling, de Koran met tajweed-kleuren, Nederlandse en Engelse vertaling en drie reciteurs, dua's met wat ze opleveren volgens de sunnah, een klikbare islamitische kalender, qibla en tasbih. Rustige lichte stijl met donkergroen, vergelijkbaar met Pillars, Sadiq en Muslim Pro.">
+<meta name="claude:search" content="Nederlandstalige islam-app: gebedstijden van Moskee El Oumma in Amsterdam met iqama en een weergave van waar je bent in de dag, de Koran met tajweed, djoez- en hizb-navigatie, vertaling en reciteurs, dua's met wat ze opleveren en de graad van de hadith, een klikbare islamitische kalender, een qibla-kompas en een tasbih.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -52,16 +52,26 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .top .pl{display:block;color:var(--muted);font-size:14px}
 .hpill{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:6px 14px;border-radius:999px;background:var(--tint);color:var(--accent);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
 .hpill svg{width:17px;height:17px}
-.hero{background:var(--hero);color:var(--hero-ink);border-radius:26px;padding:18px 20px 10px}
+.hero{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);border-radius:26px;padding:18px 20px 8px;transition:background .6s}
+.hero.t-dawn{background:radial-gradient(130% 55% at 12% 100%,rgba(229,184,95,.22),transparent 62%),linear-gradient(180deg,#0f3d3b,#124a3c)}
+.hero.t-dusk{background:radial-gradient(130% 55% at 88% 100%,rgba(229,184,95,.26),transparent 62%),#0f4c3a}
+.hero.t-night{background:linear-gradient(180deg,#09271f,#0d3529)}
 .hero .r1{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .hero .r1 span:first-child{font-size:15px;font-weight:600;opacity:.82}
 .hero .r1 [lang=ar]{font-size:26px;line-height:1.2}
-.hero .nm{font:700 28px/1.15 var(--ui);letter-spacing:-.01em}
-.hero .big{font:700 clamp(76px,23vw,116px)/.98 var(--ui);letter-spacing:-.04em;font-variant-numeric:tabular-nums lining-nums;margin:4px 0 8px}
-.hero .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:16px}
-.hero .meta span:last-child{opacity:.85}
-.band{display:block;width:100%;height:64px;margin-top:8px}
-.band text{font:600 11.5px var(--ui);fill:currentColor}
+.hero .nm{font:700 clamp(40px,12vw,54px)/1.02 var(--ui);letter-spacing:-.025em;margin:2px 0 6px}
+.hero .left{font:600 21px/1.25 var(--ui);font-variant-numeric:tabular-nums}
+.hero .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:15.5px;margin-top:2px}
+.hero .meta span{opacity:.88}
+.hero .meta b{font-weight:700;opacity:1}
+.arc{display:block;width:100%;height:150px;margin-top:4px}
+.arc text{font:600 11.5px var(--ui);fill:currentColor}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick a{display:grid;justify-items:center;align-content:start;gap:4px;padding:10px 2px 8px;border-radius:18px;background:var(--surface);text-decoration:none;color:var(--ink);text-align:center;min-height:86px}
+.quick .ic{width:40px;height:40px;border-radius:13px;background:var(--tint);color:var(--accent);display:grid;place-items:center}
+.quick .ic svg{width:23px;height:23px}
+.quick b{font-size:14px;font-weight:700;line-height:1.2}
+.quick small{font-size:12px;color:var(--muted);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .times{list-style:none;margin:14px 0 0;padding:0}
 .times li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;min-height:56px}
 .times li+li{background:linear-gradient(var(--line),var(--line)) 12px 0/calc(100% - 24px) 1px no-repeat}
@@ -77,34 +87,34 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .times li.sun b,.times li.sun .t{font-weight:600;color:var(--muted)}
 .times li.next .t{color:var(--accent)}
 .src{font-size:13.5px;color:var(--muted);margin:6px 12px 0}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
-.tile{display:grid;align-content:start;gap:2px;min-height:118px;padding:14px;border-radius:20px;background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .12s}
-.tile:active{transform:scale(.98)}
-.tile .ic{width:42px;height:42px;border-radius:13px;background:var(--tint);color:var(--accent);display:grid;place-items:center;margin-bottom:10px}
-.tile .ic svg{width:23px;height:23px}
-.tile b{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.tiles{display:grid;gap:8px;margin-top:18px}
+.tile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px;min-height:64px;padding:12px 14px;border-radius:18px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.tile .ic{width:40px;height:40px;border-radius:13px;background:var(--tint);color:var(--accent);display:grid;place-items:center}
+.tile .ic svg{width:22px;height:22px}
+.tile b{display:block;font-size:16px;font-weight:700;line-height:1.25}
 .tile .s{display:block;font-size:13.5px;color:var(--muted);line-height:1.35}
-.tile.wide{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;align-content:center;column-gap:14px;min-height:0}
-.tile.wide .ic{margin:0}
-.tile.wide [lang=ar]{font-size:28px;line-height:1.4;color:var(--accent)}
-.tile.slim{min-height:64px}
+.tile>svg{width:20px;height:20px;color:var(--muted)}
+.extra{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 12px 0;font-size:14px;color:var(--muted)}
+.extra b{color:var(--ink);font-weight:600}
 </style>
-<section id="v-vandaag" class="view" aria-labelledby="nxLbl">
+<section id="v-vandaag" class="view" aria-label="Vandaag">
   <header class="top">
     <div><b id="gDate"></b><span class="pl" id="placeName">Amsterdam</span></div>
     <a class="hpill" href="#kalender" id="hPill" aria-label="Islamitische kalender openen"><span id="hDate"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a>
   </header>
-  <div class="hero">
-    <div class="r1"><span id="nxLbl">Volgend gebed</span><span lang="ar" id="nxAr"></span></div>
-    <div class="nm" id="nxName">&nbsp;</div>
-    <div class="big" id="nxTime">--:--</div>
-    <div class="meta"><span id="nxCount"></span><span id="nxIqama"></span></div>
-    <svg class="band" id="band" role="img" aria-label="De dag van middernacht tot middernacht met de gebedstijden"></svg>
+  <div class="hero" id="hero">
+    <div class="r1"><span id="nwLbl">Nu</span><span lang="ar" id="nwAr"></span></div>
+    <div class="nm" id="nwName">&nbsp;</div>
+    <div class="left" id="nwLeft"></div>
+    <div class="meta"><span id="nwTo"></span><span id="nwIq"></span></div>
+    <svg class="arc" id="arc" role="img"></svg>
   </div>
+  <nav class="quick" id="quick" aria-label="Snel naar"></nav>
   <ol class="times" id="times"></ol>
+  <p class="extra" id="extra"></p>
   <p class="src" id="srcNote"></p>
   <p class="note" id="dayNote" style="margin:6px 12px 0"></p>
-  <nav class="tiles" id="tiles" aria-label="Onderdelen"></nav>
+  <nav class="tiles" id="tiles" aria-label="Meer voor vandaag"></nav>
 </section>
 
 <style>
@@ -115,6 +125,19 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .recrow{display:flex;align-items:center;gap:10px;margin:12px 0 0}.recrow>span{font-weight:600;font-size:15px;white-space:nowrap}
 .recsel{flex:1;min-width:0;min-height:44px;padding:8px 36px 8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;color:inherit;font:inherit;font-size:15.5px;-webkit-appearance:none;appearance:none}
 .filters{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:12px 0 0;border-radius:999px;background:var(--surface)}
+.seg2 button{min-height:42px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px}
+.seg2 button[aria-selected=true]{background:var(--accent);color:var(--on-accent)}
+.surahs .hz{display:flex;gap:8px;padding:0 0 12px 56px;border-bottom:1px solid var(--line);margin-top:-4px}
+.surahs li.j>a{border-bottom:0}
+.surahs .hz a{display:inline-flex;align-items:center;min-height:34px;padding:4px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:600;text-decoration:none;grid-template-columns:none}
+.qm,.pg{scroll-margin-top:64px}
+.qm{display:flex;align-items:center;gap:8px;margin:14px 0 2px;color:var(--accent);font-weight:700;font-size:14px}
+.qm::after{content:"";flex:1;height:1px;background:var(--line)}
+.qm .rub{font-family:var(--ar);font-size:22px;line-height:1;font-weight:400;position:relative;top:-4px}
+.qm.jz{font-size:15.5px}
+.pg{display:flex;align-items:center;gap:10px;margin:10px 0 0;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.pg::before,.pg::after{content:"";flex:1;height:1px;background:var(--line)}
 .chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;gap:6px}
 .chip svg{width:17px;height:17px}
 .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -124,6 +147,7 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .surahs .t b{display:block;font-weight:700;line-height:1.25}
 .surahs .t span{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);line-height:1.35}
 .surahs .t svg{width:15px;height:15px;color:var(--accent);flex:none}
+.surahs .t b .now{font-size:12px;font-weight:700;color:var(--accent);margin-left:6px}
 .surahs [lang=ar]{font-size:23px;line-height:1.3}
 .rbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;margin:0 -16px;padding:calc(env(safe-area-inset-top) + 6px) 16px 6px;background:var(--bg);border-bottom:1px solid var(--line)}
 .rbar .ttl{flex:1;text-align:center;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -134,7 +158,7 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .rnote{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:var(--surface);font-size:14px;color:var(--muted);text-align:center}
 .rnote .btn{margin:8px 4px 0;color:var(--ink)}
 .basm{text-align:center;font-size:calc(var(--ars) * .95);line-height:2;margin:12px 0 6px;padding:4px 8px;border-radius:16px}
-.ayah{padding:12px 10px 14px;margin:0 -10px;border-bottom:1px solid var(--line);border-radius:0;transition:background .2s}
+.ayah{scroll-margin-top:64px;padding:12px 10px 14px;margin:0 -10px;border-bottom:1px solid var(--line);border-radius:0;transition:background .2s}
 .ayah .at{display:flex;align-items:center;gap:4px}
 .ayah .vn{min-width:34px;height:30px;padding:0 8px;border-radius:999px;background:var(--tint);color:var(--accent);display:inline-grid;place-items:center;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
 .ayah .sp{flex:1}
@@ -157,6 +181,7 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
     <h1 id="kTitle">Koran</h1>
     <input class="search" id="qSearch" type="search" placeholder="Zoek op naam of nummer" aria-label="Zoek een soera" autocomplete="off">
     <label class="recrow"><span>Reciteur</span><select class="recsel" id="kRec"></select></label>
+    <div class="seg2" role="tablist" aria-label="Indeling"><button role="tab" data-ix="s" aria-selected="true">Soera's</button><button role="tab" data-ix="j" aria-selected="false">Djoez en hizb</button></div>
     <div class="filters"><button class="chip" id="qAudioOnly" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>Met voordracht</button><button class="chip" id="qMarks" aria-pressed="false">Bladwijzers</button></div>
     <button class="resume" id="qResume" hidden></button>
     <ul class="surahs" id="surahs"></ul>
@@ -195,6 +220,9 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .sunnah p{margin:0 0 8px}.sunnah p:last-child{margin:0}
 .sunnah b{display:block;font-size:13.5px;color:var(--accent)}
 .sunnah .src{margin:0;font-size:13.5px}
+.sunnah .src a{color:var(--accent);font-weight:600}
+.grade{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.5;background:var(--tint);color:var(--accent)}
+.grade.g-daif{background:light-dark(#fbefd9,#3a2f17);color:light-dark(#8a5a00,#f0c36a)}
 .counter{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .counter .tap{min-height:48px;min-width:150px;padding:10px 18px;border-radius:999px;border:2px solid var(--accent);background:transparent;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
 .counter .tap.done{background:var(--accent);color:var(--on-accent)}
@@ -219,7 +247,7 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
     <label><input type="checkbox" id="tSun"> Wat het oplevert</label>
   </div>
   <div id="duaList" role="tabpanel"></div>
-  <p class="note">Arabische tekst uit Hisn al-Muslim (Sa'id al-Qahtani); Koranverzen uit het King Fahd-complex. Transliteratie, vertaling en de teksten over wat een dua oplevert zijn een conceptversie die nog door een imam of geleerde moet worden nagekeken. Hadithnummers volgen de gangbare nummering (sunnah.com).</p>
+  <p class="note">Arabische tekst uit Hisn al-Muslim (Sa'id al-Qahtani); Koranverzen uit het King Fahd-complex. Transliteratie, vertaling en de teksten over wat een dua oplevert zijn een conceptversie die nog door een imam of geleerde moet worden nagekeken. Hadithnummers volgen de gangbare nummering (sunnah.com). Sahih betekent betrouwbaar overgeleverd, hasan goed en da'if zwak.</p>
 </section>
 
 <style>
@@ -274,18 +302,22 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .qdeg{text-align:center;margin:8px 0 0}
 .qdeg b{display:block;font:700 64px/1 var(--ui);font-variant-numeric:tabular-nums}
 .qdeg span{font-size:18px;color:var(--muted)}
+.qstat{text-align:center;font-weight:700;margin:10px 0 0;min-height:1.5em}
+.qstat.ok{color:var(--accent)}
 .howto{margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--surface)}
 .howto p{margin:0 0 8px}.howto p:last-child{margin:0}
 </style>
 <section id="v-qibla" class="view" hidden aria-labelledby="qbTitle">
-  <div class="subh"><a class="back" href="#vandaag" aria-label="Terug naar Vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="qbTitle">Qibla</h1></div>
+  <div class="subh"><a class="back" href="#meer" aria-label="Terug naar Meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="qbTitle">Qibla</h1></div>
   <svg class="compass" id="compass" viewBox="0 0 300 300" role="img" aria-label="Kompasroos met de richting van de qibla"></svg>
   <p class="qdeg"><b id="qDeg">--°</b><span id="qDir"></span></p>
+  <p class="qstat" id="qStat" aria-live="polite"></p>
   <p class="note" id="qFrom" style="text-align:center"></p>
   <div class="howto">
     <p><b>Zo vind je de richting</b></p>
     <p id="qHow"></p>
-    <p class="note">In deze webversie mag de pagina het kompas van je telefoon niet gebruiken. In de app-versie draait de naald mee.</p>
+    <p class="note" id="qLive"></p>
+    <button class="btn primary" id="qStart" hidden>Kompas aanzetten</button>
   </div>
 </section>
 
@@ -299,7 +331,7 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .trow{display:flex;justify-content:center;gap:10px;margin-top:6px}
 </style>
 <section id="v-tasbih" class="view" hidden aria-labelledby="tbTitle">
-  <div class="subh"><a class="back" href="#vandaag" aria-label="Terug naar Vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="tbTitle">Tasbih</h1></div>
+  <div class="subh"><a class="back" href="#meer" aria-label="Terug naar Meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="tbTitle">Tasbih</h1></div>
   <div class="tchips" id="tbChips"></div>
   <button class="tapbig" id="tbTap" aria-live="polite"></button>
   <div class="trow"><button class="btn" id="tbReset">Opnieuw beginnen</button></div>
@@ -317,10 +349,18 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .scroll{overflow-x:auto}
 </style>
 <section id="v-rooster" class="view" hidden aria-labelledby="rsTitle">
-  <div class="subh"><a class="back" href="#vandaag" aria-label="Terug naar Vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="rsTitle">Gebedstijden</h1></div>
+  <div class="subh"><a class="back" href="#meer" aria-label="Terug naar Meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="rsTitle">Gebedstijden</h1></div>
   <div class="mnav"><button class="icon-btn" id="mPrev" aria-label="Vorige maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b id="mTitle"></b><button class="icon-btn" id="mNext" aria-label="Volgende maand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
   <div class="scroll"><table class="mt"><thead><tr><th>Dag</th><th>Fajr</th><th>Zon</th><th>Dhuhr</th><th>Asr</th><th>Maghr.</th><th>Isha</th></tr></thead><tbody id="mBody"></tbody></table></div>
   <p class="note" id="mNote"></p>
+</section>
+
+<style>
+.mlist{display:grid;gap:8px;margin-top:4px}
+</style>
+<section id="v-meer" class="view" hidden aria-labelledby="meerTitle">
+  <h1 id="meerTitle">Meer</h1>
+  <nav class="mlist tiles" id="mlist" aria-label="Meer onderdelen" style="margin-top:0"></nav>
 </section>
 
 <style>
@@ -343,12 +383,18 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .switch input::before{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
 .switch input:checked{background:var(--accent)}
 .switch input:checked::before{transform:translateX(20px)}
+details.more{margin:12px 0;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+details.more summary{min-height:48px;padding:12px 14px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
+details.more[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+details.more>:not(summary){margin:0 14px 14px}
 .links{padding-left:18px;margin:6px 0}
 .links li{margin:6px 0}
 .links a{color:var(--accent)}
 </style>
 <section id="v-instellingen" class="view" hidden aria-labelledby="sTitle">
-  <h1 id="sTitle">Instellingen</h1>
+  <div class="subh"><a class="back" href="#meer" aria-label="Terug naar Meer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></a><h1 id="sTitle">Instellingen</h1></div>
   <fieldset class="set">
     <legend>Gebedstijden</legend>
     <div class="choice" id="srcChoice">
@@ -367,13 +413,13 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
       </div>
     </div>
     <label class="switch" id="iqRow"><span><b>Iqama-tijden tonen</b><br><span class="note">Zoals de moskee ze in december 2026 aanhoudt.</span></span><input type="checkbox" role="switch" id="iqama"></label>
-    <div class="field"><span>Minuten bijstellen per tijd</span><div class="adj" id="adj"></div></div>
+    <details class="more"><summary>Minuten bijstellen per tijd</summary><div class="adj" id="adj"></div></details>
   </fieldset>
   <fieldset class="set">
     <legend>Koran</legend>
     <div class="field"><span>Arabisch schrift</span><div class="choice" id="scriptChoice"></div></div>
     <div class="field"><span>Vertaling</span><div class="choice" id="transChoice"></div></div>
-    <div class="field"><span>Reciteur</span><div id="recChoice"></div></div>
+    <label class="field"><span>Reciteur</span><select class="recsel" id="sRec"></select></label>
     <label class="switch"><span><b>Meescrollen tijdens afspelen</b></span><input type="checkbox" role="switch" id="follow"></label>
     <label class="switch"><span><b>Doorgaan met de volgende soera</b><br><span class="note">Na het einde van een soera speelt de volgende vanzelf.</span></span><input type="checkbox" role="switch" id="cont"></label>
   </fieldset>
@@ -387,7 +433,7 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
   </fieldset>
   <div class="set">
     <h2>Meldingen en adhan</h2>
-    <p class="note" style="margin-top:0">Een webpagina kan niet betrouwbaar een melding geven op het gebedstijdstip. Dat komt in de app-versie voor iPhone en Android, met keuze uit adhan-stemmen.</p>
+    <p class="note" style="margin-top:0">Een webpagina kan op de telefoon geen betrouwbare melding geven op het gebedstijdstip. Meldingen via een aparte Google Agenda met de tijden van El Oumma komen in de volgende versie.</p>
   </div>
   <div class="set">
     <h2>Privacy</h2>
@@ -396,7 +442,8 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
   </div>
   <div class="set">
     <h2>Over deze app</h2>
-    <p class="note" style="margin-top:0">Werkend prototype. De app heeft nog geen naam.</p>
+    <p class="note" style="margin-top:0">Versie van 17 december 2026.</p>
+    <details class="more"><summary>Bronnen en licenties</summary>
     <ul class="links note">
       <li>Gebedstijden: rooster van Moskee El Oumma (Amsterdam) via <a href="https://mawaqit.net/nl/eloumma-amsterdam" target="_blank" rel="noopener">Mawaqit</a>, overgenomen van <a href="https://waqti.nl/moskee/eloumma-amsterdam" target="_blank" rel="noopener">waqti.nl</a> en het gelijke jaarrooster op <a href="https://www.euromoslim.org/gebedstijden/" target="_blank" rel="noopener">euromoslim.org</a>. Gecontroleerd tegen heel december 2026. In het bronrooster lopen 3 tot en met 30 augustus één dag voor (ongeveer 2 minuten verschil). Mawaqit staat geen commercieel gebruik toe: vraag de moskee om toestemming voor je de app openbaar maakt.</li>
       <li>Zonsopkomst, qibla en zelf berekende tijden: <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener">Adhan</a> (MIT-licentie).</li>
@@ -404,7 +451,9 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
       <li>Voordrachten: per vers gestreamd van <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a>.</li>
       <li>Dua's: Hisn al-Muslim, via <a href="https://github.com/osamayy/azkar-db" target="_blank" rel="noopener">azkar-db</a>. Hadithverwijzingen volgens de nummering van <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a>.</li>
       <li>Lettertypen: Amiri Quran en Figtree (SIL Open Font License).</li>
+      <li>Djoez, hizb en pagina's: indeling van het Medina-mushaf volgens <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>.</li>
     </ul>
+    </details>
   </div>
 </section>
 
@@ -413,9 +462,12 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 .tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.tabs a{display:grid;justify-items:center;gap:2px;min-height:54px;padding:6px 2px;color:var(--muted);font-size:12.5px;font-weight:600;text-decoration:none;border-radius:14px}
+.tabs a{display:grid;justify-items:center;gap:3px;min-height:56px;padding:4px 2px;color:var(--muted);font-size:12.5px;font-weight:600;text-decoration:none;border-radius:14px}
+.tabs .ib{display:grid;place-items:center;width:58px;height:30px;border-radius:999px;transition:background .15s}
 .tabs svg{width:24px;height:24px}
 .tabs a[aria-current=page]{color:var(--accent)}
+.tabs a[aria-current=page] .ib{background:var(--tint)}
+.tabs a[aria-current=page] .f{fill:currentColor;fill-opacity:.22}
 .player{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));z-index:6;padding:0 10px 6px}
 .player .card{max-width:620px;margin:0 auto;background:var(--hero);color:var(--hero-ink);border-radius:22px;padding:10px 12px 6px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .pl-top{display:flex;align-items:center;gap:10px}
@@ -438,11 +490,11 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 .sheet h3{font:700 16px/1.3 var(--ui);margin:16px 0 8px}
 </style>
 <nav class="tabs" aria-label="Hoofdmenu"><div>
-  <a href="#vandaag" data-tab="vandaag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg>Vandaag</a>
-  <a href="#koran" data-tab="koran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg>Koran</a>
-  <a href="#duas" data-tab="duas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><path d="M12 19.5v2.5"/></svg>Dua's</a>
-  <a href="#kalender" data-tab="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.2 13.2a2.6 2.6 0 1 0 .9 4 2.1 2.1 0 1 1-.9-4z"/></svg>Kalender</a>
-  <a href="#instellingen" data-tab="instellingen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Instellingen</a>
+  <a href="#vandaag" data-tab="vandaag"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M5.5 16.5a6.5 6.5 0 0 1 13 0z"/><path d="M2.5 16.5h19M12 4v2.4M4.9 7.4l1.7 1.7M19.1 7.4l-1.7 1.7M7.5 20h9"/></svg></span>Vandaag</a>
+  <a href="#koran" data-tab="koran"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 6.6C9.6 5 6.6 4.6 3.5 5.1v10.7c3.1-.5 6.1-.1 8.5 1.5 2.4-1.6 5.4-2 8.5-1.5V5.1c-3.1-.5-6.1-.1-8.5 1.5z"/><path d="M12 6.6v10.7M7.5 21l4.5-3.7 4.5 3.7"/></svg></span>Koran</a>
+  <a href="#duas" data-tab="duas"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M10.8 20.5V8.4a1.9 1.9 0 0 0-3.8 0v6l-1.4-1.6a1.3 1.3 0 0 0-2 1.6l2.6 4.2a4 4 0 0 0 3.4 1.9z"/><path class="f" d="M13.2 20.5V8.4a1.9 1.9 0 0 1 3.8 0v6l1.4-1.6a1.3 1.3 0 0 1 2 1.6l-2.6 4.2a4 4 0 0 1-3.4 1.9z"/></svg></span>Dua's</a>
+  <a href="#kalender" data-tab="kalender"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect class="f" x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.2 12.6a2.9 2.9 0 1 0 1 4.4 2.3 2.3 0 1 1-1-4.4z"/></svg></span>Kalender</a>
+  <a href="#meer" data-tab="meer"><span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path class="f" d="M12 2.4 14.81 5.21H18.79V9.19L21.6 12 18.79 14.81V18.79H14.81L12 21.6 9.19 18.79H5.21V14.81L2.4 12 5.21 9.19V5.21H9.19Z"/><circle cx="12" cy="12" r="2.2"/></svg></span>Meer</a>
 </div></nav>
 
 <div class="player" id="player" hidden>
@@ -473,7 +525,8 @@ h2{font:700 19px/1.25 var(--ui);margin:0}
 </script>
 <script>const META=[[1,"Al-Faatiha","الْفَاتِحَةِ","De Opening","M",7],[2,"Al-Baqara","البَقَرَةِ","De Koe","D",286],[3,"Aal-i-Imraan","اٰلِ عِمْرٰنَ","De Familie van 'Imraan","D",200],[4,"An-Nisaa","النِّسَآءِ","De Vrouwen","D",176],[5,"Al-Maaida","المَآئِدَةِ","De Tafel","D",120],[6,"Al-An'aam","الْاَنْعَامِ","Het Vee","M",165],[7,"Al-A'raaf","الْاَعْرَافِ","De Hoogten","M",206],[8,"Al-Anfaal","الْاَنْفَالِ","De Buit","D",75],[9,"At-Tawba","التَّوْبَةِ","Het Berouw","D",129],[10,"Yunus","يُوْنُسَ","Jonas","M",109],[11,"Hud","هُوْدٍ","Hoed","M",123],[12,"Yusuf","يُوسُفَ","Jozef","M",111],[13,"Ar-Ra'd","الرَّعْدِ","De Donder","D",43],[14,"Ibrahim","اِبْرَاهِيْمَ","Abraham","M",52],[15,"Al-Hijr","الْحِجْرِ","De Rotsachtige Vlakte","M",99],[16,"An-Nahl","النَّحْلِ","De Bij","M",128],[17,"Al-Israa","الإِسۡرَاءِ","De Nachtreis","M",111],[18,"Al-Kahf","الْكَهْفِ","De Grot","M",110],[19,"Maryam","مَرْيَمَ","Maria","M",98],[20,"Taa-Haa","طٰهٰ","Taa Haa","M",135],[21,"Al-Anbiyaa","الْاَنْۣبِيَآءِ","De Profeten","M",112],[22,"Al-Hajj","الْحَجِّ","De Bedevaart","D",78],[23,"Al-Muminoon","الْمُؤْمِنُوْنَ","De Gelovigen","M",118],[24,"An-Noor","النُّوْرِ","Het Licht","D",64],[25,"Al-Furqaan","الْفُرْقَانِ","De Onderscheiding","M",77],[26,"Ash-Shu'araa","الشُّعَرَآءِ","De Dichters","M",227],[27,"An-Naml","النَّمْلِ","De Mieren","M",93],[28,"Al-Qasas","الْقَصَصِ","Het Verhaal","M",88],[29,"Al-Ankaboot","الْعَنْكَبُوْتِ","De Spin","M",69],[30,"Ar-Room","الرُّوْمِ","De Romeinen","M",60],[31,"Luqman","لُقْمَانَ","Loeqmaan","M",34],[32,"As-Sajda","السَّجْدَةِ","De Neerknieling","M",30],[33,"Al-Ahzaab","الْاَحْزَابِ","De Bondgenoten","D",73],[34,"Saba","سَبَاٍ","Saba'","M",54],[35,"Faatir","فَاطِرٍ","De Schepper","M",45],[36,"Yaseen","يٰسٓ","Yaa Sien","M",83],[37,"As-Saaffaat","الصَّافَّاتِ","De in Rijen Opgestelden","M",182],[38,"Saad","صٓ","Saad","M",88],[39,"Az-Zumar","الزُّمَرِ","De Groepen","M",75],[40,"Ghafir","الْمُؤْمِنِ","De Vergevende","M",85],[41,"Fussilat","فُصِّلَتۡ","Duidelijk Uiteengezet","M",54],[42,"Ash-Shura","الشُّوْرٰي","Het Overleg","M",53],[43,"Az-Zukhruf","الزُّخْرُفِ","De Versiering","M",89],[44,"Ad-Dukhaan","الدُّخَانِ","De Rook","M",59],[45,"Al-Jaathiya","الْجَاثِيَةِ","De Knielende","M",37],[46,"Al-Ahqaf","الْاَحْقَافِ","De Zandduinen","M",35],[47,"Muhammad","مُحَمَّدٍ","Mohammed","D",38],[48,"Al-Fath","الْفَتْحِ","De Overwinning","D",29],[49,"Al-Hujuraat","الْحُجُراتِ","De Vertrekken","D",18],[50,"Qaaf","قٓ","Qaaf","M",45],[51,"Adh-Dhaariyat","الذَّارِياتِ","De Verstrooiende Winden","M",60],[52,"At-Tur","الطُّوْرِ","De Berg","M",49],[53,"An-Najm","النَّجْمِ","De Ster","M",62],[54,"Al-Qamar","الْقَمَرِ","De Maan","M",55],[55,"Ar-Rahmaan","الرَّحْمٰنِ","De Barmhartige","D",78],[56,"Al-Waaqia","الْوَاقِعَةِ","De Gebeurtenis","M",96],[57,"Al-Hadid","الْحَدِيْدِ","Het IJzer","D",29],[58,"Al-Mujaadila","الْمُجَادَلَةِ","Het Pleidooi","D",22],[59,"Al-Hashr","الْحَشْرِ","De Verzameling","D",24],[60,"Al-Mumtahana","الْمُمْتَحِنَةِ","De Beproefde","D",13],[61,"As-Saff","الصَّفِّ","De Rij","D",14],[62,"Al-Jumu'a","الْجُمُعَةِ","De Vrijdag","D",11],[63,"Al-Munaafiqoon","الْمُنَافِقُوْنَ","De Huichelaars","D",11],[64,"At-Taghaabun","التَّغَابُنِ","Het Wederzijds Verlies","D",18],[65,"At-Talaaq","الطَّلَاقِ","De Echtscheiding","D",12],[66,"At-Tahrim","التَّحْرِيْمِ","Het Verbod","D",12],[67,"Al-Mulk","الْمُلْكِ","Het Koninkrijk","M",30],[68,"Al-Qalam","الْقَلَمِ","De Pen","M",52],[69,"Al-Haaqqa","الْحَآقَّةِ","De Werkelijkheid","M",52],[70,"Al-Ma'aarij","الْمَعَارِجِ","De Opgangen","M",44],[71,"Nooh","نُوْحٍ","Noach","M",28],[72,"Al-Jinn","الْجِنِّ","De Djinn","M",28],[73,"Al-Muzzammil","الْمُزَّمِّلِ","De Omhulde","M",20],[74,"Al-Muddaththir","الْمُدَّثِّرِ","De Bedekte","M",56],[75,"Al-Qiyaama","الْقِيَامَةِ","De Opstanding","M",40],[76,"Al-Insaan","الدَّهْرِ","De Mens","D",31],[77,"Al-Mursalaat","الْمُرْسَلَاتِ","De Uitgezondenen","M",50],[78,"An-Naba","النَّبَاِ","Het Nieuws","M",40],[79,"An-Naazi'aat","النَّازِعَاتِ","De Wegrukkers","M",46],[80,"Abasa","عَبَسَ","Hij Fronste","M",42],[81,"At-Takwir","التَّكْوِيْرِ","Het Oprollen","M",29],[82,"Al-Infitaar","الْاِنْفِطَارِ","Het Splijten","M",19],[83,"Al-Mutaffifin","المُطَفِّفِيْنَ","De Bedriegers","M",36],[84,"Al-Inshiqaaq","الاِنْشِقَاقِ","Het Openbarsten","M",25],[85,"Al-Burooj","الْبُرُوْجِ","De Sterrenbeelden","M",22],[86,"At-Taariq","الطَّارِقِ","De Nachtelijke Bezoeker","M",17],[87,"Al-A'laa","الْاَعْلٰي","De Allerhoogste","M",19],[88,"Al-Ghaashiya","الْغَاشِيَةِ","De Overweldigende","M",26],[89,"Al-Fajr","الْفَجْرِ","De Dageraad","M",30],[90,"Al-Balad","الْبَلَدِ","De Stad","M",20],[91,"Ash-Shams","الشَّمْسِ","De Zon","M",15],[92,"Al-Lail","الَّيْلِ","De Nacht","M",21],[93,"Ad-Dhuhaa","الضُّحٰي","De Ochtend","M",11],[94,"Ash-Sharh","الشَّرْحِ","De Verruiming","M",8],[95,"At-Tin","التِّيْنِ","De Vijg","M",8],[96,"Al-Alaq","الْعَلَقِ","De Bloedklonter","M",19],[97,"Al-Qadr","الْقَدْرِ","De Waardigheid","M",5],[98,"Al-Bayyina","الْبَيِّنَةِ","Het Duidelijke Bewijs","D",8],[99,"Az-Zalzala","الزِّلْزَالِ","De Aardbeving","D",8],[100,"Al-Aadiyaat","العٰدِيٰتِ","De Snellopers","M",11],[101,"Al-Qaari'a","الْقَارِعَةِ","Het Rampzalige","M",11],[102,"At-Takaathur","التَّكَاثُرِ","De Wedijver","M",8],[103,"Al-Asr","الْعَصْرِ","De Tijd","M",3],[104,"Al-Humaza","الْهُمَزَةِ","De Lasteraar","M",9],[105,"Al-Fil","الْفِيْلِ","De Olifant","M",5],[106,"Quraish","قُرَيْشٍ","Qoeraisj","M",4],[107,"Al-Maa'un","الْمَاعُوْنِ","De Hulpvaardigheid","M",7],[108,"Al-Kawthar","الْكَوْثَرِ","De Overvloed","M",3],[109,"Al-Kaafiroon","الْكَافِرُوْنَ","De Ongelovigen","M",6],[110,"An-Nasr","النَّصْرِ","De Hulp","D",3],[111,"Al-Masad","المَسَدِ","De Palmvezel","M",5],[112,"Al-Ikhlaas","الْاِخْلَاصِ","De Oprechtheid","M",4],[113,"Al-Falaq","الْفَلَقِ","Het Ochtendgloren","M",5],[114,"An-Naas","النَّاسِ","De Mensen","M",6]];
 const OUMMA=[[1,1,416,766,863,1000,1107],[1,2,416,766,864,1001,1108],[1,3,416,766,865,1003,1109],[1,4,416,767,866,1004,1110],[1,5,416,767,867,1005,1111],[1,6,416,768,868,1006,1112],[1,7,415,768,869,1007,1113],[1,8,415,768,870,1009,1114],[1,9,415,769,871,1010,1115],[1,10,414,769,872,1012,1116],[1,11,414,770,873,1013,1117],[1,12,413,770,875,1014,1119],[1,13,413,770,876,1016,1120],[1,14,412,771,877,1017,1121],[1,15,412,771,879,1019,1123],[1,16,411,771,880,1021,1124],[1,17,410,772,881,1022,1125],[1,18,410,772,883,1024,1127],[1,19,409,772,884,1026,1128],[1,20,408,773,885,1027,1129],[1,21,407,773,887,1029,1131],[1,22,406,773,888,1031,1132],[1,23,405,773,890,1032,1134],[1,24,404,774,891,1034,1136],[1,25,403,774,892,1036,1137],[1,26,402,774,894,1038,1138],[1,27,401,774,895,1040,1140],[1,28,400,774,897,1041,1141],[1,29,399,775,898,1043,1143],[1,30,397,775,900,1045,1145],[1,31,396,775,901,1047,1146],[2,1,395,775,903,1049,1148],[2,2,394,775,904,1051,1149],[2,3,392,775,906,1053,1151],[2,4,391,776,907,1054,1153],[2,5,389,776,909,1056,1154],[2,6,388,776,910,1058,1156],[2,7,386,776,912,1060,1157],[2,8,385,776,913,1062,1159],[2,9,383,776,915,1064,1161],[2,10,382,776,916,1066,1162],[2,11,380,776,918,1068,1164],[2,12,379,776,919,1070,1166],[2,13,377,776,921,1072,1167],[2,14,375,776,922,1074,1169],[2,15,373,776,924,1075,1171],[2,16,372,776,925,1077,1172],[2,17,370,776,927,1079,1174],[2,18,368,776,928,1081,1176],[2,19,366,776,930,1083,1177],[2,20,364,776,931,1085,1179],[2,21,363,775,932,1087,1181],[2,22,361,775,934,1089,1182],[2,23,359,775,935,1091,1184],[2,24,357,775,937,1092,1186],[2,25,355,775,938,1094,1188],[2,26,353,775,939,1096,1189],[2,27,351,775,941,1098,1191],[2,28,349,774,942,1100,1193],[2,29,348,774,942,1100,1193],[3,1,347,774,943,1102,1194],[3,2,345,774,945,1103,1196],[3,3,342,774,946,1105,1198],[3,4,340,774,947,1107,1200],[3,5,338,774,948,1109,1201],[3,6,336,773,950,1111,1203],[3,7,334,773,951,1113,1205],[3,8,332,773,952,1114,1206],[3,9,329,773,953,1116,1208],[3,10,327,772,955,1118,1210],[3,11,325,772,956,1120,1212],[3,12,323,772,957,1122,1213],[3,13,320,772,958,1123,1215],[3,14,318,771,959,1125,1217],[3,15,316,771,960,1127,1219],[3,16,313,771,962,1129,1220],[3,17,311,770,963,1130,1222],[3,18,309,770,964,1132,1224],[3,19,306,770,965,1134,1226],[3,20,304,769,966,1136,1227],[3,21,301,769,967,1137,1229],[3,22,299,769,968,1139,1231],[3,23,296,769,969,1141,1233],[3,24,294,768,970,1143,1235],[3,25,292,768,971,1144,1236],[3,26,289,768,972,1146,1238],[3,27,287,768,973,1148,1240],[3,28,284,767,974,1149,1242],[3,29,282,767,975,1151,1244],[3,30,279,766,976,1153,1245],[3,31,277,766,977,1155,1247],[4,1,274,766,978,1156,1249],[4,2,272,765,979,1158,1251],[4,3,269,765,980,1160,1253],[4,4,267,765,981,1162,1255],[4,5,264,764,981,1163,1257],[4,6,262,764,982,1165,1259],[4,7,259,764,983,1167,1260],[4,8,257,764,984,1168,1262],[4,9,254,763,985,1170,1264],[4,10,251,763,986,1172,1266],[4,11,249,763,987,1174,1268],[4,12,246,762,987,1175,1270],[4,13,244,762,988,1177,1272],[4,14,241,762,989,1179,1274],[4,15,239,762,990,1181,1276],[4,16,236,761,991,1182,1278],[4,17,234,761,991,1184,1280],[4,18,231,761,992,1186,1282],[4,19,229,761,993,1187,1284],[4,20,226,760,994,1189,1286],[4,21,224,760,995,1191,1288],[4,22,221,760,995,1193,1290],[4,23,219,760,996,1194,1292],[4,24,216,759,997,1196,1294],[4,25,214,759,998,1198,1296],[4,26,211,759,998,1200,1298],[4,27,209,759,999,1201,1301],[4,28,206,759,1000,1203,1303],[4,29,204,759,1001,1205,1305],[4,30,202,759,1001,1206,1307],[5,1,199,759,1002,1208,1309],[5,2,197,759,1003,1210,1311],[5,3,194,758,1003,1212,1313],[5,4,192,758,1004,1213,1315],[5,5,190,758,1005,1215,1317],[5,6,187,758,1005,1217,1319],[5,7,185,758,1006,1218,1322],[5,8,183,758,1007,1220,1324],[5,9,181,758,1008,1222,1326],[5,10,178,758,1008,1223,1328],[5,11,176,758,1009,1225,1330],[5,12,174,758,1010,1227,1332],[5,13,172,758,1010,1228,1334],[5,14,170,758,1011,1230,1336],[5,15,168,758,1011,1231,1338],[5,16,166,758,1012,1233,1340],[5,17,164,758,1013,1235,1342],[5,18,162,758,1013,1236,1345],[5,19,160,758,1014,1238,1346],[5,20,158,758,1015,1239,1348],[5,21,156,758,1015,1241,1350],[5,22,154,758,1016,1242,1352],[5,23,152,759,1016,1244,1354],[5,24,150,759,1017,1245,1356],[5,25,149,759,1017,1246,1358],[5,26,147,759,1018,1248,1360],[5,27,145,759,1019,1249,1361],[5,28,144,759,1019,1250,1363],[5,29,142,759,1020,1252,1365],[5,30,141,759,1021,1253,1366],[5,31,139,760,1021,1254,1368],[6,1,138,760,1022,1255,1370],[6,2,137,760,1022,1256,1371],[6,3,135,760,1023,1257,1373],[6,4,134,760,1023,1259,1374],[6,5,133,760,1023,1260,1376],[6,6,132,761,1024,1261,1377],[6,7,131,761,1024,1261,1378],[6,8,130,761,1025,1262,1379],[6,9,129,761,1025,1263,1380],[6,10,129,761,1025,1264,1381],[6,11,128,762,1026,1265,1382],[6,12,127,762,1026,1265,1383],[6,13,127,762,1026,1266,1384],[6,14,126,762,1027,1267,1385],[6,15,126,763,1027,1267,1386],[6,16,126,763,1027,1268,1386],[6,17,126,763,1028,1268,1387],[6,18,125,763,1028,1269,1387],[6,19,125,763,1028,1269,1388],[6,20,126,763,1028,1269,1388],[6,21,126,764,1028,1269,1388],[6,22,126,764,1029,1270,1388],[6,23,126,764,1029,1270,1389],[6,24,127,764,1029,1270,1389],[6,25,127,764,1029,1270,1388],[6,26,128,765,1029,1270,1388],[6,27,128,765,1029,1270,1388],[6,28,129,765,1029,1269,1388],[6,29,130,765,1029,1269,1387],[6,30,131,765,1029,1269,1387],[7,1,132,766,1029,1269,1386],[7,2,133,766,1029,1268,1386],[7,3,134,766,1029,1268,1385],[7,4,135,766,1029,1267,1384],[7,5,137,766,1029,1267,1383],[7,6,138,766,1029,1266,1382],[7,7,139,766,1029,1266,1381],[7,8,141,767,1029,1265,1380],[7,9,142,767,1029,1264,1379],[7,10,144,767,1029,1263,1378],[7,11,145,767,1028,1262,1377],[7,12,147,767,1028,1262,1376],[7,13,149,767,1028,1261,1374],[7,14,150,767,1028,1260,1373],[7,15,152,767,1027,1259,1371],[7,16,154,768,1027,1258,1370],[7,17,156,768,1027,1256,1368],[7,18,157,768,1026,1255,1367],[7,19,159,768,1026,1254,1365],[7,20,161,768,1026,1253,1363],[7,21,163,768,1025,1252,1362],[7,22,165,768,1025,1250,1360],[7,23,167,768,1024,1249,1358],[7,24,169,768,1024,1247,1356],[7,25,171,768,1023,1246,1354],[7,26,173,768,1023,1245,1352],[7,27,175,768,1022,1243,1350],[7,28,177,768,1021,1241,1348],[7,29,179,768,1021,1240,1346],[7,30,181,768,1020,1238,1344],[7,31,184,768,1019,1237,1342],[8,1,186,768,1019,1235,1340],[8,2,188,768,1018,1233,1338],[8,3,192,768,1016,1230,1334],[8,4,194,768,1016,1228,1331],[8,5,196,767,1015,1226,1329],[8,6,198,767,1014,1224,1327],[8,7,200,767,1013,1223,1325],[8,8,203,767,1012,1221,1322],[8,9,205,767,1011,1219,1320],[8,10,207,767,1010,1217,1318],[8,11,209,767,1009,1215,1315],[8,12,211,767,1008,1213,1313],[8,13,213,766,1007,1211,1311],[8,14,215,766,1006,1209,1309],[8,15,217,766,1005,1207,1306],[8,16,219,766,1004,1205,1303],[8,17,221,766,1003,1203,1301],[8,18,224,765,1002,1201,1299],[8,19,226,765,1001,1198,1296],[8,20,228,765,1000,1196,1294],[8,21,230,765,998,1194,1291],[8,22,232,765,997,1192,1289],[8,23,234,764,996,1190,1286],[8,24,236,764,995,1188,1284],[8,25,238,764,993,1185,1281],[8,26,240,763,992,1183,1279],[8,27,242,763,991,1181,1276],[8,28,244,763,990,1179,1274],[8,29,246,763,988,1176,1271],[8,30,248,762,987,1174,1269],[8,31,248,762,987,1174,1269],[9,1,249,762,985,1172,1266],[9,2,251,762,984,1170,1264],[9,3,253,761,983,1167,1261],[9,4,255,761,981,1165,1259],[9,5,257,761,980,1163,1256],[9,6,259,760,978,1160,1254],[9,7,261,760,977,1158,1251],[9,8,263,760,975,1156,1249],[9,9,264,760,974,1153,1246],[9,10,266,760,972,1151,1244],[9,11,268,759,970,1149,1241],[9,12,270,758,969,1146,1239],[9,13,272,758,967,1144,1236],[9,14,273,758,966,1142,1234],[9,15,275,757,964,1139,1231],[9,16,277,757,962,1137,1229],[9,17,278,757,961,1134,1226],[9,18,280,756,959,1132,1224],[9,19,282,756,957,1130,1222],[9,20,284,755,956,1127,1219],[9,21,286,755,954,1125,1217],[9,22,287,755,952,1122,1214],[9,23,289,754,950,1120,1212],[9,24,291,754,949,1118,1209],[9,25,293,754,947,1115,1207],[9,26,294,753,945,1113,1205],[9,27,296,753,944,1110,1202],[9,28,297,752,942,1108,1200],[9,29,299,752,940,1106,1198],[9,30,301,752,938,1103,1195],[10,1,302,751,936,1101,1193],[10,2,304,751,935,1099,1191],[10,3,306,751,933,1096,1188],[10,4,307,750,931,1094,1186],[10,5,309,750,929,1092,1184],[10,6,310,750,928,1089,1181],[10,7,312,749,926,1087,1179],[10,8,314,749,924,1085,1177],[10,9,315,749,922,1082,1176],[10,10,317,749,921,1080,1173],[10,11,319,748,919,1078,1170],[10,12,320,748,917,1075,1168],[10,13,322,748,915,1073,1166],[10,14,323,747,914,1071,1164],[10,15,325,747,912,1069,1162],[10,16,327,747,910,1067,1160],[10,17,328,747,908,1064,1158],[10,18,330,747,907,1062,1156],[10,19,331,746,905,1060,1154],[10,20,333,746,903,1058,1152],[10,21,335,746,902,1056,1150],[10,22,336,746,900,1054,1148],[10,23,338,746,898,1051,1146],[10,24,339,746,897,1049,1144],[10,25,341,745,895,1047,1142],[10,26,342,745,894,1045,1141],[10,27,344,745,892,1043,1139],[10,28,346,745,890,1041,1137],[10,29,347,745,889,1039,1135],[10,30,349,745,887,1038,1134],[10,31,350,745,886,1036,1132],[11,1,352,745,884,1034,1130],[11,2,354,745,883,1032,1129],[11,3,355,745,882,1030,1127],[11,4,357,745,880,1028,1126],[11,5,358,745,879,1027,1124],[11,6,360,745,877,1025,1123],[11,7,361,745,876,1023,1121],[11,8,363,745,875,1021,1120],[11,9,365,745,874,1020,1119],[11,10,366,746,872,1018,1117],[11,11,368,746,871,1017,1116],[11,12,369,746,870,1015,1115],[11,13,371,746,869,1014,1113],[11,14,372,746,868,1012,1112],[11,15,374,746,867,1011,1111],[11,16,375,747,866,1009,1110],[11,17,377,747,865,1008,1109],[11,18,378,747,864,1007,1108],[11,19,380,747,863,1005,1107],[11,20,381,747,862,1004,1106],[11,21,382,748,861,1003,1105],[11,22,384,748,860,1002,1104],[11,23,385,748,859,1001,1104],[11,24,387,749,859,1000,1103],[11,25,388,749,858,999,1102],[11,26,389,749,857,998,1101],[11,27,391,750,857,997,1101],[11,28,392,750,856,996,1100],[11,29,393,750,856,995,1100],[11,30,395,751,855,995,1099],[12,1,396,751,855,994,1099],[12,2,397,752,854,993,1098],[12,3,398,752,854,993,1098],[12,4,399,752,854,992,1097],[12,5,400,753,853,992,1097],[12,6,401,753,853,991,1097],[12,7,403,754,853,991,1097],[12,8,404,754,853,991,1097],[12,9,405,755,853,990,1096],[12,10,406,755,853,990,1096],[12,11,406,755,853,990,1096],[12,12,407,756,853,990,1096],[12,13,408,756,853,990,1097],[12,14,409,757,853,990,1097],[12,15,410,757,853,990,1097],[12,16,411,758,853,990,1097],[12,17,411,758,854,990,1097],[12,18,412,759,854,991,1098],[12,19,412,759,854,991,1098],[12,20,413,760,855,991,1098],[12,21,414,760,855,992,1099],[12,22,414,761,856,992,1099],[12,23,414,761,856,993,1100],[12,24,415,762,857,993,1100],[12,25,415,762,857,994,1101],[12,26,415,763,858,995,1102],[12,27,416,763,859,996,1102],[12,28,416,764,859,996,1103],[12,29,416,764,860,997,1104],[12,30,416,764,861,998,1105],[12,31,416,765,862,999,1106]];
-const DUAS=[{"id":"istighfar","cats":["gebed"],"title":"Vergeving vragen","ar":"أَسْتَغْفِرُ اللَّهَ","tr":"Astaghfiroe-llaah.","nl":"Ik vraag Allah om vergeving.","ref":"Muslim","count":3,"note":null,"sunnah":null},{"id":"salaam","cats":["gebed"],"title":"Allaahoemma antas-salaam","ar":"اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ","tr":"Allaahoemma antas-salaam, wa minkas-salaam, tabaarakta yaa dhal-djalaali wal-ikraam.","nl":"O Allah, U bent de Vrede en van U komt de vrede. Gezegend bent U, o Bezitter van Majesteit en Eer.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"tasbih","cats":["gebed"],"title":"Tasbieh: 33, 33, 33 en 1","ar":"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ","tr":"Soebhaana-llaah (33×), al-hamdoe lillaah (33×), Allaahoe akbar (33×), en als honderdste: Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier.","nl":"Glorie zij Allah; alle lof zij Allah; Allah is de Grootste. Als afsluiting: Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat.","ref":"Muslim","count":100,"note":null,"kind":"tasbih","phases":[{"until":33,"ar":"سُبْحَانَ اللَّهِ","tr":"Soebhaana-llaah"},{"until":66,"ar":"الْحَمْدُ لِلَّهِ","tr":"Al-hamdoe lillaah"},{"until":99,"ar":"اللَّهُ أَكْبَرُ","tr":"Allaahoe akbar"},{"until":100,"ar":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier"}],"sunnah":{"f":"De Profeet ﷺ zei: wie dit na elk gebed zegt, diens zonden worden vergeven, ook al zijn ze zo talrijk als het schuim van de zee.","b":"Muslim 597"}},{"id":"la-mani","cats":["gebed"],"title":"Niemand houdt tegen wat U geeft","ar":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الجَدُّ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier. Allaahoemma laa maani'a limaa a'tayt, wa laa moe'tiya limaa mana't, wa laa yanfa'oe dhal-djaddi minkal-djadd.","nl":"Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. O Allah, niemand kan tegenhouden wat U geeft, en niemand kan geven wat U tegenhoudt. En de rijkdom van een rijke baat hem niets tegenover U.","ref":"al-Bukhari, Muslim","count":1,"note":"Hisn al-Muslim vermeldt de eerste zin drie keer.","sunnah":null},{"id":"la-hawla","cats":["gebed"],"title":"Geen kracht dan bij Allah","ar":"لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ, لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلاَّ اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelk, wa lahoel-hamd, wa hoewa 'alaa koelli sjay-in qadier. Laa hawla wa laa qoewwata illaa billaah, laa ilaaha illa-llaah, wa laa na'boedoe illaa iyyaah, lahoen-ni'matoe wa lahoel-fadloe wa lahoeth-thanaa-oel-hasan, laa ilaaha illa-llaahoe moekhliesiena lahoed-diena wa law karihal-kaafiroen.","nl":"Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. Er is geen kracht en geen macht dan bij Allah. Er is geen god dan Allah en wij aanbidden niemand dan Hem. Aan Hem behoren de gunst, de genade en de mooie lofprijzing. Er is geen god dan Allah; aan Hem wijden wij oprecht de godsdienst, ook al hebben de ongelovigen er een hekel aan.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"kursi-gebed","cats":["gebed"],"title":"Aayat al-Koersie (Koran 2:255)","ar":"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءࣲ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ ۝٢٥٥","tr":"Allaahoe laa ilaaha illaa hoewal-hayyoel-qayyoem, laa ta'khoedhoehoe sinatoen wa laa nawm, lahoe maa fis-samaawaati wa maa fil-ard, man dhal-ladhie yasjfa'oe 'indahoe illaa bi-idhnih, ya'lamoe maa bayna aydiehim wa maa khalfahoem, wa laa yoehietoena bisjay-in min 'ilmihie illaa bimaa sjaa', wasi'a koersiyyoehoes-samaawaati wal-ard, wa laa ya-oedoehoe hifdhoehoemaa, wa hoewal-'aliyyoel-'adhiem.","nl":[[255,"Allah, er is geen god dan Hij, de Levende, de Zelfstandige, sluimer noch slaap kan Hem treffen, aan Hem behoort toe wat er in de hemelen en wat er op de aarde is. Wie is degene die van voorspraak is bij Hem zonder Zijn verlof? Hij kent wat er voor hen is en wat er achter hen is. En zij kunnen niets van Zijn Kennis omvatten, behalve wat Hij wil. En Zijn Zetel strekt zich uit over de Hemelen en de Aarde en het waken over beide vermoeit Hem niet. En Hij is de Verhevene, de Almachtige"]],"ref":"an-Nasa'i","count":1,"note":"Na elk verplicht gebed.","kind":"quran","pre":{"ar":"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","tr":"A'oedhoe billaahi minasj-sjaytaanir-radjiem.","nl":"Ik zoek bescherming bij Allah tegen de vervloekte Satan."},"sunnah":{"f":"De Profeet ﷺ zei: wie Aayat al-Koersie na elk verplicht gebed reciteert, wordt alleen door de dood nog weerhouden van het Paradijs.","b":"an-Nasa’i, as-Sunan al-Kubra 9848"}},{"id":"quls-gebed","cats":["gebed"],"title":"Al-Ikhlaas, Al-Falaq en An-Naas","ar":"","tr":"","nl":"","ref":"Abu Dawud, an-Nasa'i","count":1,"note":"Eén keer na elk gebed; drie keer na Fajr en Maghrib.","kind":"quls","basmala":{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","tr":"Bismillaahir-rahmaanir-rahiem.","nl":"In de naam van Allah, de Erbarmer, de Meest Barmhartige"},"parts":[{"name":"Al-Ikhlaas","ar":"قُلۡ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ۝٣ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ۝٤","nl":[[1,"Zeg: \"Hij is Allah, de Enige"],[2,"Allah is de Enige van Wie al het geschapene afhankelijk is"],[3,"Hij heeft niet verwekt en is niet verwekt"],[4,"En niet één is aan Hem gelijkwaardig"]],"tr":"Qoel hoewa-llaahoe ahad. Allaahoes-samad. Lam yalid wa lam yoelad. Wa lam yakoen lahoe koefoewan ahad."},{"name":"Al-Falaq","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer der dageraad"],[2,"Tegen het kwaad dat Hij geschapen heeft"],[3,"En tegen het kwaad van de donkere nacht wanneer hij aanbreekt"],[4,"En tegen het kwaad van hen die op knopen blazen"],[5,"En tegen het kwaad van een jaloerse wanneer deze jaloers is"]],"tr":"Qoel a'oedhoe birabbil-falaq. Min sjarri maa khalaq. Wa min sjarri ghaasiqin idhaa waqab. Wa min sjarrin-naffaathaati fil-'oeqad. Wa min sjarri haasidin idhaa hasad."},{"name":"An-Naas","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ۝٤ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ ۝٦","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer van de mensen"],[2,"De Koning van de mensen"],[3,"De God van de mensen"],[4,"Tegen het kwaad van de wegsluipende influisteraar"],[5,"Degene die in de harten van de mensen influistert"],[6,"Van de Djinn's en de mensen"]],"tr":"Qoel a'oedhoe birabbin-naas. Malikin-naas. Ilaahin-naas. Min sjarril-waswaasil-khannaas. Alladhie yoewaswisoe fie soedoerin-naas. Minal-djinnati wan-naas."}],"sunnah":null},{"id":"yuhyi","cats":["gebed"],"title":"Tien keer na Fajr en Maghrib","ar":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe yoehyie wa yoemietoe wa hoewa 'alaa koelli sjay-in qadier.","nl":"Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof. Hij geeft leven en laat sterven, en Hij is tot alles in staat.","ref":"at-Tirmidhi, Ahmad","count":10,"note":"Na het Maghrib- en het Fajr-gebed.","sunnah":{"f":"Voor elke keer krijg je tien goede daden, worden tien slechte daden uitgewist en word je tien rangen verhoogd. Het is die dag een bescherming tegen alle kwaad en tegen de shaytaan.","b":"at-Tirmidhi 3474, Ahmad"}},{"id":"ilman","cats":["gebed"],"title":"Nuttige kennis vragen","ar":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً","tr":"Allaahoemma innie as-aloeka 'ilman naafi'an, wa rizqan tayyiban, wa 'amalan moetaqabbalaa.","nl":"O Allah, ik vraag U om nuttige kennis, goede voorziening en daden die worden aanvaard.","ref":"Ibn Majah","count":1,"note":"Na het Fajr-gebed.","sunnah":null},{"id":"kursi","cats":["ochtend","avond"],"title":"Aayat al-Koersie (Koran 2:255)","ar":"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءࣲ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ ۝٢٥٥","tr":"Allaahoe laa ilaaha illaa hoewal-hayyoel-qayyoem, laa ta'khoedhoehoe sinatoen wa laa nawm, lahoe maa fis-samaawaati wa maa fil-ard, man dhal-ladhie yasjfa'oe 'indahoe illaa bi-idhnih, ya'lamoe maa bayna aydiehim wa maa khalfahoem, wa laa yoehietoena bisjay-in min 'ilmihie illaa bimaa sjaa', wasi'a koersiyyoehoes-samaawaati wal-ard, wa laa ya-oedoehoe hifdhoehoemaa, wa hoewal-'aliyyoel-'adhiem.","nl":[[255,"Allah, er is geen god dan Hij, de Levende, de Zelfstandige, sluimer noch slaap kan Hem treffen, aan Hem behoort toe wat er in de hemelen en wat er op de aarde is. Wie is degene die van voorspraak is bij Hem zonder Zijn verlof? Hij kent wat er voor hen is en wat er achter hen is. En zij kunnen niets van Zijn Kennis omvatten, behalve wat Hij wil. En Zijn Zetel strekt zich uit over de Hemelen en de Aarde en het waken over beide vermoeit Hem niet. En Hij is de Verhevene, de Almachtige"]],"ref":"al-Hakim, an-Nasa’i","count":1,"note":null,"kind":"quran","pre":{"ar":"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","tr":"A'oedhoe billaahi minasj-sjaytaanir-radjiem.","nl":"Ik zoek bescherming bij Allah tegen de vervloekte Satan."},"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends reciteert, is tot de avond beschermd tegen de djinn, en wie het ’s avonds reciteert, tot de ochtend.","b":"al-Hakim, an-Nasa’i"}},{"id":"quls","cats":["ochtend","avond"],"title":"Al-Ikhlaas, Al-Falaq en An-Naas","ar":"","tr":"","nl":"","ref":"Abu Dawud, at-Tirmidhi","count":3,"note":"Elke soera drie keer.","kind":"quls","basmala":{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","tr":"Bismillaahir-rahmaanir-rahiem.","nl":"In de naam van Allah, de Erbarmer, de Meest Barmhartige"},"parts":[{"name":"Al-Ikhlaas","ar":"قُلۡ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ۝٣ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ۝٤","nl":[[1,"Zeg: \"Hij is Allah, de Enige"],[2,"Allah is de Enige van Wie al het geschapene afhankelijk is"],[3,"Hij heeft niet verwekt en is niet verwekt"],[4,"En niet één is aan Hem gelijkwaardig"]],"tr":"Qoel hoewa-llaahoe ahad. Allaahoes-samad. Lam yalid wa lam yoelad. Wa lam yakoen lahoe koefoewan ahad."},{"name":"Al-Falaq","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer der dageraad"],[2,"Tegen het kwaad dat Hij geschapen heeft"],[3,"En tegen het kwaad van de donkere nacht wanneer hij aanbreekt"],[4,"En tegen het kwaad van hen die op knopen blazen"],[5,"En tegen het kwaad van een jaloerse wanneer deze jaloers is"]],"tr":"Qoel a'oedhoe birabbil-falaq. Min sjarri maa khalaq. Wa min sjarri ghaasiqin idhaa waqab. Wa min sjarrin-naffaathaati fil-'oeqad. Wa min sjarri haasidin idhaa hasad."},{"name":"An-Naas","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ۝٤ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ ۝٦","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer van de mensen"],[2,"De Koning van de mensen"],[3,"De God van de mensen"],[4,"Tegen het kwaad van de wegsluipende influisteraar"],[5,"Degene die in de harten van de mensen influistert"],[6,"Van de Djinn's en de mensen"]],"tr":"Qoel a'oedhoe birabbin-naas. Malikin-naas. Ilaahin-naas. Min sjarril-waswaasil-khannaas. Alladhie yoewaswisoe fie soedoerin-naas. Minal-djinnati wan-naas."}],"sunnah":{"f":"De Profeet ﷺ zei: als je ze ’s ochtends en ’s avonds drie keer reciteert, zijn ze genoeg voor je, tegen alles.","b":"Abu Dawud 5082, at-Tirmidhi 3575"}},{"id":"asbahna","cats":["ochtend"],"title":"De ochtend ingegaan","ar":"أَصْبَحْنا وَأَصْبَحَ المُلْكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُلكُ ولهُ الحَمْد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْأَلُكَ خَيرَ ما في هذا اليوم وَخَيرَ ما بَعْدَه ، وَأَعوذُ بِكَ مِنْ شَرِّ ما في هذا اليوم وَشَرِّ ما بَعْدَه، رَبِّ أَعوذُبِكَ مِنَ الْكَسَلِ وَسوءِ الْكِبَر ، رَبِّ أَعوذُ بِكَ مِنْ عَذابٍ في النّارِ وَعَذابٍ في القَبْر","tr":"Asbahnaa wa asbahal-moelkoe lillaah, wal-hamdoe lillaah, Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier. Rabbi as-aloeka khayra maa fie haadhal-yawmi wa khayra maa ba'dah, wa a'oedhoe bika min sjarri maa fie haadhal-yawmi wa sjarri maa ba'dah. Rabbi a'oedhoe bika minal-kasali wa soe-il-kibar. Rabbi a'oedhoe bika min 'adhaabin fin-naari wa 'adhaabin fil-qabr.","nl":"Wij zijn de ochtend ingegaan en de heerschappij behoort aan Allah, en alle lof zij Allah. Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. Mijn Heer, ik vraag U om het goede van deze dag en het goede daarna, en ik zoek bij U bescherming tegen het kwade van deze dag en het kwade daarna. Mijn Heer, ik zoek bij U bescherming tegen luiheid en de ellende van de ouderdom. Mijn Heer, ik zoek bij U bescherming tegen een bestraffing in het Vuur en een bestraffing in het graf.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"amsayna","cats":["avond"],"title":"De avond ingegaan","ar":"أَمْسَيْنا وَأَمْسى الملكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُلكُ ولهُ الحَمْد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْأَلُكَ خَيرَ ما في هذهِ اللَّيْلَةِ وَخَيرَ ما بَعْدَها ، وَأَعوذُ بِكَ مِنْ شَرِّ ما في هذهِ اللَّيْلةِ وَشَرِّ ما بَعْدَها ، رَبِّ أَعوذُبِكَ مِنَ الْكَسَلِ وَسوءِ الْكِبَر ، رَبِّ أَعوذُ بِكَ مِنْ عَذابٍ في النّارِ وَعَذابٍ في القَبْر","tr":"Amsaynaa wa amsal-moelkoe lillaah, wal-hamdoe lillaah, Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier. Rabbi as-aloeka khayra maa fie haadhihil-laylati wa khayra maa ba'dahaa, wa a'oedhoe bika min sjarri maa fie haadhihil-laylati wa sjarri maa ba'dahaa. Rabbi a'oedhoe bika minal-kasali wa soe-il-kibar. Rabbi a'oedhoe bika min 'adhaabin fin-naari wa 'adhaabin fil-qabr.","nl":"Wij zijn de avond ingegaan en de heerschappij behoort aan Allah, en alle lof zij Allah. Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. Mijn Heer, ik vraag U om het goede van deze nacht en het goede daarna, en ik zoek bij U bescherming tegen het kwade van deze nacht en het kwade daarna. Mijn Heer, ik zoek bij U bescherming tegen luiheid en de ellende van de ouderdom. Mijn Heer, ik zoek bij U bescherming tegen een bestraffing in het Vuur en een bestraffing in het graf.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"sayyid","cats":["ochtend","avond"],"title":"Sayyid al-istighfaar","ar":"اللّهمَّ أَنْتَ رَبِّي لا إلهَ إلاّ أَنْتَ ، خَلَقْتَني وَأَنا عَبْدُك ، وَأَنا عَلى عَهْدِكَ وَوَعْدِكَ ما اسْتَطَعْت ، أَعوذُبِكَ مِنْ شَرِّ ما صَنَعْت ، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبوءُ بِذَنْبي فَاغْفِرْ لي فَإِنَّهُ لا يَغْفِرُ الذُّنوبَ إِلاّ أَنْتَ","tr":"Allaahoemma anta rabbie laa ilaaha illaa ant, khalaqtanie wa ana 'abdoek, wa ana 'alaa 'ahdika wa wa'dika mastata't, a'oedhoe bika min sjarri maa sana't, aboe-oe laka bini'matika 'alayya, wa aboe-oe bidhanbie, faghfir lie, fa-innahoe laa yaghfiroedh-dhoenoeba illaa ant.","nl":"O Allah, U bent mijn Heer, er is geen god dan U. U hebt mij geschapen en ik ben Uw dienaar. Ik houd mij aan mijn verbond en belofte aan U, zo goed als ik kan. Ik zoek bij U bescherming tegen het kwaad dat ik heb gedaan. Ik erken Uw gunst over mij en ik erken mijn zonde; vergeef mij dus, want niemand vergeeft de zonden behalve U.","ref":"al-Bukhari","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit overdag met overtuiging zegt en die dag voor de avond sterft, behoort tot de mensen van het Paradijs. Wie het ’s avonds met overtuiging zegt en voor de ochtend sterft, ook.","b":"al-Bukhari 6306"}},{"id":"raditu","cats":["ochtend","avond"],"title":"Tevreden met Allah als Heer","ar":"رَضيتُ بِاللهِ رَبَّاً وَبِالإسْلامِ ديناً وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً","tr":"Radietoe billaahi rabbaa, wa bil-islaami dienaa, wa bimoehammadin (sallallaahoe 'alayhi wa sallam) nabiyyaa.","nl":"Ik ben tevreden met Allah als Heer, met de islam als godsdienst en met Mohammed (vrede en zegeningen zij met hem) als profeet.","ref":"Ahmad, Abu Dawud, at-Tirmidhi","count":3,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends en ’s avonds drie keer zegt, heeft het recht dat Allah hem tevreden stelt op de Dag der Opstanding.","b":"Ahmad, Abu Dawud 5072, at-Tirmidhi 3389"}},{"id":"bismillah-la-yadurru","cats":["ochtend","avond"],"title":"Met Zijn naam schaadt niets","ar":"بِسمِ اللهِ الذي لا يَضُرُّ مَعَ اسمِهِ شَيءٌ في الأرْضِ وَلا في السّماءِ وَهوَ السّميعُ العَليم","tr":"Bismillaahil-ladhie laa yadoerroe ma'a-smihie sjay-oen fil-ardi wa laa fis-samaa-i, wa hoewas-samie'oel-'aliem.","nl":"In de naam van Allah, met Wiens naam niets op aarde of in de hemel schade kan berokkenen; Hij is de Alhorende, de Alwetende.","ref":"Abu Dawud, at-Tirmidhi","count":3,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends drie keer zegt, wordt door niets geschaad tot de avond, en wie het ’s avonds drie keer zegt, tot de ochtend.","b":"Abu Dawud 5088, at-Tirmidhi 3388"}},{"id":"bika-asbahna","cats":["ochtend"],"title":"Door U zijn wij de ochtend ingegaan","ar":"اللّهُمَّ بِكَ أَصْبَحْنا وَبِكَ أَمْسَينا ، وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُور","tr":"Allaahoemma bika asbahnaa, wa bika amsaynaa, wa bika nahyaa, wa bika namoetoe, wa ilaykan-noesjoer.","nl":"O Allah, door U zijn wij de ochtend ingegaan en door U de avond; door U leven wij en door U sterven wij, en tot U is de opstanding.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"sunnah":null},{"id":"bika-amsayna","cats":["avond"],"title":"Door U zijn wij de avond ingegaan","ar":"اللّهُمَّ بِكَ أَمْسَينا وَبِكَ أَصْبَحْنا، وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","tr":"Allaahoemma bika amsaynaa, wa bika asbahnaa, wa bika nahyaa, wa bika namoetoe, wa ilaykal-masier.","nl":"O Allah, door U zijn wij de avond ingegaan en door U de ochtend; door U leven wij en door U sterven wij, en tot U is de terugkeer.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"sunnah":null},{"id":"afini","cats":["ochtend","avond"],"title":"Gezondheid vragen","ar":"اللّهُمَّ عافِني في بَدَني ، اللّهُمَّ عافِني في سَمْعي ، اللّهُمَّ عافِني في بَصَري ، لا إلهَ إلاّ أَنْتَ","tr":"Allaahoemma 'aafinie fie badanie, Allaahoemma 'aafinie fie sam'ie, Allaahoemma 'aafinie fie basarie, laa ilaaha illaa ant.","nl":"O Allah, geef mij gezondheid in mijn lichaam. O Allah, geef mij gezondheid in mijn gehoor. O Allah, geef mij gezondheid in mijn zicht. Er is geen god dan U.","ref":"Abu Dawud, Ahmad","count":3,"note":null,"sunnah":null},{"id":"ya-hayy","cats":["ochtend","avond"],"title":"O Levende, o Zelfbestaande","ar":"يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَرْفَةَ عَيْنٍ","tr":"Yaa hayyoe yaa qayyoem, birahmatika astaghieth, aslih lie sja'nie koellah, wa laa takilnie ilaa nafsie tarfata 'ayn.","nl":"O Levende, o Zelfbestaande, bij Uw barmhartigheid zoek ik hulp. Breng al mijn zaken op orde en laat mij geen oogwenk aan mezelf over.","ref":"an-Nasa’i, al-Hakim","count":1,"note":null,"sunnah":null},{"id":"kalimat","cats":["avond"],"title":"Bescherming bij Allahs volmaakte woorden","ar":"أَعوذُ بِكَلِماتِ اللّهِ التّامّاتِ مِنْ شَرِّ ما خَلَق","tr":"A'oedhoe bikalimaati-llaahit-taammaati min sjarri maa khalaq.","nl":"Ik zoek bescherming bij de volmaakte woorden van Allah tegen het kwade van wat Hij geschapen heeft.","ref":"Muslim, at-Tirmidhi","count":3,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s avonds drie keer zegt, wordt die nacht niet geschaad door de steek van een giftig dier.","b":"Muslim 2709, at-Tirmidhi 3604"}},{"id":"hasbiya","cats":["ochtend","avond"],"title":"Allah is mij genoeg","ar":"حَسْبِيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ العَرْشِ العَظيم","tr":"Hasbiya-llaahoe laa ilaaha illaa hoew, 'alayhi tawakkaltoe, wa hoewa rabboel-'arsjil-'adhiem.","nl":"Allah is mij genoeg. Er is geen god dan Hij. Op Hem vertrouw ik, en Hij is de Heer van de geweldige Troon.","ref":"Abu Dawud, Ibn as-Sunni","count":7,"note":null,"sunnah":{"f":"Wie dit ’s ochtends en ’s avonds zeven keer zegt, voor hem is Allah genoeg in alles wat hem zorgen baart, in deze wereld en in het hiernamaals.","b":"Abu Dawud 5081, Ibn as-Sunni"}},{"id":"subhanallah-wa-bihamdihi","cats":["ochtend","avond"],"title":"Glorie zij Allah en lof zij Hem","ar":"سُبْحانَ اللهِ وَبِحَمْدِهِ","tr":"Soebhaana-llaahi wa bihamdih.","nl":"Glorie zij Allah en alle lof zij Hem.","ref":"Muslim","count":100,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends en ’s avonds honderd keer zegt, met hem komt op de Dag der Opstanding niemand met iets beters, behalve wie hetzelfde of meer zei.","b":"Muslim 2692"}},{"id":"opstaan","cats":["dagelijks"],"title":"Bij het wakker worden","ar":"الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ","tr":"Al-hamdoe lillaahil-ladhie ahyaanaa ba'da maa amaatanaa wa ilayhin-noesjoer.","nl":"Alle lof zij Allah, Die ons weer tot leven bracht nadat Hij ons had laten sterven (in de slaap), en tot Hem is de opstanding.","ref":"al-Bukhari, Muslim","count":1,"note":null,"sunnah":null},{"id":"wudu-1","cats":["dagelijks"],"title":"Na de wudu","ar":"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ","tr":"Asjhadoe an laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, wa asjhadoe anna Moehammadan 'abdoehoe wa rasoeloeh.","nl":"Ik getuig dat er geen god is dan Allah alleen, zonder deelgenoot, en ik getuig dat Mohammed Zijn dienaar en boodschapper is.","ref":"Muslim","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie de wudu goed verricht en dit daarna zegt, voor hem worden de acht poorten van het Paradijs geopend; hij mag binnengaan door welke hij wil.","b":"Muslim 234"}},{"id":"wudu-2","cats":["dagelijks"],"title":"Na de wudu (vervolg)","ar":"اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ","tr":"Allaahoemma dj'alnie minat-tawwaabiena wadj'alnie minal-moetatahhirien.","nl":"O Allah, maak mij tot een van hen die zich berouwvol tot U wenden, en tot een van hen die zich reinigen.","ref":"at-Tirmidhi","count":1,"note":null,"sunnah":null},{"id":"huis-uit","cats":["dagelijks"],"title":"Bij het verlaten van het huis","ar":"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ","tr":"Bismillaah, tawakkaltoe 'ala-llaah, wa laa hawla wa laa qoewwata illaa billaah.","nl":"In de naam van Allah. Ik vertrouw op Allah, en er is geen kracht en geen macht dan bij Allah.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: tegen wie dit zegt bij het verlaten van zijn huis, wordt gezegd: je bent geleid, het is genoeg voor je en je bent beschermd. En de shaytaan gaat bij hem weg.","b":"Abu Dawud 5095, at-Tirmidhi 3426"}},{"id":"huis-in","cats":["dagelijks"],"title":"Bij het binnenkomen van het huis","ar":"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا","tr":"Bismillaahi waladjnaa, wa bismillaahi kharadjnaa, wa 'ala-llaahi rabbinaa tawakkalnaa.","nl":"In de naam van Allah gaan wij naar binnen en in de naam van Allah gaan wij naar buiten, en op Allah, onze Heer, vertrouwen wij.","ref":"Abu Dawud","count":1,"note":"Groet daarna je huisgenoten met salaam.","sunnah":{"f":"De Profeet ﷺ zei: als iemand bij het binnenkomen van zijn huis en bij het eten Allah gedenkt, zegt de shaytaan: hier is geen slaapplaats en geen avondeten voor jullie.","b":"Muslim 2018"}},{"id":"moskee-in","cats":["dagelijks"],"title":"Bij het binnengaan van de moskee","ar":"بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","tr":"Bismillaah, was-salaatoe was-salaamoe 'alaa rasoeli-llaah. Allaahoemma-ftah lie abwaaba rahmatik.","nl":"In de naam van Allah, en vrede en zegeningen zij met de Boodschapper van Allah. O Allah, open voor mij de poorten van Uw barmhartigheid.","ref":"Muslim, Abu Dawud","count":1,"note":"Ga met je rechtervoet naar binnen.","sunnah":null},{"id":"moskee-uit","cats":["dagelijks"],"title":"Bij het verlaten van de moskee","ar":"بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ","tr":"Bismillaahi was-salaatoe was-salaamoe 'alaa rasoeli-llaah. Allaahoemma innie as-aloeka min fadlik. Allaahoemma'simnie minasj-sjaytaanir-radjiem.","nl":"In de naam van Allah, en vrede en zegeningen zij met de Boodschapper van Allah. O Allah, ik vraag U om Uw gunst. O Allah, bescherm mij tegen de vervloekte Satan.","ref":"Muslim, Ibn Majah","count":1,"note":"Ga met je linkervoet naar buiten.","sunnah":null},{"id":"eten-voor","cats":["dagelijks"],"title":"Voor het eten","ar":"بِسْمِ اللَّهِ","tr":"Bismillaah.","nl":"In de naam van Allah.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"alt":{"label":"Vergeten aan het begin?","ar":"بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ","tr":"Bismillaahi fie awwalihie wa aakhirih.","nl":"In de naam van Allah, aan het begin en aan het einde."},"sunnah":{"f":"De Profeet ﷺ zei: de shaytaan eet mee van voedsel waarover de naam van Allah niet is genoemd. Ben je het vergeten, zeg dan: bismillaahi awwalahoe wa aakhirah.","b":"Muslim 2017, Abu Dawud 3767, at-Tirmidhi 1858"}},{"id":"eten-na","cats":["dagelijks"],"title":"Na het eten","ar":"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ","tr":"Al-hamdoe lillaahil-ladhie at'amanie haadhaa, wa razaqaniehi, min ghayri hawlin minnie wa laa qoewwah.","nl":"Alle lof zij Allah, Die mij dit te eten gaf en mij ermee voorzag, zonder enige kracht of macht van mijzelf.","ref":"Abu Dawud, at-Tirmidhi, Ibn Majah","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit na het eten zegt, diens eerdere zonden worden vergeven.","b":"Abu Dawud 4023, at-Tirmidhi 3458, Ibn Majah 3285"}},{"id":"iftar","cats":["dagelijks"],"title":"Bij het verbreken van het vasten","ar":"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ","tr":"Dhahabadh-dhama-oe wabtallatil-'oeroeq, wa thabatal-adjroe in sjaa-a-llaah.","nl":"De dorst is verdwenen, de aderen zijn bevochtigd, en de beloning staat vast, als Allah het wil.","ref":"Abu Dawud","count":1,"note":null,"sunnah":null},{"id":"na-adhan","cats":["dagelijks"],"title":"Na de adhan","ar":"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ","tr":"Allaahoemma rabba haadhihid-da'watit-taammah, was-salaatil-qaa-imah, aati Moehammadanil-wasielata wal-fadielah, wab'ath-hoe maqaaman mahmoedanil-ladhie wa'adtah.","nl":"O Allah, Heer van deze volmaakte oproep en van het gebed dat zal worden verricht: geef Mohammed de wasiela en de voortreffelijkheid, en laat hem opstaan op de geprezen plaats die U hem hebt beloofd.","ref":"al-Bukhari","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit zegt na het horen van de oproep, voor hem is mijn voorspraak verzekerd op de Dag der Opstanding.","b":"al-Bukhari 614"}},{"id":"slapen","cats":["dagelijks"],"title":"Voor het slapen","ar":"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","tr":"Bismika-llaahoemma amoetoe wa ahyaa.","nl":"In Uw naam, o Allah, sterf ik en leef ik.","ref":"al-Bukhari","count":1,"note":null,"sunnah":null}];
+const DUAS=[{"id":"istighfar","cats":["gebed"],"title":"Vergeving vragen","ar":"أَسْتَغْفِرُ اللَّهَ","tr":"Astaghfiroe-llaah.","nl":"Ik vraag Allah om vergeving.","ref":"Muslim","count":3,"note":null,"sunnah":null},{"id":"salaam","cats":["gebed"],"title":"Allaahoemma antas-salaam","ar":"اللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالْإِكْرَامِ","tr":"Allaahoemma antas-salaam, wa minkas-salaam, tabaarakta yaa dhal-djalaali wal-ikraam.","nl":"O Allah, U bent de Vrede en van U komt de vrede. Gezegend bent U, o Bezitter van Majesteit en Eer.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"tasbih","cats":["gebed"],"title":"Tasbieh: 33, 33, 33 en 1","ar":"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ","tr":"Soebhaana-llaah (33×), al-hamdoe lillaah (33×), Allaahoe akbar (33×), en als honderdste: Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier.","nl":"Glorie zij Allah; alle lof zij Allah; Allah is de Grootste. Als afsluiting: Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat.","ref":"Muslim","count":100,"note":null,"kind":"tasbih","phases":[{"until":33,"ar":"سُبْحَانَ اللَّهِ","tr":"Soebhaana-llaah"},{"until":66,"ar":"الْحَمْدُ لِلَّهِ","tr":"Al-hamdoe lillaah"},{"until":99,"ar":"اللَّهُ أَكْبَرُ","tr":"Allaahoe akbar"},{"until":100,"ar":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier"}],"sunnah":{"f":"De Profeet ﷺ zei: wie dit na elk gebed zegt, diens zonden worden vergeven, ook al zijn ze zo talrijk als het schuim van de zee.","b":"Muslim 597","g":"sahih","gb":null,"l":[["Muslim 597","https://sunnah.com/muslim:597"]]}},{"id":"la-mani","cats":["gebed"],"title":"Niemand houdt tegen wat U geeft","ar":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الجَدُّ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier. Allaahoemma laa maani'a limaa a'tayt, wa laa moe'tiya limaa mana't, wa laa yanfa'oe dhal-djaddi minkal-djadd.","nl":"Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. O Allah, niemand kan tegenhouden wat U geeft, en niemand kan geven wat U tegenhoudt. En de rijkdom van een rijke baat hem niets tegenover U.","ref":"al-Bukhari, Muslim","count":1,"note":"Hisn al-Muslim vermeldt de eerste zin drie keer.","sunnah":null},{"id":"la-hawla","cats":["gebed"],"title":"Geen kracht dan bij Allah","ar":"لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ، وَلَهُ الْحَمدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ, لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلاَّ اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الكَافِرُونَ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelk, wa lahoel-hamd, wa hoewa 'alaa koelli sjay-in qadier. Laa hawla wa laa qoewwata illaa billaah, laa ilaaha illa-llaah, wa laa na'boedoe illaa iyyaah, lahoen-ni'matoe wa lahoel-fadloe wa lahoeth-thanaa-oel-hasan, laa ilaaha illa-llaahoe moekhliesiena lahoed-diena wa law karihal-kaafiroen.","nl":"Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. Er is geen kracht en geen macht dan bij Allah. Er is geen god dan Allah en wij aanbidden niemand dan Hem. Aan Hem behoren de gunst, de genade en de mooie lofprijzing. Er is geen god dan Allah; aan Hem wijden wij oprecht de godsdienst, ook al hebben de ongelovigen er een hekel aan.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"kursi-gebed","cats":["gebed"],"title":"Aayat al-Koersie (Koran 2:255)","ar":"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءࣲ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ ۝٢٥٥","tr":"Allaahoe laa ilaaha illaa hoewal-hayyoel-qayyoem, laa ta'khoedhoehoe sinatoen wa laa nawm, lahoe maa fis-samaawaati wa maa fil-ard, man dhal-ladhie yasjfa'oe 'indahoe illaa bi-idhnih, ya'lamoe maa bayna aydiehim wa maa khalfahoem, wa laa yoehietoena bisjay-in min 'ilmihie illaa bimaa sjaa', wasi'a koersiyyoehoes-samaawaati wal-ard, wa laa ya-oedoehoe hifdhoehoemaa, wa hoewal-'aliyyoel-'adhiem.","nl":[[255,"Allah, er is geen god dan Hij, de Levende, de Zelfstandige, sluimer noch slaap kan Hem treffen, aan Hem behoort toe wat er in de hemelen en wat er op de aarde is. Wie is degene die van voorspraak is bij Hem zonder Zijn verlof? Hij kent wat er voor hen is en wat er achter hen is. En zij kunnen niets van Zijn Kennis omvatten, behalve wat Hij wil. En Zijn Zetel strekt zich uit over de Hemelen en de Aarde en het waken over beide vermoeit Hem niet. En Hij is de Verhevene, de Almachtige"]],"ref":"an-Nasa'i","count":1,"note":"Na elk verplicht gebed.","kind":"quran","pre":{"ar":"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","tr":"A'oedhoe billaahi minasj-sjaytaanir-radjiem.","nl":"Ik zoek bescherming bij Allah tegen de vervloekte Satan."},"sunnah":{"f":"De Profeet ﷺ zei: wie Aayat al-Koersie na elk verplicht gebed reciteert, wordt alleen door de dood nog weerhouden van het Paradijs.","b":"an-Nasa’i, as-Sunan al-Kubra 9848","g":"sahih","gb":"al-Albani","l":[["an-Nasa'i, as-Sunan al-Kubra 9848",null]]}},{"id":"quls-gebed","cats":["gebed"],"title":"Al-Ikhlaas, Al-Falaq en An-Naas","ar":"","tr":"","nl":"","ref":"Abu Dawud, an-Nasa'i","count":1,"note":"Eén keer na elk gebed; drie keer na Fajr en Maghrib.","kind":"quls","basmala":{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","tr":"Bismillaahir-rahmaanir-rahiem.","nl":"In de naam van Allah, de Erbarmer, de Meest Barmhartige"},"parts":[{"name":"Al-Ikhlaas","ar":"قُلۡ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ۝٣ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ۝٤","nl":[[1,"Zeg: \"Hij is Allah, de Enige"],[2,"Allah is de Enige van Wie al het geschapene afhankelijk is"],[3,"Hij heeft niet verwekt en is niet verwekt"],[4,"En niet één is aan Hem gelijkwaardig"]],"tr":"Qoel hoewa-llaahoe ahad. Allaahoes-samad. Lam yalid wa lam yoelad. Wa lam yakoen lahoe koefoewan ahad."},{"name":"Al-Falaq","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer der dageraad"],[2,"Tegen het kwaad dat Hij geschapen heeft"],[3,"En tegen het kwaad van de donkere nacht wanneer hij aanbreekt"],[4,"En tegen het kwaad van hen die op knopen blazen"],[5,"En tegen het kwaad van een jaloerse wanneer deze jaloers is"]],"tr":"Qoel a'oedhoe birabbil-falaq. Min sjarri maa khalaq. Wa min sjarri ghaasiqin idhaa waqab. Wa min sjarrin-naffaathaati fil-'oeqad. Wa min sjarri haasidin idhaa hasad."},{"name":"An-Naas","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ۝٤ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ ۝٦","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer van de mensen"],[2,"De Koning van de mensen"],[3,"De God van de mensen"],[4,"Tegen het kwaad van de wegsluipende influisteraar"],[5,"Degene die in de harten van de mensen influistert"],[6,"Van de Djinn's en de mensen"]],"tr":"Qoel a'oedhoe birabbin-naas. Malikin-naas. Ilaahin-naas. Min sjarril-waswaasil-khannaas. Alladhie yoewaswisoe fie soedoerin-naas. Minal-djinnati wan-naas."}],"sunnah":null},{"id":"yuhyi","cats":["gebed"],"title":"Tien keer na Fajr en Maghrib","ar":"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","tr":"Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe yoehyie wa yoemietoe wa hoewa 'alaa koelli sjay-in qadier.","nl":"Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof. Hij geeft leven en laat sterven, en Hij is tot alles in staat.","ref":"at-Tirmidhi, Ahmad","count":10,"note":"Na het Maghrib- en het Fajr-gebed.","sunnah":{"f":"Voor elke keer krijg je tien goede daden, worden tien slechte daden uitgewist en word je tien rangen verhoogd. Het is die dag een bescherming tegen alle kwaad en tegen de shaytaan.","b":"at-Tirmidhi 3474, Ahmad","g":"hasan","gb":null,"l":[["at-Tirmidhi 3474","https://sunnah.com/tirmidhi:3474"]]}},{"id":"ilman","cats":["gebed"],"title":"Nuttige kennis vragen","ar":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً","tr":"Allaahoemma innie as-aloeka 'ilman naafi'an, wa rizqan tayyiban, wa 'amalan moetaqabbalaa.","nl":"O Allah, ik vraag U om nuttige kennis, goede voorziening en daden die worden aanvaard.","ref":"Ibn Majah","count":1,"note":"Na het Fajr-gebed.","sunnah":null},{"id":"kursi","cats":["ochtend","avond"],"title":"Aayat al-Koersie (Koran 2:255)","ar":"ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلۡحَيُّ ٱلۡقَيُّومُۚ لَا تَأۡخُذُهُۥ سِنَةࣱ وَلَا نَوۡمࣱۚ لَّهُۥ مَا فِي ٱلسَّمَٰوَٰتِ وَمَا فِي ٱلۡأَرۡضِۗ مَن ذَا ٱلَّذِي يَشۡفَعُ عِندَهُۥٓ إِلَّا بِإِذۡنِهِۦۚ يَعۡلَمُ مَا بَيۡنَ أَيۡدِيهِمۡ وَمَا خَلۡفَهُمۡۖ وَلَا يُحِيطُونَ بِشَيۡءࣲ مِّنۡ عِلۡمِهِۦٓ إِلَّا بِمَا شَآءَۚ وَسِعَ كُرۡسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلۡأَرۡضَۖ وَلَا يَـُٔودُهُۥ حِفۡظُهُمَاۚ وَهُوَ ٱلۡعَلِيُّ ٱلۡعَظِيمُ ۝٢٥٥","tr":"Allaahoe laa ilaaha illaa hoewal-hayyoel-qayyoem, laa ta'khoedhoehoe sinatoen wa laa nawm, lahoe maa fis-samaawaati wa maa fil-ard, man dhal-ladhie yasjfa'oe 'indahoe illaa bi-idhnih, ya'lamoe maa bayna aydiehim wa maa khalfahoem, wa laa yoehietoena bisjay-in min 'ilmihie illaa bimaa sjaa', wasi'a koersiyyoehoes-samaawaati wal-ard, wa laa ya-oedoehoe hifdhoehoemaa, wa hoewal-'aliyyoel-'adhiem.","nl":[[255,"Allah, er is geen god dan Hij, de Levende, de Zelfstandige, sluimer noch slaap kan Hem treffen, aan Hem behoort toe wat er in de hemelen en wat er op de aarde is. Wie is degene die van voorspraak is bij Hem zonder Zijn verlof? Hij kent wat er voor hen is en wat er achter hen is. En zij kunnen niets van Zijn Kennis omvatten, behalve wat Hij wil. En Zijn Zetel strekt zich uit over de Hemelen en de Aarde en het waken over beide vermoeit Hem niet. En Hij is de Verhevene, de Almachtige"]],"ref":"al-Hakim, an-Nasa’i","count":1,"note":null,"kind":"quran","pre":{"ar":"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ","tr":"A'oedhoe billaahi minasj-sjaytaanir-radjiem.","nl":"Ik zoek bescherming bij Allah tegen de vervloekte Satan."},"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends reciteert, is tot de avond beschermd tegen de djinn, en wie het ’s avonds reciteert, tot de ochtend.","b":"al-Hakim, an-Nasa’i","g":"sahih","gb":"al-Albani","l":[["al-Hakim",null],["an-Nasa'i",null]]}},{"id":"quls","cats":["ochtend","avond"],"title":"Al-Ikhlaas, Al-Falaq en An-Naas","ar":"","tr":"","nl":"","ref":"Abu Dawud, at-Tirmidhi","count":3,"note":"Elke soera drie keer.","kind":"quls","basmala":{"ar":"بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","tr":"Bismillaahir-rahmaanir-rahiem.","nl":"In de naam van Allah, de Erbarmer, de Meest Barmhartige"},"parts":[{"name":"Al-Ikhlaas","ar":"قُلۡ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ ۝٣ وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ ۝٤","nl":[[1,"Zeg: \"Hij is Allah, de Enige"],[2,"Allah is de Enige van Wie al het geschapene afhankelijk is"],[3,"Hij heeft niet verwekt en is niet verwekt"],[4,"En niet één is aan Hem gelijkwaardig"]],"tr":"Qoel hoewa-llaahoe ahad. Allaahoes-samad. Lam yalid wa lam yoelad. Wa lam yakoen lahoe koefoewan ahad."},{"name":"Al-Falaq","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِي ٱلۡعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer der dageraad"],[2,"Tegen het kwaad dat Hij geschapen heeft"],[3,"En tegen het kwaad van de donkere nacht wanneer hij aanbreekt"],[4,"En tegen het kwaad van hen die op knopen blazen"],[5,"En tegen het kwaad van een jaloerse wanneer deze jaloers is"]],"tr":"Qoel a'oedhoe birabbil-falaq. Min sjarri maa khalaq. Wa min sjarri ghaasiqin idhaa waqab. Wa min sjarrin-naffaathaati fil-'oeqad. Wa min sjarri haasidin idhaa hasad."},{"name":"An-Naas","ar":"قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ ۝٤ ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ ۝٦","nl":[[1,"Zeg: \"Ik zoek bescherming bij de Heer van de mensen"],[2,"De Koning van de mensen"],[3,"De God van de mensen"],[4,"Tegen het kwaad van de wegsluipende influisteraar"],[5,"Degene die in de harten van de mensen influistert"],[6,"Van de Djinn's en de mensen"]],"tr":"Qoel a'oedhoe birabbin-naas. Malikin-naas. Ilaahin-naas. Min sjarril-waswaasil-khannaas. Alladhie yoewaswisoe fie soedoerin-naas. Minal-djinnati wan-naas."}],"sunnah":{"f":"De Profeet ﷺ zei: als je ze ’s ochtends en ’s avonds drie keer reciteert, zijn ze genoeg voor je, tegen alles.","b":"Abu Dawud 5082, at-Tirmidhi 3575","g":"hasan","gb":"al-Albani","l":[["Abu Dawud 5082","https://sunnah.com/abudawud:5082"],["at-Tirmidhi 3575",null]]}},{"id":"asbahna","cats":["ochtend"],"title":"De ochtend ingegaan","ar":"أَصْبَحْنا وَأَصْبَحَ المُلْكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُلكُ ولهُ الحَمْد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْأَلُكَ خَيرَ ما في هذا اليوم وَخَيرَ ما بَعْدَه ، وَأَعوذُ بِكَ مِنْ شَرِّ ما في هذا اليوم وَشَرِّ ما بَعْدَه، رَبِّ أَعوذُبِكَ مِنَ الْكَسَلِ وَسوءِ الْكِبَر ، رَبِّ أَعوذُ بِكَ مِنْ عَذابٍ في النّارِ وَعَذابٍ في القَبْر","tr":"Asbahnaa wa asbahal-moelkoe lillaah, wal-hamdoe lillaah, Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier. Rabbi as-aloeka khayra maa fie haadhal-yawmi wa khayra maa ba'dah, wa a'oedhoe bika min sjarri maa fie haadhal-yawmi wa sjarri maa ba'dah. Rabbi a'oedhoe bika minal-kasali wa soe-il-kibar. Rabbi a'oedhoe bika min 'adhaabin fin-naari wa 'adhaabin fil-qabr.","nl":"Wij zijn de ochtend ingegaan en de heerschappij behoort aan Allah, en alle lof zij Allah. Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. Mijn Heer, ik vraag U om het goede van deze dag en het goede daarna, en ik zoek bij U bescherming tegen het kwade van deze dag en het kwade daarna. Mijn Heer, ik zoek bij U bescherming tegen luiheid en de ellende van de ouderdom. Mijn Heer, ik zoek bij U bescherming tegen een bestraffing in het Vuur en een bestraffing in het graf.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"amsayna","cats":["avond"],"title":"De avond ingegaan","ar":"أَمْسَيْنا وَأَمْسى الملكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُلكُ ولهُ الحَمْد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْأَلُكَ خَيرَ ما في هذهِ اللَّيْلَةِ وَخَيرَ ما بَعْدَها ، وَأَعوذُ بِكَ مِنْ شَرِّ ما في هذهِ اللَّيْلةِ وَشَرِّ ما بَعْدَها ، رَبِّ أَعوذُبِكَ مِنَ الْكَسَلِ وَسوءِ الْكِبَر ، رَبِّ أَعوذُ بِكَ مِنْ عَذابٍ في النّارِ وَعَذابٍ في القَبْر","tr":"Amsaynaa wa amsal-moelkoe lillaah, wal-hamdoe lillaah, Laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, lahoel-moelkoe wa lahoel-hamdoe wa hoewa 'alaa koelli sjay-in qadier. Rabbi as-aloeka khayra maa fie haadhihil-laylati wa khayra maa ba'dahaa, wa a'oedhoe bika min sjarri maa fie haadhihil-laylati wa sjarri maa ba'dahaa. Rabbi a'oedhoe bika minal-kasali wa soe-il-kibar. Rabbi a'oedhoe bika min 'adhaabin fin-naari wa 'adhaabin fil-qabr.","nl":"Wij zijn de avond ingegaan en de heerschappij behoort aan Allah, en alle lof zij Allah. Er is geen god dan Allah alleen, Hij heeft geen deelgenoot. Aan Hem behoort de heerschappij en aan Hem de lof, en Hij is tot alles in staat. Mijn Heer, ik vraag U om het goede van deze nacht en het goede daarna, en ik zoek bij U bescherming tegen het kwade van deze nacht en het kwade daarna. Mijn Heer, ik zoek bij U bescherming tegen luiheid en de ellende van de ouderdom. Mijn Heer, ik zoek bij U bescherming tegen een bestraffing in het Vuur en een bestraffing in het graf.","ref":"Muslim","count":1,"note":null,"sunnah":null},{"id":"sayyid","cats":["ochtend","avond"],"title":"Sayyid al-istighfaar","ar":"اللّهمَّ أَنْتَ رَبِّي لا إلهَ إلاّ أَنْتَ ، خَلَقْتَني وَأَنا عَبْدُك ، وَأَنا عَلى عَهْدِكَ وَوَعْدِكَ ما اسْتَطَعْت ، أَعوذُبِكَ مِنْ شَرِّ ما صَنَعْت ، أَبوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبوءُ بِذَنْبي فَاغْفِرْ لي فَإِنَّهُ لا يَغْفِرُ الذُّنوبَ إِلاّ أَنْتَ","tr":"Allaahoemma anta rabbie laa ilaaha illaa ant, khalaqtanie wa ana 'abdoek, wa ana 'alaa 'ahdika wa wa'dika mastata't, a'oedhoe bika min sjarri maa sana't, aboe-oe laka bini'matika 'alayya, wa aboe-oe bidhanbie, faghfir lie, fa-innahoe laa yaghfiroedh-dhoenoeba illaa ant.","nl":"O Allah, U bent mijn Heer, er is geen god dan U. U hebt mij geschapen en ik ben Uw dienaar. Ik houd mij aan mijn verbond en belofte aan U, zo goed als ik kan. Ik zoek bij U bescherming tegen het kwaad dat ik heb gedaan. Ik erken Uw gunst over mij en ik erken mijn zonde; vergeef mij dus, want niemand vergeeft de zonden behalve U.","ref":"al-Bukhari","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit overdag met overtuiging zegt en die dag voor de avond sterft, behoort tot de mensen van het Paradijs. Wie het ’s avonds met overtuiging zegt en voor de ochtend sterft, ook.","b":"al-Bukhari 6306","g":"sahih","gb":null,"l":[["al-Bukhari 6306","https://sunnah.com/bukhari:6306"]]}},{"id":"raditu","cats":["ochtend","avond"],"title":"Tevreden met Allah als Heer","ar":"رَضيتُ بِاللهِ رَبَّاً وَبِالإسْلامِ ديناً وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً","tr":"Radietoe billaahi rabbaa, wa bil-islaami dienaa, wa bimoehammadin (sallallaahoe 'alayhi wa sallam) nabiyyaa.","nl":"Ik ben tevreden met Allah als Heer, met de islam als godsdienst en met Mohammed (vrede en zegeningen zij met hem) als profeet.","ref":"Ahmad, Abu Dawud, at-Tirmidhi","count":3,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends en ’s avonds drie keer zegt, heeft het recht dat Allah hem tevreden stelt op de Dag der Opstanding.","b":"Ahmad, Abu Dawud 5072, at-Tirmidhi 3389","g":"daif","gb":"al-Albani","l":[["Abu Dawud 5072","https://sunnah.com/abudawud:5072"],["at-Tirmidhi 3389",null]]}},{"id":"bismillah-la-yadurru","cats":["ochtend","avond"],"title":"Met Zijn naam schaadt niets","ar":"بِسمِ اللهِ الذي لا يَضُرُّ مَعَ اسمِهِ شَيءٌ في الأرْضِ وَلا في السّماءِ وَهوَ السّميعُ العَليم","tr":"Bismillaahil-ladhie laa yadoerroe ma'a-smihie sjay-oen fil-ardi wa laa fis-samaa-i, wa hoewas-samie'oel-'aliem.","nl":"In de naam van Allah, met Wiens naam niets op aarde of in de hemel schade kan berokkenen; Hij is de Alhorende, de Alwetende.","ref":"Abu Dawud, at-Tirmidhi","count":3,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends drie keer zegt, wordt door niets geschaad tot de avond, en wie het ’s avonds drie keer zegt, tot de ochtend.","b":"Abu Dawud 5088, at-Tirmidhi 3388","g":"sahih","gb":"al-Albani","l":[["Abu Dawud 5088","https://sunnah.com/abudawud:5088"],["at-Tirmidhi 3388",null]]}},{"id":"bika-asbahna","cats":["ochtend"],"title":"Door U zijn wij de ochtend ingegaan","ar":"اللّهُمَّ بِكَ أَصْبَحْنا وَبِكَ أَمْسَينا ، وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُور","tr":"Allaahoemma bika asbahnaa, wa bika amsaynaa, wa bika nahyaa, wa bika namoetoe, wa ilaykan-noesjoer.","nl":"O Allah, door U zijn wij de ochtend ingegaan en door U de avond; door U leven wij en door U sterven wij, en tot U is de opstanding.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"sunnah":null},{"id":"bika-amsayna","cats":["avond"],"title":"Door U zijn wij de avond ingegaan","ar":"اللّهُمَّ بِكَ أَمْسَينا وَبِكَ أَصْبَحْنا، وَبِكَ نَحْيا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ","tr":"Allaahoemma bika amsaynaa, wa bika asbahnaa, wa bika nahyaa, wa bika namoetoe, wa ilaykal-masier.","nl":"O Allah, door U zijn wij de avond ingegaan en door U de ochtend; door U leven wij en door U sterven wij, en tot U is de terugkeer.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"sunnah":null},{"id":"afini","cats":["ochtend","avond"],"title":"Gezondheid vragen","ar":"اللّهُمَّ عافِني في بَدَني ، اللّهُمَّ عافِني في سَمْعي ، اللّهُمَّ عافِني في بَصَري ، لا إلهَ إلاّ أَنْتَ","tr":"Allaahoemma 'aafinie fie badanie, Allaahoemma 'aafinie fie sam'ie, Allaahoemma 'aafinie fie basarie, laa ilaaha illaa ant.","nl":"O Allah, geef mij gezondheid in mijn lichaam. O Allah, geef mij gezondheid in mijn gehoor. O Allah, geef mij gezondheid in mijn zicht. Er is geen god dan U.","ref":"Abu Dawud, Ahmad","count":3,"note":null,"sunnah":null},{"id":"ya-hayy","cats":["ochtend","avond"],"title":"O Levende, o Zelfbestaande","ar":"يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَرْفَةَ عَيْنٍ","tr":"Yaa hayyoe yaa qayyoem, birahmatika astaghieth, aslih lie sja'nie koellah, wa laa takilnie ilaa nafsie tarfata 'ayn.","nl":"O Levende, o Zelfbestaande, bij Uw barmhartigheid zoek ik hulp. Breng al mijn zaken op orde en laat mij geen oogwenk aan mezelf over.","ref":"an-Nasa’i, al-Hakim","count":1,"note":null,"sunnah":null},{"id":"kalimat","cats":["avond"],"title":"Bescherming bij Allahs volmaakte woorden","ar":"أَعوذُ بِكَلِماتِ اللّهِ التّامّاتِ مِنْ شَرِّ ما خَلَق","tr":"A'oedhoe bikalimaati-llaahit-taammaati min sjarri maa khalaq.","nl":"Ik zoek bescherming bij de volmaakte woorden van Allah tegen het kwade van wat Hij geschapen heeft.","ref":"Muslim, at-Tirmidhi","count":3,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s avonds drie keer zegt, wordt die nacht niet geschaad door de steek van een giftig dier.","b":"Muslim 2709, at-Tirmidhi 3604","g":"sahih","gb":null,"l":[["Muslim 2709","https://sunnah.com/muslim:2709a"],["at-Tirmidhi 3604b","https://sunnah.com/tirmidhi:3604b"]]}},{"id":"hasbiya","cats":["ochtend","avond"],"title":"Allah is mij genoeg","ar":"حَسْبِيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَيهِ تَوَكَّلتُ وَهُوَ رَبُّ العَرْشِ العَظيم","tr":"Hasbiya-llaahoe laa ilaaha illaa hoew, 'alayhi tawakkaltoe, wa hoewa rabboel-'arsjil-'adhiem.","nl":"Allah is mij genoeg. Er is geen god dan Hij. Op Hem vertrouw ik, en Hij is de Heer van de geweldige Troon.","ref":"Abu Dawud, Ibn as-Sunni","count":7,"note":"De woorden komen uit de Koran (9:129). Wat in sommige boeken over de beloning wordt gezegd, is een uitspraak van de metgezel Abu ad-Darda', niet van de Profeet ﷺ (Abu Dawud 5081). Al-Albani noemt die overlevering mawdu' (verzonnen).","sunnah":null},{"id":"subhanallah-wa-bihamdihi","cats":["ochtend","avond"],"title":"Glorie zij Allah en lof zij Hem","ar":"سُبْحانَ اللهِ وَبِحَمْدِهِ","tr":"Soebhaana-llaahi wa bihamdih.","nl":"Glorie zij Allah en alle lof zij Hem.","ref":"Muslim","count":100,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit ’s ochtends en ’s avonds honderd keer zegt, met hem komt op de Dag der Opstanding niemand met iets beters, behalve wie hetzelfde of meer zei.","b":"Muslim 2692","g":"sahih","gb":null,"l":[["Muslim 2692","https://sunnah.com/muslim:2692"]]}},{"id":"opstaan","cats":["dagelijks"],"title":"Bij het wakker worden","ar":"الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ","tr":"Al-hamdoe lillaahil-ladhie ahyaanaa ba'da maa amaatanaa wa ilayhin-noesjoer.","nl":"Alle lof zij Allah, Die ons weer tot leven bracht nadat Hij ons had laten sterven (in de slaap), en tot Hem is de opstanding.","ref":"al-Bukhari, Muslim","count":1,"note":null,"sunnah":null},{"id":"wudu-1","cats":["dagelijks"],"title":"Na de wudu","ar":"أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّداً عَبْدُهُ وَرَسُولُهُ","tr":"Asjhadoe an laa ilaaha illa-llaahoe wahdahoe laa sjariekalah, wa asjhadoe anna Moehammadan 'abdoehoe wa rasoeloeh.","nl":"Ik getuig dat er geen god is dan Allah alleen, zonder deelgenoot, en ik getuig dat Mohammed Zijn dienaar en boodschapper is.","ref":"Muslim","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie de wudu goed verricht en dit daarna zegt, voor hem worden de acht poorten van het Paradijs geopend; hij mag binnengaan door welke hij wil.","b":"Muslim 234","g":"sahih","gb":null,"l":[["Muslim 234","https://sunnah.com/muslim:234a"]]}},{"id":"wudu-2","cats":["dagelijks"],"title":"Na de wudu (vervolg)","ar":"اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ","tr":"Allaahoemma dj'alnie minat-tawwaabiena wadj'alnie minal-moetatahhirien.","nl":"O Allah, maak mij tot een van hen die zich berouwvol tot U wenden, en tot een van hen die zich reinigen.","ref":"at-Tirmidhi","count":1,"note":null,"sunnah":null},{"id":"huis-uit","cats":["dagelijks"],"title":"Bij het verlaten van het huis","ar":"بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلاَّ بِاللَّهِ","tr":"Bismillaah, tawakkaltoe 'ala-llaah, wa laa hawla wa laa qoewwata illaa billaah.","nl":"In de naam van Allah. Ik vertrouw op Allah, en er is geen kracht en geen macht dan bij Allah.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: tegen wie dit zegt bij het verlaten van zijn huis, wordt gezegd: je bent geleid, het is genoeg voor je en je bent beschermd. En de shaytaan gaat bij hem weg.","b":"Abu Dawud 5095, at-Tirmidhi 3426","g":"sahih","gb":"al-Albani","l":[["Abu Dawud 5095","https://sunnah.com/abudawud:5095"],["at-Tirmidhi 3426",null]]}},{"id":"huis-in","cats":["dagelijks"],"title":"Bij het binnenkomen van het huis","ar":"بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا","tr":"Bismillaahi waladjnaa, wa bismillaahi kharadjnaa, wa 'ala-llaahi rabbinaa tawakkalnaa.","nl":"In de naam van Allah gaan wij naar binnen en in de naam van Allah gaan wij naar buiten, en op Allah, onze Heer, vertrouwen wij.","ref":"Abu Dawud","count":1,"note":"Groet daarna je huisgenoten met salaam.","sunnah":{"f":"De Profeet ﷺ zei: als iemand bij het binnenkomen van zijn huis en bij het eten Allah gedenkt, zegt de shaytaan: hier is geen slaapplaats en geen avondeten voor jullie.","b":"Muslim 2018","g":"sahih","gb":null,"l":[["Muslim 2018","https://sunnah.com/muslim:2018"]]}},{"id":"moskee-in","cats":["dagelijks"],"title":"Bij het binnengaan van de moskee","ar":"بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ","tr":"Bismillaah, was-salaatoe was-salaamoe 'alaa rasoeli-llaah. Allaahoemma-ftah lie abwaaba rahmatik.","nl":"In de naam van Allah, en vrede en zegeningen zij met de Boodschapper van Allah. O Allah, open voor mij de poorten van Uw barmhartigheid.","ref":"Muslim, Abu Dawud","count":1,"note":"Ga met je rechtervoet naar binnen.","sunnah":null},{"id":"moskee-uit","cats":["dagelijks"],"title":"Bij het verlaten van de moskee","ar":"بِسْمِ اللَّهِ وَالصّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِك، اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ","tr":"Bismillaahi was-salaatoe was-salaamoe 'alaa rasoeli-llaah. Allaahoemma innie as-aloeka min fadlik. Allaahoemma'simnie minasj-sjaytaanir-radjiem.","nl":"In de naam van Allah, en vrede en zegeningen zij met de Boodschapper van Allah. O Allah, ik vraag U om Uw gunst. O Allah, bescherm mij tegen de vervloekte Satan.","ref":"Muslim, Ibn Majah","count":1,"note":"Ga met je linkervoet naar buiten.","sunnah":null},{"id":"eten-voor","cats":["dagelijks"],"title":"Voor het eten","ar":"بِسْمِ اللَّهِ","tr":"Bismillaah.","nl":"In de naam van Allah.","ref":"Abu Dawud, at-Tirmidhi","count":1,"note":null,"alt":{"label":"Vergeten aan het begin?","ar":"بِسْمِ اللَّهِ فِي أَوَّلِهِ وَآخِرِهِ","tr":"Bismillaahi fie awwalihie wa aakhirih.","nl":"In de naam van Allah, aan het begin en aan het einde."},"sunnah":{"f":"De Profeet ﷺ zei: de shaytaan eet mee van voedsel waarover de naam van Allah niet is genoemd. Ben je het vergeten, zeg dan: bismillaahi awwalahoe wa aakhirah.","b":"Muslim 2017, Abu Dawud 3767, at-Tirmidhi 1858","g":"sahih","gb":null,"l":[["Muslim 2017","https://sunnah.com/muslim:2017"],["Abu Dawud 3767","https://sunnah.com/abudawud:3767"]]}},{"id":"eten-na","cats":["dagelijks"],"title":"Na het eten","ar":"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ، مِنْ غَيْرِ حَوْلٍ مِنِّي وَلاَ قُوَّةٍ","tr":"Al-hamdoe lillaahil-ladhie at'amanie haadhaa, wa razaqaniehi, min ghayri hawlin minnie wa laa qoewwah.","nl":"Alle lof zij Allah, Die mij dit te eten gaf en mij ermee voorzag, zonder enige kracht of macht van mijzelf.","ref":"Abu Dawud, at-Tirmidhi, Ibn Majah","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit na het eten zegt, diens eerdere zonden worden vergeven.","b":"Abu Dawud 4023, at-Tirmidhi 3458, Ibn Majah 3285","g":"hasan","gb":"al-Albani","l":[["Abu Dawud 4023","https://sunnah.com/abudawud:4023"],["at-Tirmidhi 3458",null]]}},{"id":"iftar","cats":["dagelijks"],"title":"Bij het verbreken van het vasten","ar":"ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ","tr":"Dhahabadh-dhama-oe wabtallatil-'oeroeq, wa thabatal-adjroe in sjaa-a-llaah.","nl":"De dorst is verdwenen, de aderen zijn bevochtigd, en de beloning staat vast, als Allah het wil.","ref":"Abu Dawud","count":1,"note":null,"sunnah":null},{"id":"na-adhan","cats":["dagelijks"],"title":"Na de adhan","ar":"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلاَةِ الْقَائِمَةِ، آتِ مُحَمَّداً الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامَاً مَحمُوداً الَّذِي وَعَدْتَهُ","tr":"Allaahoemma rabba haadhihid-da'watit-taammah, was-salaatil-qaa-imah, aati Moehammadanil-wasielata wal-fadielah, wab'ath-hoe maqaaman mahmoedanil-ladhie wa'adtah.","nl":"O Allah, Heer van deze volmaakte oproep en van het gebed dat zal worden verricht: geef Mohammed de wasiela en de voortreffelijkheid, en laat hem opstaan op de geprezen plaats die U hem hebt beloofd.","ref":"al-Bukhari","count":1,"note":null,"sunnah":{"f":"De Profeet ﷺ zei: wie dit zegt na het horen van de oproep, voor hem is mijn voorspraak verzekerd op de Dag der Opstanding.","b":"al-Bukhari 614","g":"sahih","gb":null,"l":[["al-Bukhari 614","https://sunnah.com/bukhari:614"]]}},{"id":"slapen","cats":["dagelijks"],"title":"Voor het slapen","ar":"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","tr":"Bismika-llaahoemma amoetoe wa ahyaa.","nl":"In Uw naam, o Allah, sterf ik en leef ik.","ref":"al-Bukhari","count":1,"note":null,"sunnah":null}];
+const QIDX={"j":[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]],"q":[[1,1],[2,26],[2,44],[2,60],[2,75],[2,92],[2,106],[2,124],[2,142],[2,158],[2,177],[2,189],[2,203],[2,219],[2,233],[2,243],[2,253],[2,263],[2,272],[2,283],[3,15],[3,33],[3,52],[3,75],[3,93],[3,113],[3,133],[3,153],[3,171],[3,186],[4,1],[4,12],[4,24],[4,36],[4,58],[4,74],[4,88],[4,100],[4,114],[4,135],[4,148],[4,163],[5,1],[5,12],[5,27],[5,41],[5,51],[5,67],[5,82],[5,97],[5,109],[6,13],[6,36],[6,59],[6,74],[6,95],[6,111],[6,127],[6,141],[6,151],[7,1],[7,31],[7,47],[7,65],[7,88],[7,117],[7,142],[7,156],[7,171],[7,189],[8,1],[8,22],[8,41],[8,61],[9,1],[9,19],[9,34],[9,46],[9,60],[9,75],[9,93],[9,111],[9,122],[10,11],[10,26],[10,53],[10,71],[10,90],[11,6],[11,24],[11,41],[11,61],[11,84],[11,108],[12,7],[12,30],[12,53],[12,77],[12,101],[13,5],[13,19],[13,35],[14,10],[14,28],[15,1],[15,50],[16,1],[16,30],[16,51],[16,75],[16,90],[16,111],[17,1],[17,23],[17,50],[17,70],[17,99],[18,17],[18,32],[18,51],[18,75],[18,99],[19,22],[19,59],[20,1],[20,55],[20,83],[20,111],[21,1],[21,29],[21,51],[21,83],[22,1],[22,19],[22,38],[22,60],[23,1],[23,36],[23,75],[24,1],[24,21],[24,35],[24,53],[25,1],[25,21],[25,53],[26,1],[26,52],[26,111],[26,181],[27,1],[27,27],[27,56],[27,82],[28,12],[28,29],[28,51],[28,76],[29,1],[29,26],[29,46],[30,1],[30,31],[30,54],[31,22],[32,11],[33,1],[33,18],[33,31],[33,51],[33,60],[34,10],[34,24],[34,46],[35,15],[35,41],[36,28],[36,60],[37,22],[37,83],[37,145],[38,21],[38,52],[39,8],[39,32],[39,53],[40,1],[40,21],[40,41],[40,66],[41,9],[41,25],[41,47],[42,13],[42,27],[42,51],[43,24],[43,57],[44,17],[45,12],[46,1],[46,21],[47,10],[47,33],[48,18],[49,1],[49,14],[50,27],[51,31],[52,24],[53,26],[54,9],[55,1],[56,1],[56,75],[57,16],[58,1],[58,14],[59,11],[60,7],[62,1],[63,4],[65,1],[66,1],[67,1],[68,1],[69,1],[70,19],[72,1],[73,20],[75,1],[76,19],[78,1],[80,1],[82,1],[84,1],[87,1],[90,1],[94,1],[100,9]],"p":[[1,1],[2,1],[2,6],[2,17],[2,25],[2,30],[2,38],[2,49],[2,58],[2,62],[2,70],[2,77],[2,84],[2,89],[2,94],[2,102],[2,106],[2,113],[2,120],[2,127],[2,135],[2,142],[2,146],[2,154],[2,164],[2,170],[2,177],[2,182],[2,187],[2,191],[2,197],[2,203],[2,211],[2,216],[2,220],[2,225],[2,231],[2,234],[2,238],[2,246],[2,249],[2,253],[2,257],[2,260],[2,265],[2,270],[2,275],[2,282],[2,283],[3,1],[3,10],[3,16],[3,23],[3,30],[3,38],[3,46],[3,53],[3,62],[3,71],[3,78],[3,84],[3,92],[3,101],[3,109],[3,116],[3,122],[3,133],[3,141],[3,149],[3,154],[3,158],[3,166],[3,174],[3,181],[3,187],[3,195],[4,1],[4,7],[4,12],[4,15],[4,20],[4,24],[4,27],[4,34],[4,38],[4,45],[4,52],[4,60],[4,66],[4,75],[4,80],[4,87],[4,92],[4,95],[4,102],[4,106],[4,114],[4,122],[4,128],[4,135],[4,141],[4,148],[4,155],[4,163],[4,171],[4,176],[5,3],[5,6],[5,10],[5,14],[5,18],[5,24],[5,32],[5,37],[5,42],[5,46],[5,51],[5,58],[5,65],[5,71],[5,77],[5,83],[5,90],[5,96],[5,104],[5,109],[5,114],[6,1],[6,9],[6,19],[6,28],[6,36],[6,45],[6,53],[6,60],[6,69],[6,74],[6,82],[6,91],[6,95],[6,102],[6,111],[6,119],[6,125],[6,132],[6,138],[6,143],[6,147],[6,152],[6,158],[7,1],[7,12],[7,23],[7,31],[7,38],[7,44],[7,52],[7,58],[7,68],[7,74],[7,82],[7,88],[7,96],[7,105],[7,121],[7,131],[7,138],[7,144],[7,150],[7,156],[7,160],[7,164],[7,171],[7,179],[7,188],[7,196],[8,1],[8,9],[8,17],[8,26],[8,34],[8,41],[8,46],[8,53],[8,62],[8,70],[9,1],[9,7],[9,14],[9,21],[9,27],[9,32],[9,37],[9,41],[9,48],[9,55],[9,62],[9,69],[9,73],[9,80],[9,87],[9,94],[9,100],[9,107],[9,112],[9,118],[9,123],[10,1],[10,7],[10,15],[10,21],[10,26],[10,34],[10,43],[10,54],[10,62],[10,71],[10,79],[10,89],[10,98],[10,107],[11,6],[11,13],[11,20],[11,29],[11,38],[11,46],[11,54],[11,63],[11,72],[11,82],[11,89],[11,98],[11,109],[11,118],[12,5],[12,15],[12,23],[12,31],[12,38],[12,44],[12,53],[12,64],[12,70],[12,79],[12,87],[12,96],[12,104],[13,1],[13,6],[13,14],[13,19],[13,29],[13,35],[13,43],[14,6],[14,11],[14,19],[14,25],[14,34],[14,43],[15,1],[15,16],[15,32],[15,52],[15,71],[15,91],[16,7],[16,15],[16,27],[16,35],[16,43],[16,55],[16,65],[16,73],[16,80],[16,88],[16,94],[16,103],[16,111],[16,119],[17,1],[17,8],[17,18],[17,28],[17,39],[17,50],[17,59],[17,67],[17,76],[17,87],[17,97],[17,105],[18,5],[18,16],[18,21],[18,28],[18,35],[18,46],[18,54],[18,62],[18,75],[18,84],[18,98],[19,1],[19,12],[19,26],[19,39],[19,52],[19,65],[19,77],[19,96],[20,13],[20,38],[20,52],[20,65],[20,77],[20,88],[20,99],[20,114],[20,126],[21,1],[21,11],[21,25],[21,36],[21,45],[21,58],[21,73],[21,82],[21,91],[21,102],[22,1],[22,6],[22,16],[22,24],[22,31],[22,39],[22,47],[22,56],[22,65],[22,73],[23,1],[23,18],[23,28],[23,43],[23,60],[23,75],[23,90],[23,105],[24,1],[24,11],[24,21],[24,28],[24,32],[24,37],[24,44],[24,54],[24,59],[24,62],[25,3],[25,12],[25,21],[25,33],[25,44],[25,56],[25,68],[26,1],[26,20],[26,40],[26,61],[26,84],[26,112],[26,137],[26,160],[26,184],[26,207],[27,1],[27,14],[27,23],[27,36],[27,45],[27,56],[27,64],[27,77],[27,89],[28,6],[28,14],[28,22],[28,29],[28,36],[28,44],[28,51],[28,60],[28,71],[28,78],[28,85],[29,7],[29,15],[29,24],[29,31],[29,39],[29,46],[29,53],[29,64],[30,6],[30,16],[30,25],[30,33],[30,42],[30,51],[31,1],[31,12],[31,20],[31,29],[32,1],[32,12],[32,21],[33,1],[33,7],[33,16],[33,23],[33,31],[33,36],[33,44],[33,51],[33,55],[33,63],[34,1],[34,8],[34,15],[34,23],[34,32],[34,40],[34,49],[35,4],[35,12],[35,19],[35,31],[35,39],[35,45],[36,13],[36,28],[36,41],[36,55],[36,71],[37,1],[37,25],[37,52],[37,77],[37,103],[37,127],[37,154],[38,1],[38,17],[38,27],[38,43],[38,62],[38,84],[39,6],[39,11],[39,22],[39,32],[39,41],[39,48],[39,57],[39,68],[39,75],[40,8],[40,17],[40,26],[40,34],[40,41],[40,50],[40,59],[40,67],[40,78],[41,1],[41,12],[41,21],[41,30],[41,39],[41,47],[42,1],[42,11],[42,16],[42,23],[42,32],[42,45],[42,52],[43,11],[43,23],[43,34],[43,48],[43,61],[43,74],[44,1],[44,19],[44,40],[45,1],[45,14],[45,23],[45,33],[46,6],[46,15],[46,21],[46,29],[47,1],[47,12],[47,20],[47,30],[48,1],[48,10],[48,16],[48,24],[48,29],[49,5],[49,12],[50,1],[50,16],[50,36],[51,7],[51,31],[51,52],[52,15],[52,32],[53,1],[53,27],[53,45],[54,7],[54,28],[54,50],[55,17],[55,41],[55,68],[56,17],[56,51],[56,77],[57,4],[57,12],[57,19],[57,25],[58,1],[58,7],[58,12],[58,22],[59,4],[59,10],[59,17],[60,1],[60,6],[60,12],[61,6],[62,1],[62,9],[63,5],[64,1],[64,10],[65,1],[65,6],[66,1],[66,8],[67,1],[67,13],[67,27],[68,16],[68,43],[69,9],[69,35],[70,11],[70,40],[71,11],[72,1],[72,14],[73,1],[73,20],[74,18],[74,48],[75,20],[76,6],[76,26],[77,20],[78,1],[78,31],[79,16],[80,1],[81,1],[82,1],[83,7],[83,35],[85,1],[86,1],[87,16],[89,1],[89,24],[91,1],[92,15],[95,1],[97,1],[98,8],[100,10],[103,1],[106,1],[109,1],[112,1]],"jn":["الٓمٓ","سَيَقُولُ ٱلسُّفَهَآءُ","تِلۡكَ ٱلرُّسُلُ","كُلُّ ٱلطَّعَامِ","وَٱلۡمُحۡصَنَٰتُ","لَّا يُحِبُّ","لَتَجِدَنَّ أَشَدَّ","وَلَوۡ أَنَّنَا","قَالَ ٱلۡمَلَأُ","وَٱعۡلَمُوٓاْ أَنَّمَا","إِنَّمَا ٱلسَّبِيلُ","وَمَا مِن","وَمَآ أُبَرِّئُ","الٓر","سُبۡحَٰنَ ٱلَّذِيٓ","قَالَ أَلَمۡ","ٱقۡتَرَبَ لِلنَّاسِ","قَدۡ أَفۡلَحَ","وَقَالَ ٱلَّذِينَ","فَمَا كَانَ","وَلَا تُجَٰدِلُوٓاْ","وَمَن يَقۡنُتۡ","وَمَآ أَنزَلۡنَا","فَمَنۡ أَظۡلَمُ","إِلَيۡهِ يُرَدُّ","حمٓ","قَالَ فَمَا","قَدۡ سَمِعَ","تَبَٰرَكَ ٱلَّذِي","عَمَّ يَتَسَآءَلُونَ"]};
 </script>
 <script>
 {
@@ -508,12 +561,16 @@ const I = {
   bm: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
   bmo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
   head: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg>',
-  beads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><path d="M12 19.5v2.5"/></svg>',
-  compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
-  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.2 13.2a2.6 2.6 0 1 0 .9 4 2.1 2.1 0 1 1-.9-4z"/></svg>',
-  count: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/></svg>',
-  table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M3.5 14h17M9.5 9v11"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 6.6C9.6 5 6.6 4.6 3.5 5.1v10.7c3.1-.5 6.1-.1 8.5 1.5 2.4-1.6 5.4-2 8.5-1.5V5.1c-3.1-.5-6.1-.1-8.5 1.5z"/><path d="M12 6.6v10.7M7.5 21l4.5-3.7 4.5 3.7"/></svg>',
+  beads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle class="f" cx="12" cy="4.5" r="1.7"/><circle class="f" cx="17.3" cy="6.7" r="1.7"/><circle class="f" cx="19.5" cy="12" r="1.7"/><circle class="f" cx="17.3" cy="17.3" r="1.7"/><circle class="f" cx="6.7" cy="17.3" r="1.7"/><circle class="f" cx="4.5" cy="12" r="1.7"/><circle class="f" cx="6.7" cy="6.7" r="1.7"/><path d="M12 19.2v3" stroke-linecap="round"/></svg>',
+  compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle class="f" cx="12" cy="12" r="9"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4z"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect class="f" x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M15.2 12.6a2.9 2.9 0 1 0 1 4.4 2.3 2.3 0 1 1-1-4.4z"/></svg>',
+  count: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle class="f" cx="12" cy="4.5" r="1.7"/><circle class="f" cx="17.3" cy="6.7" r="1.7"/><circle class="f" cx="19.5" cy="12" r="1.7"/><circle class="f" cx="17.3" cy="17.3" r="1.7"/><circle class="f" cx="6.7" cy="17.3" r="1.7"/><circle class="f" cx="4.5" cy="12" r="1.7"/><circle class="f" cx="6.7" cy="6.7" r="1.7"/><path d="M12 19.2v3" stroke-linecap="round"/></svg>',
+  hands: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M10.8 20.5V8.4a1.9 1.9 0 0 0-3.8 0v6l-1.4-1.6a1.3 1.3 0 0 0-2 1.6l2.6 4.2a4 4 0 0 0 3.4 1.9z"/><path class="f" d="M13.2 20.5V8.4a1.9 1.9 0 0 1 3.8 0v6l1.4-1.6a1.3 1.3 0 0 1 2 1.6l-2.6 4.2a4 4 0 0 1-3.4 1.9z"/></svg>',
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M5.5 16.5a6.5 6.5 0 0 1 13 0z"/><path d="M2.5 16.5h19M12 4v2.4M4.9 7.4l1.7 1.7M19.1 7.4l-1.7 1.7M7.5 20h9"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path class="f" d="M12 2.4 14.81 5.21H18.79V9.19L21.6 12 18.79 14.81V18.79H14.81L12 21.6 9.19 18.79H5.21V14.81L2.4 12 5.21 9.19V5.21H9.19Z"/><circle cx="12" cy="12" r="2.2"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle class="f" cx="15.5" cy="7" r="2.4"/><circle class="f" cx="9.5" cy="17" r="2.4"/></svg>',
+  table: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect class="f" x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M3.5 14.5h17M9.5 9v11"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>'
 };
 $('#plPrev').innerHTML = I.prev; $('#plNext').innerHTML = I.next; $('#plRep').innerHTML = I.rep; $('#plClose').innerHTML = I.close;
@@ -637,11 +694,15 @@ function upcoming(from, n) {
 
 // ---------- Vandaag ----------
 let today = null, dayCache = null;
-function until(ms) {
+const DUHA = 15;
+const PNAME = Object.assign({}, NAME, {duha: 'Duha', third: 'Tahajjud'});
+const PAR = Object.assign({}, ARN, {duha: 'الضحى', third: 'التهجد'});
+const MOOD = {fajr: 'dawn', sunrise: 'dawn', duha: 'day', dhuhr: 'day', asr: 'day', maghrib: 'dusk', isha: 'night', third: 'night'};
+function left(ms) {
   const s = Math.max(0, Math.round(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
-  if (h > 0) return `over ${h} uur` + (m ? ` en ${m} ${m === 1 ? 'minuut' : 'minuten'}` : '');
-  if (m > 0) return `over ${m} ${m === 1 ? 'minuut' : 'minuten'}`;
-  return `over ${s} seconden`;
+  if (h > 0) return `nog ${h} uur` + (m ? ` en ${m} min` : '');
+  if (m > 0) return `nog ${m} ${m === 1 ? 'minuut' : 'minuten'}`;
+  return `nog ${s} seconden`;
 }
 function timeline(now) {
   const ev = [];
@@ -651,6 +712,30 @@ function timeline(now) {
   });
   ev.sort((a, b) => a.ms - b.ms);
   return {next: ev.find(e => e.ms > now), cur: [...ev].reverse().find(e => e.ms <= now)};
+}
+// Alle momenten van de dag, ook zonsopkomst, Duha en het laatste derde van de nacht (zoals Pillars die toont).
+function lastThird(o) {
+  const ns = absMs(o, times(o).maghrib), n1 = addDays(o, 1), ne = absMs(n1, times(n1).fajr);
+  return ne - (ne - ns) / 3;
+}
+function dayEvents() {
+  const ev = [];
+  [-1, 0, 1].forEach(k => {
+    const o = addDays(today, k), t = times(o);
+    const add = (p, mins) => ev.push({p, o, k, mins, ms: absMs(o, mins)});
+    add('fajr', t.fajr); add('sunrise', t.sunrise); add('duha', t.sunrise + DUHA);
+    PRAYERS.slice(1).forEach(p => add(p, t[p]));
+    const lt = lastThird(o);
+    if (lt > absMs(o, t.isha)) ev.push({p: 'third', o, k, ms: lt, mins: wallMins(o, new Date(lt))});
+  });
+  return ev.sort((a, b) => a.ms - b.ms);
+}
+function dayState(now) {
+  const ev = dayEvents();
+  const ni = ev.findIndex(e => e.ms > now);
+  const cur = ev[Math.max(0, ni - 1)], after = ev.slice(ni);
+  const target = cur.p === 'fajr' ? after.find(e => e.p === 'sunrise') : cur.p === 'sunrise' ? after.find(e => e.p === 'duha') : after.find(e => PRAYERS.includes(e.p));
+  return {cur, target};
 }
 // In de zomer valt Isha na middernacht: dan blijft het rooster van gisteren staan tot Fajr.
 function prayerDay(now) {
@@ -671,9 +756,11 @@ function renderDay() {
     const late = k === 'isha' && t[k] >= 1440 ? '<small>na middernacht</small>' : '';
     return `<li data-k="${k}" class="${k === 'sunrise' ? 'sun' : ''}"><span class="n"><b>${NAME[k]}</b><span lang="ar">${ARN[k]}</span>${extra}</span><span class="t">${fmt(t[k])}${iq}${late}</span></li>`;
   }).join('');
+  const lt = lastThird(today);
+  $('#extra').innerHTML = `<span>Duha vanaf <b>${fmt(t.sunrise + DUHA)}</b></span><span>Laatste derde van de nacht vanaf <b>${fmt(wallMins(today, new Date(lt)))}</b></span>`;
   $('#srcNote').textContent = t.src === 'oumma'
-    ? 'Tijden van Moskee El Oumma. Zonsopkomst is berekend.'
-    : `Zelf berekend met ${METHODS[S.method]}, Asr ${S.madhab === 'hanafi' ? 'Hanafi' : 'standaard'}.`;
+    ? 'Tijden van Moskee El Oumma. Zonsopkomst is berekend. Duha begint ongeveer een kwartier na zonsopkomst. Het laatste derde van de nacht is berekend tussen Maghrib en Fajr.'
+    : `Zelf berekend met ${METHODS[S.method]}, Asr ${S.madhab === 'hanafi' ? 'Hanafi' : 'standaard'}. Duha begint ongeveer een kwartier na zonsopkomst.`;
   renderTiles();
   tick(true);
 }
@@ -682,24 +769,27 @@ function tick(force) {
   const now = Date.now(), pd = prayerDay(now);
   if (!today || dkey(pd) !== dkey(today)) { today = pd; renderDay(); return; }
   if ($('#v-vandaag').hidden && !force) return;
-  const a = nowAms(now);
-  const {next, cur} = timeline(now);
-  if (next) {
-    const n = nowAms(next.ms);
-    const tomorrow = (n.y !== a.y || n.m !== a.m || n.d !== a.d) && next.p !== 'isha';
-    $('#nxLbl').textContent = tomorrow ? 'Volgend gebed, morgen' : 'Volgend gebed';
-    $('#nxName').textContent = NAME[next.p];
-    $('#nxAr').textContent = ARN[next.p];
-    $('#nxTime').textContent = fmt(next.mins);
-    $('#nxCount').textContent = until(next.ms - now);
-    $('#nxIqama').textContent = withIqama() ? `iqama ${fmt(next.mins + IQ[next.p])}` : '';
+  const st = dayState(now), {cur, target} = st;
+  $('#nwLbl').textContent = cur.p === 'third' ? 'Nu, het laatste derde van de nacht' : 'Nu';
+  $('#nwName').textContent = PNAME[cur.p];
+  $('#nwAr').textContent = PAR[cur.p];
+  $('#nwLeft').textContent = target ? left(target.ms - now) : '';
+  $('#nwTo').innerHTML = target ? `tot ${target.p === 'sunrise' ? 'zonsopkomst' : PNAME[target.p]} om <b>${fmt(target.mins)}</b>` : '';
+  let iq = '';
+  if (withIqama()) {
+    if (IQ[cur.p] && now < absMs(cur.o, cur.mins + IQ[cur.p])) iq = `iqama <b>${fmt(cur.mins + IQ[cur.p])}</b>`;
+    else if (target && IQ[target.p]) iq = `iqama ${fmt(target.mins + IQ[target.p])}`;
   }
+  $('#nwIq').innerHTML = iq;
+  const hero = $('#hero'), mood = 't-' + MOOD[cur.p];
+  if (!hero.classList.contains(mood)) hero.className = 'hero ' + mood;
   const rel = (now - absMs(today, 0)) / 60000, relMin = Math.floor(rel);
   if (force || relMin !== lastMin) {
     lastMin = relMin;
-    drawBand(dayCache, rel, next);
-    const curP = cur && cur.k === 0 ? cur.p : null;
-    const fajrRunning = cur && cur.p === 'fajr' && cur.k === 0 && rel < dayCache.sunrise;
+    drawArc(now, st);
+    const {next, cur: cp} = timeline(now);
+    const curP = cp && cp.k === 0 ? cp.p : null;
+    const fajrRunning = cp && cp.p === 'fajr' && cp.k === 0 && rel < dayCache.sunrise;
     $$('#times li').forEach(li => {
       const k = li.dataset.k;
       const isCur = k !== 'sunrise' && curP === k && (k !== 'fajr' || fajrRunning);
@@ -710,32 +800,50 @@ function tick(force) {
       if (!isCur && old) old.remove();
     });
     const t = dayCache, notes = [];
-    if (fajrRunning) notes.push(`De Fajr-tijd loopt tot zonsopkomst om ${fmt(t.sunrise)}.`);
     if (rel >= t.maghrib) { const h2 = hijri(today, 1); if (h2) notes.push(`Sinds Maghrib is het ${hstr(h2)}.`); }
     if (rel >= 1440) notes.push(`Na middernacht blijft het rooster van ${DAYN[weekday(today)]} staan tot Fajr, omdat Isha nu na middernacht valt.`);
     $('#dayNote').textContent = notes.join(' ');
     if (relMin % 5 === 0) renderTiles();
   }
 }
-function drawBand(t, nowMin, next) {
-  const svg = $('#band');
-  const w = Math.max(240, Math.round(svg.clientWidth || 320)), h = 64, y0 = 20, bh = 22;
-  const X = m => Math.max(0, Math.min(w, m / 1440 * w));
-  const pc = m => (Math.max(0, Math.min(1440, m)) / 14.4).toFixed(2) + '%';
-  const stops = [[0, '#0a3327'], [t.fajr, '#0a3327'], [t.sunrise, '#c9975a'], [t.sunrise + 50, '#5fa688'], [t.maghrib - 40, '#5fa688'], [t.maghrib, '#c97f45'], [Math.min(t.isha, 1440), '#0a3327'], [1440, '#0a3327']];
-  const order = [['fajr', 1], ['dhuhr', 0], ['asr', 1], ['maghrib', 0], ['isha', 1]];
-  const ticks = order.map(([k, below]) => {
-    const x = X(Math.min(t[k], 1440)), lx = Math.max(18, Math.min(w - 18, x));
-    const isNext = next && next.k === 0 && next.p === k;
-    return `<line x1="${x}" x2="${x}" y1="${y0 - 3}" y2="${y0 + bh + 3}" stroke="currentColor" stroke-opacity="${isNext ? 1 : .75}" stroke-width="${isNext ? 2.5 : 1.25}"/><text x="${lx}" y="${below ? y0 + bh + 16 : y0 - 8}" text-anchor="middle" style="font-weight:${isNext ? 800 : 600};opacity:${isNext ? 1 : .8}">${NAME[k]}</text>`;
+// De dag als een baan: boven de horizon de zon van zonsopkomst tot Maghrib, eronder de nacht.
+function drawArc(now, st) {
+  const svg = $('#arc');
+  const W = Math.max(260, Math.round(svg.clientWidth || 320)), H = 150, H0 = 92, A = 70, B = 34, cx = W / 2, rx = W / 2 - 58;
+  const SR = [], SS = [];
+  for (let k = -1; k <= 2; k++) { const o = addDays(today, k), t = times(o); SR.push(absMs(o, t.sunrise)); SS.push(absMs(o, t.maghrib)); }
+  const ang = ms => {
+    for (let i = 0; i < 3; i++) {
+      if (ms >= SR[i] && ms < SS[i]) return Math.PI * (1 - (ms - SR[i]) / (SS[i] - SR[i]));
+      if (ms >= SS[i] && ms < SR[i + 1]) return -Math.PI * (ms - SS[i]) / (SR[i + 1] - SS[i]);
+    }
+    return 0;
+  };
+  const pt = th => [cx + rx * Math.cos(th), H0 - (th >= 0 ? A : B) * Math.sin(th)];
+  const seg = (a, b) => { const n = 60, out = []; for (let i = 0; i <= n; i++) out.push(pt(ang(a + (b - a) * i / n)).map(v => v.toFixed(1)).join(' ')); return 'M' + out.join('L'); };
+  const {cur, target} = st;
+  const marks = dayEvents().filter(e => e.k === 0 && (PRAYERS.includes(e.p) || e.p === 'sunrise')).map(e => {
+    const th = ang(e.ms), [x, y] = pt(th), on = target && target.p === e.p && target.k === 0;
+    if (e.p === 'sunrise') return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${H0 - 4}" y2="${H0 + 4}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.5"/>`;
+    const c = Math.cos(th), s = Math.sin(th);
+    let lx = x + c * 13, ly = y - s * 13 + 4, anchor = c > .35 ? 'start' : c < -.35 ? 'end' : 'middle';
+    if (Math.abs(s) < .2) { lx = x + (c > 0 ? 7 : -7); ly = H0 - 8; anchor = c > 0 ? 'start' : 'end'; }
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 4.5 : 3.5}" fill="currentColor" fill-opacity="${on ? 1 : .7}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" style="font-weight:${on ? 800 : 600};opacity:${on ? 1 : .8}">${NAME[e.p]}</text>`;
   }).join('');
-  const nx = X(nowMin);
-  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-  svg.innerHTML = `<defs><linearGradient id="sky" x1="0" x2="1" y1="0" y2="0">${stops.map(([m, c]) => `<stop offset="${pc(m)}" stop-color="${c}"/>`).join('')}</linearGradient></defs>
-    <rect x="0" y="${y0}" width="${w}" height="${bh}" rx="${bh / 2}" fill="url(#sky)"/>
-    ${ticks}
-    <line x1="${nx}" x2="${nx}" y1="${y0 - 5}" y2="${y0 + bh + 5}" stroke="#0f4c3a" stroke-width="6"/>
-    <line x1="${nx}" x2="${nx}" y1="${y0 - 5}" y2="${y0 + bh + 5}" stroke="var(--gold)" stroke-width="3"/><circle cx="${nx}" cy="${y0 + bh / 2}" r="6" fill="var(--gold)" stroke="#0f4c3a" stroke-width="2"/>`;
+  const th = ang(now), [sx, sy] = pt(th), day = th >= 0;
+  const body = day
+    ? `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="18" fill="url(#glow)"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7.5" fill="var(--gold)"/>`
+    : `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#f1f7f3" mask="url(#moon)"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label', `Waar we zijn in de dag: ${PNAME[cur.p]}${target ? `, ${left(target.ms - now)} tot ${target.p === 'sunrise' ? 'zonsopkomst' : PNAME[target.p]}` : ''}.`);
+  svg.innerHTML = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#e5b85f" stop-opacity=".55"/><stop offset="1" stop-color="#e5b85f" stop-opacity="0"/></radialGradient>
+      <mask id="moon"><rect width="${W}" height="${H}" fill="#fff"/><circle cx="${(sx + 3.5).toFixed(1)}" cy="${(sy - 2.5).toFixed(1)}" r="6" fill="#000"/></mask></defs>
+    <line x1="10" x2="${W - 10}" y1="${H0}" y2="${H0}" stroke="currentColor" stroke-opacity=".22" stroke-width="1"/>
+    <path d="M${cx - rx} ${H0}A${rx} ${A} 0 0 1 ${cx + rx} ${H0}" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/>
+    <path d="M${cx + rx} ${H0}A${rx} ${B} 0 0 1 ${cx - rx} ${H0}" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 5"/>
+    ${target ? `<path d="${seg(cur.ms, target.ms)}" fill="none" stroke="var(--gold)" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>` : ''}
+    <path d="${seg(cur.ms, now)}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+    ${marks}${body}`;
 }
 
 // ---------- tiles ----------
@@ -748,22 +856,32 @@ function duaNow() {
   if (m >= dayCache.asr && m < dayCache.isha) return 'avond';
   return 'gebed';
 }
-function renderTiles() {
-  if (!today) return;
+function renderQuick() {
   const lr = lastRead && META[lastRead.s - 1];
   const q = Math.round(qibla());
-  const nx = upcoming(today, 1)[0];
-  const dn = {ochtend: 'Nu: ochtend-adhkar', avond: 'Nu: avond-adhkar', gebed: 'Na het gebed en dagelijks'}[duaNow()];
-  $('#tiles').innerHTML = `
-    <a class="tile wide" href="${lr ? '#soera-' + lastRead.s : '#koran'}"><span class="ic">${I.book}</span><span><b>Koran</b><span class="s">${lr ? `Verder lezen: ${esc(lr[1])}, vers ${lastRead.v}` : (SITE ? 'Hele Koran met voordracht, tajweed en vertaling' : 'Tajweed, vertaling en voordrachten')}</span></span><span lang="ar">${lr ? esc(lr[2]) : 'القرآن'}</span></a>
-    <a class="tile" href="#duas"><span class="ic">${I.beads}</span><b>Dua's en adhkar</b><span class="s">${dn}</span></a>
-    <a class="tile" href="#kalender"><span class="ic">${I.cal}</span><b>Kalender</b><span class="s">${nx ? esc(nx.e.n) + ', ' + shortDate(nx.o) : esc(hstr(hijri(today)))}</span></a>
-    <a class="tile" href="#qibla"><span class="ic">${I.compass}</span><b>Qibla</b><span class="s">${q}° ${DIRS[Math.round(q / 22.5) % 16]}</span></a>
-    <a class="tile" href="#tasbih"><span class="ic">${I.count}</span><b>Tasbih</b><span class="s">${tb.count ? `${tb.count} geteld` : 'Tel je dhikr'}</span></a>
-    <a class="tile wide slim" href="#rooster"><span class="ic">${I.table}</span><span><b>Gebedstijden</b><span class="s">Maandrooster ${MON[today.m - 1]}</span></span>${I.chev.replace('<svg', '<svg width="20" height="20" style="color:var(--muted)"')}</a>`;
+  const dn = {ochtend: 'Ochtend', avond: 'Avond', gebed: 'Na het gebed'}[duaNow()];
+  $('#quick').innerHTML = `<a href="${lr ? '#soera-' + lastRead.s : '#koran'}" data-resume="${lr ? 1 : 0}"><span class="ic">${I.book}</span><b>Koran</b><small>${lr ? esc(lr[1]) : 'Lezen'}</small></a>
+    <a href="#duas"><span class="ic">${I.hands}</span><b>Dua's</b><small>${dn}</small></a>
+    <a href="#qibla"><span class="ic">${I.compass}</span><b>Qibla</b><small>${q}°</small></a>
+    <a href="#tasbih"><span class="ic">${I.beads}</span><b>Tasbih</b><small>${tb.count ? tb.count + ' geteld' : 'Tellen'}</small></a>`;
 }
-
-$('#tiles').addEventListener('click', e => { const a = e.target.closest('a[href^="#soera-"]'); if (a && lastRead) pendingVerse = lastRead.v; });
+function renderTiles() {
+  if (!today) return;
+  renderQuick();
+  const nx = upcoming(today, 1)[0], dd = nx ? dayDiff(today, nx.o) : 0;
+  $('#tiles').innerHTML = `<a class="tile" href="#kalender"><span class="ic">${I.cal}</span><span><b>${nx ? esc(nx.e.n) : 'Kalender'}</b><span class="s">${nx ? `${longDate(nx.o)}, ${dd === 0 ? 'vandaag' : dd === 1 ? 'morgen' : `over ${dd} dagen`}` : esc(hstr(hijri(today)))}</span></span>${I.chev}</a>
+    <a class="tile" href="#rooster"><span class="ic">${I.table}</span><span><b>Maandrooster</b><span class="s">Alle gebedstijden van ${MON[today.m - 1]}</span></span>${I.chev}</a>`;
+}
+$('#quick').addEventListener('click', e => { const a = e.target.closest('a[data-resume="1"]'); if (a && lastRead) pendingVerse = lastRead.v; });
+function renderMeer() {
+  const q = Math.round(qibla());
+  $('#mlist').innerHTML = [
+    ['#qibla', I.compass, 'Qibla', `${q}° ${DIRS[Math.round(q / 22.5) % 16]}, met kompas`],
+    ['#tasbih', I.beads, 'Tasbih', tb.count ? `${tb.count} geteld` : 'Tel je dhikr'],
+    ['#rooster', I.table, 'Gebedstijden', `Maandrooster ${MON[(today || {m: 1}).m - 1]}`],
+    ['#instellingen', I.gear, 'Instellingen', 'Gebedstijden, Koran, kalender en privacy']
+  ].map(([h, ic, b, s]) => `<a class="tile" href="${h}"><span class="ic">${ic}</span><span><b>${b}</b><span class="s">${esc(s)}</span></span>${I.chev}</a>`).join('');
+}
 
 // ---------- sheet ----------
 let lastFocus = null, sheetMode = '';
@@ -941,6 +1059,13 @@ function basmHtml() {
 let curSurah = 0, audioOnly = false, marksOnly = false;
 if (SITE) $('#qAudioOnly').hidden = true;
 let lastRead = load('lastRead', null);
+let ixMode = 's';
+const QK = new Map();
+QIDX.q.forEach(([s, v], i) => { const k = s * 1000 + v; QK.set(k, Object.assign(QK.get(k) || {}, {q: i + 1})); });
+QIDX.p.forEach(([s, v], i) => { const k = s * 1000 + v; QK.set(k, Object.assign(QK.get(k) || {}, {pg: i + 1})); });
+const PK = QIDX.p.map(([s, v]) => s * 1000 + v), JK = QIDX.j.map(([s, v]) => s * 1000 + v);
+const rankOf = (arr, key) => { let lo = 0, hi = arr.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (arr[mid] <= key) lo = mid; else hi = mid - 1; } return lo + 1; };
+const posName = ([s, v]) => `${META[s - 1][1]} ${v}`;
 let marks = load('marks', []);
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['`’\-\s]/g, '').toLowerCase();
 function renderSurahList() {
@@ -949,6 +1074,13 @@ function renderSurahList() {
   if (audioOnly) items = items.filter(m => hasAudio(m[0]));
   if (marksOnly) {
     $('#surahs').innerHTML = marks.length ? marks.slice().sort((a, b) => a.s - b.s || a.v - b.v).map(x => { const m = META[x.s - 1]; return `<li><a href="#soera-${x.s}" data-v="${x.v}"><span class="no">${x.s}</span><span class="t"><b>${esc(m[1])}, vers ${x.v}</b><span>${esc(m[3])}</span></span><span lang="ar">${esc(m[2])}</span></a></li>`; }).join('') : '<li class="note" style="padding:14px 2px">Nog geen bladwijzers. Tik in een soera op het bladwijzer-icoon bij een vers.</li>';
+  } else if (ixMode === 'j') {
+    const lrJ = lastRead ? rankOf(JK, lastRead.s * 1000 + lastRead.v) : 0;
+    $('#surahs').innerHTML = QIDX.j.map((sv, i) => {
+      const n = i + 1, h2 = QIDX.q[i * 8 + 4];
+      if (q && String(n) !== q) return '';
+      return `<li class="j"><a href="#soera-${sv[0]}" data-v="${sv[1]}"><span class="no">${n}</span><span class="t"><b>Djoez ${n}${lrJ === n ? ' <span class="now">hier was je</span>' : ''}</b><span>Vanaf ${esc(posName(sv))}</span></span><span lang="ar">${esc(QIDX.jn[i])}</span></a><div class="hz"><a href="#soera-${sv[0]}" data-v="${sv[1]}">Hizb ${2 * n - 1}</a><a href="#soera-${h2[0]}" data-v="${h2[1]}">Hizb ${2 * n}: ${esc(posName(h2))}</a></div></li>`;
+    }).join('') || '<li class="note" style="padding:14px 2px">Geen djoez gevonden. Zoek op een nummer van 1 tot 30.</li>';
   } else {
     $('#surahs').innerHTML = items.map(m => `<li><a href="#soera-${m[0]}"><span class="no">${m[0]}</span><span class="t"><b>${esc(m[1])}</b><span>${esc(m[3])}, ${m[5]} verzen${hasAudio(m[0]) ? I.head.replace('<svg', '<svg aria-label="met voordracht"') : ''}</span></span><span lang="ar">${esc(m[2])}</span></a></li>`).join('') || '<li class="note" style="padding:14px 2px">Geen soera gevonden.</li>';
   }
@@ -956,6 +1088,14 @@ function renderSurahList() {
   if (lastRead && !marksOnly) { const m = META[lastRead.s - 1]; rb.hidden = false; rb.innerHTML = `<span><b>Verder lezen</b><span>${esc(m[1])}, vers ${lastRead.v}</span></span><span lang="ar">${esc(m[2])}</span>`; } else rb.hidden = true;
 }
 $('#qSearch').addEventListener('input', renderSurahList);
+$('.seg2').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ix]');
+  if (!b) return;
+  ixMode = b.dataset.ix; marksOnly = false; $('#qMarks').setAttribute('aria-pressed', 'false');
+  $$('.seg2 button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  $('#qSearch').placeholder = ixMode === 'j' ? 'Zoek op nummer van de djoez' : 'Zoek op naam of nummer';
+  renderSurahList();
+});
 $('#qAudioOnly').addEventListener('click', e => { audioOnly = !audioOnly; marksOnly = false; e.currentTarget.setAttribute('aria-pressed', String(audioOnly)); $('#qMarks').setAttribute('aria-pressed', 'false'); renderSurahList(); });
 $('#qMarks').addEventListener('click', e => { marksOnly = !marksOnly; audioOnly = false; e.currentTarget.setAttribute('aria-pressed', String(marksOnly)); $('#qAudioOnly').setAttribute('aria-pressed', 'false'); renderSurahList(); });
 $('#qResume').addEventListener('click', () => { if (lastRead) { pendingVerse = lastRead.v; location.hash = 'soera-' + lastRead.s; } });
@@ -986,15 +1126,25 @@ async function openSurah(s, v) {
   const tr = S.trans === 'none' ? null : DATA[S.trans];
   const basm = (s !== 1 && s !== 9) ? `<p class="basm" id="basm" lang="ar">${basmHtml()}</p>` : '';
   const note = has ? '' : `<p class="rnote">In deze Claude-versie zijn alleen ${esc(SEL)} te beluisteren. De hele Koran met alle reciteurs staat in de websiteversie.</p>`;
-  $('#qBody').innerHTML = `<div class="rtitle"><span lang="ar">${esc(m[2])}</span><b>${esc(m[1])}</b><span>${esc(m[3])}, ${m[4] === 'M' ? 'Mekkaans' : 'Medinaans'}, ${m[5]} verzen</span></div>${note}${basm}` +
+  $('#qBody').innerHTML = `<div class="rtitle"><span lang="ar">${esc(m[2])}</span><b>${esc(m[1])}</b><span>${esc(m[3])}, ${m[4] === 'M' ? 'Mekkaans' : 'Medinaans'}, ${m[5]} verzen</span><span>Djoez ${rankOf(JK, s * 1000 + 1)}, pagina ${rankOf(PK, s * 1000 + 1)}</span></div>${note}${basm}` +
     Array.from({length: m[5]}, (_, i) => {
-      const n = i + 1, mk = marks.some(x => x.s === s && x.v === n);
-      return `<div class="ayah${lastRead && lastRead.s === s && lastRead.v === n ? ' cur' : ''}" id="a${n}" data-v="${n}"><div class="at"><span class="vn">${n}</span><span class="sp"></span>${has ? `<button class="ab" data-play="${n}" aria-label="Afspelen vanaf vers ${n}">${I.play}</button>` : ''}<button class="ab bm" aria-pressed="${mk}" aria-label="Bladwijzer bij vers ${n}">${mk ? I.bm : I.bmo}</button></div><p class="ar" lang="ar">${arHtml(s, i)}</p>${tr ? `<p class="tr"${S.trans === 'en' ? ' lang="en"' : ''}>${esc(tr[s - 1][i])}</p>` : ''}</div>`;
+      const n = i + 1, mk = marks.some(x => x.s === s && x.v === n), qk = QK.get(s * 1000 + n);
+      let pre = '';
+      if (qk && qk.pg && n > 1) pre += `<div class="pg">Pagina ${qk.pg}</div>`;
+      if (qk && qk.q) {
+        const h = Math.ceil(qk.q / 4), part = (qk.q - 1) % 4, j = part === 0 && h % 2 === 1 ? (h + 1) / 2 : 0;
+        pre += `<div class="qm${j ? ' jz' : ''}"><span class="rub" aria-hidden="true">\u06de</span>${j ? `Djoez ${j}, hizb ${h}` : part === 0 ? `Hizb ${h}` : `${['', '\u00bc', '\u00bd', '\u00be'][part]} hizb ${h}`}</div>`;
+      }
+      return pre + `<div class="ayah${lastRead && lastRead.s === s && lastRead.v === n ? ' cur' : ''}" id="a${n}" data-v="${n}"><div class="at"><span class="vn">${n}</span><span class="sp"></span>${has ? `<button class="ab" data-play="${n}" aria-label="Afspelen vanaf vers ${n}">${I.play}</button>` : ''}<button class="ab bm" aria-pressed="${mk}" aria-label="Bladwijzer bij vers ${n}">${mk ? I.bm : I.bmo}</button></div><p class="ar" lang="ar">${arHtml(s, i)}</p>${tr ? `<p class="tr"${S.trans === 'en' ? ' lang="en"' : ''}>${esc(tr[s - 1][i])}</p>` : ''}</div>`;
     }).join('');
   if (P.s === s) markPlaying();
   const target = v || pendingVerse;
   pendingVerse = 0;
-  if (target > 1) { const el = document.getElementById('a' + target); if (el) el.scrollIntoView({block: 'center'}); }
+  if (target > 1) {
+    let el = document.getElementById('a' + target);
+    while (el && el.previousElementSibling && /\b(qm|pg)\b/.test(el.previousElementSibling.className)) el = el.previousElementSibling;
+    if (el) el.scrollIntoView({block: 'start'});
+  }
 }
 $('#qBody').addEventListener('click', e => {
   const rb = e.target.closest('[data-rec]');
@@ -1027,7 +1177,6 @@ function readOpts() {
   openSheet('Weergave', `<h3>Arabisch schrift</h3><div class="choice">${radio('o-script', SCRIPTS, S.script)}</div>
     ${S.script === 'tajweed' ? `<ul class="legend">${LEGEND.map(([g, l]) => `<li style="color:var(--tj-${g})"><i></i><span style="color:var(--ink)">${esc(l)}</span></li>`).join('')}</ul>` : ''}
     <h3>Vertaling</h3><div class="choice">${radio('o-trans', TRANS, S.trans)}</div>
-    <h3>Reciteur</h3>${recRadio('o-rec')}
     <h3>Grootte van de Arabische tekst</h3><div class="stepper"><button class="icon-btn" data-ar="-2" aria-label="Kleiner">A−</button><output id="oAr">${S.arSize}</output><button class="icon-btn" data-ar="2" aria-label="Groter">A+</button></div>`, 'read');
   $('#sheet .card').scrollTop = y;
 }
@@ -1048,6 +1197,12 @@ $('#sheetBody').addEventListener('click', e => {
   root.style.setProperty('--ars', S.arSize + 'px'); $('#oAr').textContent = S.arSize;
 });
 $('#rOpts').addEventListener('click', readOpts);
+let saveT = 0;
+window.addEventListener('scroll', () => {
+  if (!curSurah || $('#qRead').hidden) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { const v = visibleVerse(); if (v && curSurah && !$('#qRead').hidden) { lastRead = {s: curSurah, v}; save('lastRead', lastRead); } }, 900);
+}, {passive: true});
 function visibleVerse() {
   const els = $$('#qBody .ayah');
   const top = 70;
@@ -1175,6 +1330,7 @@ function media() {
 
 // ---------- Dua's ----------
 let seg = null;
+const GRADE = {sahih: 'Sahih', hasan: 'Hasan', daif: "Da'if (zwak)"};
 const counts = {};
 const nlHtml = nl => Array.isArray(nl) ? nl.map(([n, t]) => `<sup>${n}</sup>${esc(t)} `).join('') : esc(nl);
 function duaCard(d) {
@@ -1190,11 +1346,13 @@ function duaCard(d) {
     if (nl) body += `<p class="nl">${nlHtml(d.nl)}</p>`;
   }
   if (d.alt) body += `<div class="alt"><b>${esc(d.alt.label)}</b><p class="ar sm" lang="ar">${esc(d.alt.ar)}</p>${tr ? `<p class="tr">${esc(d.alt.tr)}</p>` : ''}${nl ? `<p class="nl">${esc(d.alt.nl)}</p>` : ''}</div>`;
-  if (d.note) body += `<p class="ref">${esc(d.note)}</p>`;
+  if (d.note) body += `<p class="ref">${rich(d.note)}</p>`;
   const cnt = d.count > 1 && d.kind !== 'tasbih' ? ` Aantal: ${d.count} keer.` : '';
   if (S.sun && d.sunnah) {
     const x = d.sunnah;
-    body += `<div class="sunnah"><p><b>Wat het oplevert</b>${rich(x.f)}</p><p class="src note">Bron: ${esc(x.b)}.${cnt}</p></div>`;
+    const src = x.l && x.l.length ? x.l.map(([lb, u]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(lb)}</a>` : esc(lb)).join(', ') : esc(x.b);
+    const gr = x.g ? ` <span class="grade g-${x.g}">${GRADE[x.g]}</span>${x.gb ? ` volgens ${esc(x.gb)}` : ''}.` : '';
+    body += `<div class="sunnah"><p><b>Wat het oplevert</b>${rich(x.f)}</p><p class="src note">Bron: ${src}.${gr}${cnt}</p></div>`;
   } else body += `<p class="ref">Bron: ${esc(d.ref)}.${cnt}</p>`;
   const id = seg + ':' + d.id, c = counts[id] || 0;
   if (d.kind === 'tasbih') body += tasbihCard(d, c);
@@ -1228,6 +1386,7 @@ $('#duaList').addEventListener('click', e => {
 });
 
 // ---------- Qibla ----------
+let qHead = null, qListen = '', qT = 0;
 function renderQibla() {
   const p = place(), q = qibla();
   const rad = Math.PI / 180, R = 6371, k = [21.4225, 39.8262];
@@ -1238,16 +1397,64 @@ function renderQibla() {
   $('#qDeg').textContent = Math.round(q) + '°';
   $('#qDir').textContent = dir;
   $('#qFrom').textContent = `Vanaf ${p.name}. Mekka ligt op ${km.toLocaleString('nl-NL')} km.`;
-  $('#qHow').textContent = `Open de Kompas-app van je telefoon en draai tot het kompas ${Math.round(q)}° aangeeft. Dat is ${dir}: ongeveer de richting waarin de zon eind december opkomt.`;
+  $('#qHow').textContent = `Draait de naald niet mee? Open dan de Kompas-app van je telefoon en draai tot het kompas ${Math.round(q)}° aangeeft. Dat is ${dir}: ongeveer de richting waarin de zon eind december opkomt.`;
   const ticks = [];
   for (let i = 0; i < 360; i += 10) { const L = i % 90 === 0 ? 16 : (i % 30 === 0 ? 11 : 6), a = (i - 90) * rad; ticks.push(`<line x1="${150 + 128 * Math.cos(a)}" y1="${150 + 128 * Math.sin(a)}" x2="${150 + (128 - L) * Math.cos(a)}" y2="${150 + (128 - L) * Math.sin(a)}" stroke="currentColor" stroke-width="${L > 10 ? 2 : 1}"/>`); }
-  const lbl = [['N', 0], ['O', 90], ['Z', 180], ['W', 270]].map(([t, d]) => { const a = (d - 90) * rad; return `<text x="${150 + 98 * Math.cos(a)}" y="${150 + 98 * Math.sin(a) + 6}" text-anchor="middle">${t}</text>`; }).join('');
+  const lbl = [['N', 0], ['O', 90], ['Z', 180], ['W', 270]].map(([t, d]) => { const a = (d - 90) * rad; const x = 150 + 98 * Math.cos(a), y = 150 + 98 * Math.sin(a); return `<text class="cl" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle">${t}</text>`; }).join('');
   const qa = (q - 90) * rad, tx = 150 + 112 * Math.cos(qa), ty = 150 + 112 * Math.sin(qa);
-  $('#compass').innerHTML = `<circle cx="150" cy="150" r="138" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/><g style="color:var(--muted)">${ticks.join('')}</g>${lbl}
-    <line x1="150" y1="150" x2="${tx}" y2="${ty}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
-    <rect x="${tx - 12}" y="${ty - 12}" width="24" height="24" rx="3" fill="#10231c" transform="rotate(${q} ${tx} ${ty})"/><rect x="${tx - 12}" y="${ty - 6}" width="24" height="3.5" fill="var(--gold)" transform="rotate(${q} ${tx} ${ty})"/>
-    <circle cx="150" cy="150" r="8" fill="var(--accent)"/>`;
+  $('#compass').innerHTML = `<circle cx="150" cy="150" r="138" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+    <g id="rose"><g style="color:var(--muted)">${ticks.join('')}</g>${lbl}
+    <line id="qNeedle" x1="150" y1="150" x2="${tx}" y2="${ty}" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+    <rect x="${tx - 12}" y="${ty - 12}" width="24" height="24" rx="3" fill="#10231c" transform="rotate(${q} ${tx} ${ty})"/><rect x="${tx - 12}" y="${ty - 6}" width="24" height="3.5" fill="var(--gold)" transform="rotate(${q} ${tx} ${ty})"/></g>
+    <circle cx="150" cy="150" r="8" fill="var(--accent)"/>
+    <path id="qTop" d="M150 6l9 15h-18z" fill="var(--muted)" hidden/>`;
+  drawCompass();
+  startCompass();
 }
+function drawCompass() {
+  const g = $('#rose');
+  if (!g) return;
+  if (qHead == null) { g.removeAttribute('transform'); $('#qStat').textContent = ''; $('#qStat').className = 'qstat'; return; }
+  const q = qibla(), d = ((q - qHead + 540) % 360) - 180, ok = Math.abs(d) <= 5;
+  g.setAttribute('transform', `rotate(${(-qHead).toFixed(1)} 150 150)`);
+  $$('#rose .cl').forEach(x => x.setAttribute('transform', `rotate(${qHead.toFixed(1)} ${x.dataset.x} ${x.dataset.y})`));
+  $('#qTop').removeAttribute('hidden');
+  $('#qTop').setAttribute('fill', ok ? 'var(--accent)' : 'var(--muted)');
+  $('#qStat').className = 'qstat' + (ok ? ' ok' : '');
+  $('#qStat').textContent = ok ? 'Je kijkt richting de qibla' : `Draai ${Math.round(Math.abs(d))}° naar ${d > 0 ? 'rechts' : 'links'}`;
+}
+function onOrient(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) h = e.webkitCompassHeading;
+  else if ((e.absolute || e.type === 'deviceorientationabsolute') && typeof e.alpha === 'number') h = 360 - e.alpha;
+  if (h == null || isNaN(h)) return;
+  const so = screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (+window.orientation || 0);
+  h = (h + so + 360) % 360;
+  if (qHead == null) qHead = h; else { const d = ((h - qHead + 540) % 360) - 180; qHead = (qHead + d * 0.3 + 360) % 360; }
+  $('#qLive').textContent = 'Het kompas van je telefoon is aan. Houd de telefoon plat. Klopt de richting niet, beweeg de telefoon dan een paar keer in de vorm van een 8.';
+  $('#qStart').hidden = true;
+  drawCompass();
+}
+function stopCompass() { if (qListen) window.removeEventListener(qListen, onOrient); qListen = ''; clearTimeout(qT); }
+function listenCompass() {
+  stopCompass();
+  qListen = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+  window.addEventListener(qListen, onOrient);
+  qT = setTimeout(() => { if (qHead == null && $('#qStart').hidden) $('#qLive').textContent = 'Dit toestel of deze weergave geeft geen kompasrichting door. Gebruik de uitleg hierboven.'; }, 3000);
+}
+function startCompass() {
+  qHead = null;
+  if (!('DeviceOrientationEvent' in window)) { $('#qLive').textContent = 'Dit toestel geeft geen kompasrichting door. Gebruik de uitleg hierboven.'; return; }
+  $('#qLive').textContent = 'Kompas zoeken\u2026';
+  listenCompass();
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') { $('#qStart').hidden = false; $('#qLive').textContent = 'Tik op de knop om het kompas van je telefoon te gebruiken.'; }
+}
+$('#qStart').addEventListener('click', () => {
+  DeviceOrientationEvent.requestPermission().then(s => {
+    if (s === 'granted') { $('#qStart').hidden = true; $('#qLive').textContent = 'Kompas zoeken\u2026'; listenCompass(); }
+    else $('#qLive').textContent = 'Geen toestemming voor het kompas. Gebruik de uitleg hierboven.';
+  }).catch(() => { $('#qLive').textContent = 'Het kompas kon niet starten. Gebruik de uitleg hierboven.'; });
+});
 
 // ---------- Tasbih ----------
 const TB = [
@@ -1291,7 +1498,6 @@ function renderSettings() {
   const radio = (name, obj, cur) => Object.entries(obj).map(([k, v]) => `<label><input type="radio" name="${name}" value="${k}"${k === cur ? ' checked' : ''}><span><b>${esc(Array.isArray(v) ? v[0] : v)}</b>${Array.isArray(v) ? `<small>${esc(v[1])}</small>` : ''}</span></label>`).join('');
   $('#scriptChoice').innerHTML = radio('s-script', SCRIPTS, S.script);
   $('#transChoice').innerHTML = radio('s-trans', TRANS, S.trans);
-  $('#recChoice').innerHTML = recRadio('s-rec');
   $('#cont').checked = S.cont;
 }
 function changed() { cache.clear(); saveS(); today = null; tick(true); renderSettings(); }
@@ -1310,7 +1516,6 @@ $('#hijriChoice').addEventListener('change', e => { S.hijriAdj = +e.target.value
 $('#adj').addEventListener('click', e => { const b = e.target.closest('[data-adj]'); if (!b) return; const k = b.dataset.adj; S.adj[k] = Math.max(-15, Math.min(15, (+S.adj[k] || 0) + (+b.dataset.d))); changed(); });
 $('#scriptChoice').addEventListener('change', e => { S.script = e.target.value; saveS(); });
 $('#transChoice').addEventListener('change', e => { S.trans = e.target.value; saveS(); });
-$('#recChoice').addEventListener('change', e => setReciter(e.target.value));
 $('#wipe').addEventListener('click', () => {
   openSheet('Gegevens wissen', '<p>Dit wist je instellingen, bladwijzers, leesplek en telling op dit toestel. Dit kun je niet ongedaan maken.</p><div class="mnav"><button class="btn" id="wipeNo">Annuleren</button><button class="btn primary" id="wipeYes">Wissen</button></div>');
   $('#wipeNo').addEventListener('click', closeSheet);
@@ -1323,8 +1528,8 @@ $('#wipe').addEventListener('click', () => {
 });
 
 // ---------- navigation ----------
-const VIEWS = ['vandaag', 'koran', 'duas', 'kalender', 'qibla', 'tasbih', 'rooster', 'instellingen'];
-const TAB = {vandaag: 'vandaag', koran: 'koran', duas: 'duas', kalender: 'kalender', instellingen: 'instellingen', qibla: 'vandaag', tasbih: 'vandaag', rooster: 'vandaag'};
+const VIEWS = ['vandaag', 'koran', 'duas', 'kalender', 'meer', 'qibla', 'tasbih', 'rooster', 'instellingen'];
+const TAB = {vandaag: 'vandaag', koran: 'koran', duas: 'duas', kalender: 'kalender', meer: 'meer', instellingen: 'meer', qibla: 'meer', tasbih: 'meer', rooster: 'meer'};
 let curView = '';
 function route() {
   const h = location.hash.slice(1);
@@ -1343,7 +1548,8 @@ function route() {
   }
   if (v === 'duas') { if (!seg) seg = duaNow(); renderDuas(); }
   if (v === 'kalender') renderCal();
-  if (v === 'qibla') renderQibla();
+  if (v === 'qibla') renderQibla(); else stopCompass();
+  if (v === 'meer') renderMeer();
   if (v === 'tasbih') renderTasbih();
   if (v === 'rooster') { mView = null; renderMonth(); }
   if (v === 'instellingen') renderSettings();
@@ -1351,7 +1557,8 @@ function route() {
   if (prev !== v) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-new ResizeObserver(() => { if (dayCache && !$('#v-vandaag').hidden) tick(true); }).observe($('#band'));
+new ResizeObserver(() => { if (dayCache && !$('#v-vandaag').hidden) tick(true); }).observe($('#arc'));
+if (SITE && 'serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(true); });
 tick(true);
 route();
