@@ -1426,17 +1426,38 @@ function visibleVerse() {
 }
 
 let playEnd = 0, playBegin = 0, rangeDone = false;
-// ---------- audio (website: gestreamd per vers van EveryAyah) ----------
+// ---------- audio (website): één doorlopende opname per soera van quran.com, anders per vers van EveryAyah ----------
 const audio = $('#audio');
 const pre = new Audio();
 pre.preload = 'auto';
-const P = {s: 0, r: '', idx: 0, b: 0, n: 0, on: false, playing: false, rep: false, errs: 0};
+const P = {s: 0, r: '', idx: 0, b: 0, n: 0, on: false, playing: false, rep: false, errs: 0, whole: null};
 const loaded = () => P.on;
 const pad3 = n => String(n).padStart(3, '0');
 const urlOf = (r, s, a) => `https://everyayah.com/data/${RECS[r][2]}/${pad3(s)}${pad3(a)}.mp3`;
 const ayahOf = i => P.b ? i : i + 1;
 const idxOf = v => v === 0 ? 0 : v - 1 + P.b;
 const segUrl = i => { const a = ayahOf(i); return a === 0 ? urlOf(P.r, 1, 1) : urlOf(P.r, P.s, a); };
+// reciteurs met een doorlopende opname per soera bij quran.com
+const QDC = {alafasy: 7, basit: 2, basit_m: 1, sudais: 3, shatri: 4, husary: 6, husary_t: 12, shuraim: 10, minshawi: 9, dossari: 97};
+let QT = load('qdc', {});
+const qOf = (r, s) => QDC[r] ? QT[QDC[r] + ':' + s] || null : null;
+async function wholeOf(r, s) {
+  if (!QDC[r]) return null;
+  const k = QDC[r] + ':' + s;
+  if (QT[k]) return QT[k];
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+  try {
+    const res = await fetch(`https://api.qurancdn.com/api/qdc/audio/reciters/${QDC[r]}/audio_files?chapter=${s}&segments=true`, {signal: ctl.signal});
+    if (!res.ok) return null;
+    const f = ((await res.json()).audio_files || [])[0], n = META[s - 1][5], t = new Array(n);
+    if (!f || !f.audio_url || !f.verse_timings) return null;
+    for (const v of f.verse_timings) { const a = +String(v.verse_key).split(':')[1]; if (a >= 1 && a <= n) t[a - 1] = [v.timestamp_from / 1000, v.timestamp_to / 1000]; }
+    for (let i = 0; i < n; i++) if (!t[i]) return null;
+    QT[k] = {u: f.audio_url, t}; save('qdc', QT);
+    return QT[k];
+  } catch (e) { return null; } finally { clearTimeout(to); }
+}
+const span = i => { const a = ayahOf(i); return a === 0 ? [0, P.whole.t[0][0]] : P.whole.t[a - 1]; };
 function showPlayer(on) { $('#player').hidden = !on; document.body.classList.toggle('has-player', on); }
 function setPlayIcons() {
   $('#plPlay').innerHTML = P.playing ? I.pause : I.play;
@@ -1453,26 +1474,40 @@ function plText() {
 }
 function cue(i) {
   P.idx = i;
-  audio.src = segUrl(i);
+  if (P.whole) {
+    if (audio.getAttribute('src') !== P.whole.u) audio.src = P.whole.u;
+    audio.currentTime = span(i)[0] + (i ? 0.02 : 0);
+  } else {
+    audio.src = segUrl(i);
+    if (i + 1 < P.n) pre.src = segUrl(i + 1);
+  }
   audio.defaultPlaybackRate = S.rate;
   audio.playbackRate = S.rate;
   plText(); markPlaying(true);
-  if (i + 1 < P.n) pre.src = segUrl(i + 1);
 }
 function playIdx(i) {
   cue(i);
   const pr = audio.play();
   if (pr) pr.catch(() => {});
 }
-function playFrom(s, v) {
+let prepTok = 0;
+async function prep(s, v, play) {
+  const tok = ++prepTok;
   showPlayer(true);
-  P.on = true; P.s = s; P.r = S.reciter; P.b = (s !== 1 && s !== 9) ? 1 : 0; P.n = META[s - 1][5] + P.b; P.errs = 0;
-  playIdx(Math.min(idxOf(v), P.n - 1));
+  P.on = true; P.s = s; P.r = S.reciter; P.errs = 0;
+  $('#plTitle').textContent = META[s - 1][1]; $('#plSub').textContent = 'Laden';
+  const W = await wholeOf(P.r, s);
+  if (tok !== prepTok || !P.on) return;
+  P.whole = W;
+  P.b = (s !== 1 && s !== 9 && (!W || W.t[0][0] >= 1)) ? 1 : 0;
+  P.n = META[s - 1][5] + P.b;
+  if (play) playIdx(Math.min(idxOf(v), P.n - 1)); else cue(Math.min(idxOf(v), P.n - 1));
   media();
   dlSurah(s, P.r);
 }
+function playFrom(s, v) { prep(s, v, true); }
 function markPlaying(scroll) {
-  $$('.ayah.playing,.basm.playing').forEach(x => x.classList.remove('playing'));
+  $$('.ayah.playing,.basm.playing,.mv.playing').forEach(x => x.classList.remove('playing'));
   if (curSurah !== P.s || !P.on) return;
   const a = ayahOf(P.idx);
   const el = a === 0 ? $('#basm') : document.getElementById('a' + a);
@@ -1483,19 +1518,33 @@ function markPlaying(scroll) {
     if (r.top < 70 || r.bottom > innerHeight - 240) el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
 }
-audio.addEventListener('play', () => { if (!P.on) return; P.playing = true; setPlayIcons(); markPlaying(true); });
+// in een doorlopende opname volgt de app zelf waar de voordracht is
+function follow() {
+  if (!P.on || !P.whole) return;
+  const ct = audio.currentTime;
+  let i = P.idx;
+  if (P.rep && ct >= span(i)[1] - 0.05) { audio.currentTime = span(i)[0] + 0.02; return; }
+  if (playEnd && ayahOf(i) >= playEnd && ct >= span(i)[1] - 0.04) { endRange(); return; }
+  while (i < P.n - 1 && ct >= span(i)[1]) i++;
+  while (i > 0 && ct < span(i)[0]) i--;
+  if (i !== P.idx) { P.idx = i; plText(); markPlaying(true); }
+}
+let raf = 0;
+const loop = () => { follow(); raf = P.playing && P.whole ? requestAnimationFrame(loop) : 0; };
+audio.addEventListener('play', () => { if (!P.on) return; P.playing = true; setPlayIcons(); markPlaying(true); if (!raf) raf = requestAnimationFrame(loop); });
 audio.addEventListener('pause', () => { if (!P.on) return; P.playing = false; setPlayIcons(); });
 audio.addEventListener('playing', () => { P.errs = 0; plText(); });
 audio.addEventListener('waiting', () => { if (P.on) $('#plSub').textContent = 'Laden'; });
 audio.addEventListener('timeupdate', () => {
   if (!P.on || !audio.duration) return;
+  if (P.whole) { if (document.hidden) follow(); $('#plProg').style.width = Math.min(100, audio.currentTime / audio.duration * 100) + '%'; return; }
   $('#plProg').style.width = Math.min(100, (P.idx + audio.currentTime / audio.duration) / P.n * 100) + '%';
 });
 audio.addEventListener('ended', () => {
   if (!P.on) return;
-  if (P.rep) { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+  if (P.rep) { audio.currentTime = P.whole ? span(P.idx)[0] + 0.02 : 0; audio.play().catch(() => {}); return; }
   if (playEnd && ayahOf(P.idx) >= playEnd) { endRange(); return; }
-  if (P.idx + 1 < P.n) { playIdx(P.idx + 1); return; }
+  if (!P.whole && P.idx + 1 < P.n) { playIdx(P.idx + 1); return; }
   const nx = P.s + 1;
   if (S.cont && nx <= 114) {
     if (!$('#v-koran').hidden && curSurah === P.s) { pendingVerse = 0; location.hash = 'soera-' + nx; }
@@ -1504,6 +1553,13 @@ audio.addEventListener('ended', () => {
 });
 audio.addEventListener('error', () => {
   if (!P.on || !audio.getAttribute('src')) return;
+  if (P.whole) {   // de doorlopende opname lukt niet: verder per vers
+    const v = ayahOf(P.idx), go = P.playing || !audio.paused;
+    P.whole = null; P.b = (P.s !== 1 && P.s !== 9) ? 1 : 0; P.n = META[P.s - 1][5] + P.b;
+    const i = Math.min(idxOf(v), P.n - 1);
+    if (go) playIdx(i); else cue(i);
+    return;
+  }
   P.errs++;
   if (!navigator.onLine || P.errs >= 3) {
     P.playing = false; setPlayIcons();
@@ -1529,14 +1585,14 @@ $('#plPrev').addEventListener('click', () => step(-1));
 $('#plNext').addEventListener('click', () => step(1));
 $('#plRep').addEventListener('click', e => { P.rep = !P.rep; e.currentTarget.setAttribute('aria-pressed', String(P.rep)); });
 const RATES = [1, 1.25, 1.5, 0.75];
-const rateLabel = r => String(r).replace('.', ',') + '×';
+const rateLabel = r => String(r).replace('.', ',') + '\u00d7';
 $('#plRate').textContent = rateLabel(S.rate);
 $('#plRate').addEventListener('click', e => { S.rate = RATES[(RATES.indexOf(S.rate) + 1) % RATES.length]; audio.defaultPlaybackRate = S.rate; audio.playbackRate = S.rate; saveS(); e.currentTarget.textContent = rateLabel(S.rate); });
-$('#plClose').addEventListener('click', () => { P.on = false; audio.pause(); audio.removeAttribute('src'); audio.load(); showPlayer(false); $$('.playing').forEach(x => x.classList.remove('playing')); P.s = 0; P.playing = false; setPlayIcons(); });
+$('#plClose').addEventListener('click', () => { P.on = false; prepTok++; audio.pause(); audio.removeAttribute('src'); audio.load(); showPlayer(false); $$('.playing').forEach(x => x.classList.remove('playing')); P.s = 0; P.playing = false; P.whole = null; setPlayIcons(); });
 function setReciter(r) {
   if (!RECS[r] || r === S.reciter) return;
   S.reciter = r; saveS(); syncRecSel();
-  if (P.on) { const v = ayahOf(P.idx); if (P.playing) playFrom(P.s, v); else { P.r = r; cue(P.idx); } }
+  if (P.on) prep(P.s, ayahOf(P.idx), P.playing);
   if (curSurah && !$('#v-koran').hidden) openSurah(curSurah, visibleVerse());
 }
 function media() {
@@ -1549,6 +1605,7 @@ function media() {
 }
 function vclock() {
   if (!P.on || !audio.duration || !isFinite(audio.duration)) return null;
+  if (P.whole) { const [a, b] = span(P.idx); return {t: Math.max(0, audio.currentTime - a), d: b - a, seek: f => { audio.currentTime = a + f * (b - a); }}; }
   return {t: audio.currentTime, d: audio.duration, seek: f => { audio.currentTime = f * audio.duration; }};
 }
 
@@ -1805,11 +1862,13 @@ if (SITE) {
 
 // ---------- downloaden: start je een soera, dan komt hij in de gekozen reciteur op de telefoon ----------
 const AUD = 'hikma-audio';
-let DL = load('dl', {}), dlQ = [], dlCur = null, corsOK = null;
+let DL = load('dl', {}), dlQ = [], dlCur = null, corsOK = null, qOpq = load('qopq', false);
 const dlOn = () => SITE && 'caches' in window;
-const dlDone = (r, s) => !!(DL[r] && DL[r][s] && DL[r][s].done);
+const dlWant = (r, s) => { const q = SITE && !qOpq ? qOf(r, s) : null; return q ? q.u : ''; };
+const dlDone = (r, s) => !!(DL[r] && DL[r][s] && DL[r][s].done && (DL[r][s].w || '') === dlWant(r, s));
 const mb = b => (b / 1048576).toFixed(b < 10485760 ? 1 : 0).replace('.', ',') + ' MB';
-function dlUrls(r, s) {
+function dlUrls(r, s, w) {
+  if (w) return [w];
   const u = [];
   if (s !== 1 && s !== 9) u.push(urlOf(r, 1, 1));
   for (let a = 1; a <= META[s - 1][5]; a++) u.push(urlOf(r, s, a));
@@ -1818,7 +1877,7 @@ function dlUrls(r, s) {
 function dlSurah(s, r) {
   if (!dlOn() || !S.autodl || dlDone(r, s)) return;
   if ((dlCur && dlCur.s === s && dlCur.r === r) || dlQ.some(j => j.s === s && j.r === r)) return;
-  dlQ.push({s, r, got: 0, total: 1});
+  dlQ.push({s, r, w: dlWant(r, s), got: 0, total: 1});
   dlRun();
 }
 async function getAudio(url) {
@@ -1831,12 +1890,25 @@ async function getAudio(url) {
 async function dlRun() {
   if (dlCur || !dlQ.length || !navigator.onLine) return;
   dlCur = dlQ.shift();
-  const {s, r} = dlCur, urls = dlUrls(r, s);
-  dlCur.total = urls.length;
-  let i = 0, bytes = 0, fail = 0;
+  const {s, r} = dlCur;
+  let w = dlCur.w, urls = [], i = 0, bytes = 0, fail = 0;
   try {
     const cache = await caches.open(AUD);
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    // een doorlopende opname alleen bewaren als hij leesbaar binnenkomt, anders kun je offline niet naar een vers springen
+    if (w) {
+      dlCur.total = 1;
+      try {
+        if (!await cache.match(w, {ignoreVary: true})) {
+          const res = await fetch(w, {mode: 'cors', credentials: 'omit'});
+          if (!res.ok) throw new Error('status ' + res.status);
+          bytes += +res.headers.get('content-length') || 0;
+          await cache.put(w, res);
+        }
+        dlCur.got = 1;
+      } catch (e) { if (navigator.onLine) { qOpq = true; save('qopq', true); w = dlCur.w = ''; dlCur.got = 0; } else fail++; }
+    }
+    if (!w) { urls = dlUrls(r, s, ''); dlCur.total = urls.length; }
     const worker = async () => {
       while (i < urls.length) {
         const url = urls[i++];
@@ -1856,7 +1928,8 @@ async function dlRun() {
     await Promise.all([worker(), worker(), worker(), worker()]);
   } catch (e) { fail++; }
   DL[r] = DL[r] || {};
-  DL[r][s] = {done: fail === 0, b: ((DL[r][s] && DL[r][s].b) || 0) + bytes};
+  const old = DL[r][s] && (DL[r][s].w || '') === w ? DL[r][s].b || 0 : 0;
+  DL[r][s] = {done: fail === 0, b: old + bytes, w};
   save('dl', DL);
   dlCur = null;
   dlUi();
@@ -1903,9 +1976,10 @@ function dlSheet() {
 }
 async function dlDelete(r, s) {
   const c = await caches.open(AUD);
+  const w = DL[r][s] && DL[r][s].w;
   delete DL[r][s];
   const keep = Object.keys(DL[r]).length > 0;
-  for (const u of dlUrls(r, s)) if (!(keep && u === urlOf(r, 1, 1))) await c.delete(u);
+  for (const u of dlUrls(r, s, w)) if (!(keep && u === urlOf(r, 1, 1))) await c.delete(u);
   if (!keep) { await c.delete(urlOf(r, 1, 1)); delete DL[r]; }
   save('dl', DL);
 }
