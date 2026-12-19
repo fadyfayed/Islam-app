@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<script>try{var t=(JSON.parse(localStorage.getItem("gb1.settings"))||{}).theme;if(t&&t!=="groen")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hikma</title>
 <meta name="claude:search" content="Nederlandstalige islam-app: gebedstijden van Moskee El Oumma in Amsterdam met iqama en een weergave van waar je bent in de dag, de Koran met tajweed, djoez-navigatie, vertaling en reciteurs, dua's met wat ze opleveren en de graad van de hadith, een klikbare islamitische kalender en een qibla-kompas.">
@@ -344,7 +345,8 @@ details.more>:not(summary){margin:0 14px 14px}
       <li>Gebedstijden: rooster van Moskee El Oumma (Amsterdam) via <a href="https://mawaqit.net/nl/eloumma-amsterdam" target="_blank" rel="noopener">Mawaqit</a>, overgenomen van <a href="https://waqti.nl/moskee/eloumma-amsterdam" target="_blank" rel="noopener">waqti.nl</a> en het gelijke jaarrooster op <a href="https://www.euromoslim.org/gebedstijden/" target="_blank" rel="noopener">euromoslim.org</a>. Gecontroleerd tegen heel december 2026. In het bronrooster lopen 3 tot en met 30 augustus één dag voor (ongeveer 2 minuten verschil). Mawaqit staat geen commercieel gebruik toe: vraag de moskee om toestemming voor je de app openbaar maakt.</li>
       <li>Zonsopkomst, qibla en zelf berekende tijden: <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener">Adhan</a> (MIT-licentie).</li>
       <li>Koran: Uthmani-tekst van het King Fahd-complex en de vertalingen van Sofian S. Siregar (Nederlands) en Saheeh International (Engels) via <a href="https://github.com/fawazahmed0/quran-api" target="_blank" rel="noopener">quran-api</a> en <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>, alleen voor niet-commercieel gebruik. Tajweed-kleuren: <a href="https://github.com/cpfair/quran-tajweed" target="_blank" rel="noopener">quran-tajweed</a> (CC BY 4.0) op de Uthmani-tekst van Tanzil (CC BY 3.0). Eenvoudig schrift: Tanzil.</li>
-      <li>Voordrachten: per vers gestreamd van <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a>.</li>
+      <li>Voordrachten: doorlopende opnames met verstijden van <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>; van de andere reciteurs zet Hikma de verzen van <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah.com</a> naadloos aan elkaar.</li>
+      <li>Tafsir: Ibn Kathir via de API van <a href="https://quran.com" target="_blank" rel="noopener">quran.com</a>: de verkorte Engelse uitgave van Darussalam en de volledige Arabische tekst.</li>
       <li>Dua's: Hisn al-Muslim, via <a href="https://github.com/osamayy/azkar-db" target="_blank" rel="noopener">azkar-db</a>. Hadithverwijzingen volgens de nummering van <a href="https://sunnah.com" target="_blank" rel="noopener">sunnah.com</a>.</li>
       <li>Lettertypen: Amiri Quran en Figtree (SIL Open Font License).</li>
       <li>Djoez, hizb en pagina's: indeling van het Medina-mushaf volgens <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil</a>.</li>
@@ -404,7 +406,7 @@ details.more>:not(summary){margin:0 14px 14px}
   <div class="f-body" id="fBody"></div>
   <div class="f-ctrl">
     <div class="f-ref"><button id="fRef"><b id="fRefT"></b><span id="fDl"></span></button><button id="fOpts" aria-label="Afspeelopties"></button></div>
-    <input class="f-seek" id="fSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Positie in het vers">
+    <input class="f-seek" id="fSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="Positie in de soera">
     <div class="f-time"><span id="fT0">00:00</span><span id="fT1">00:00</span></div>
     <div class="f-btns">
       <button id="plRate" aria-label="Afspeelsnelheid">1×</button>
@@ -447,13 +449,49 @@ const load = (k, d) => { try { const v = localStorage.getItem(KEY + k); return v
 const save = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} };
 ['tracker', 'qada', 'pause'].forEach(k => { try { localStorage.removeItem(KEY + k); } catch (e) {} });
 
-const DEF = {source: 'oumma', city: 'ams', method: 'mwl', madhab: 'shafi', hlr: 'seventh', adj: {fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0}, iqama: true, hijriAdj: 0, arSize: 30, tr: true, nl: true, sun: true, script: 'kfg', trans: 'nl', reciter: 'alafasy', follow: true, cont: true, rate: 1, trSize: 17, view: 'list', notify: false, ntfy: '', transLast: 'nl', autodl: true, gfont: 'amiri', pstyle: 'a'};
+const DEF = {source: 'oumma', city: 'ams', method: 'mwl', madhab: 'shafi', hlr: 'seventh', adj: {fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0}, iqama: true, hijriAdj: 0, arSize: 30, tr: true, nl: true, sun: true, script: 'kfg', trans: 'nl', reciter: 'alafasy', follow: true, cont: true, rate: 1, trSize: 17, view: 'list', notify: false, ntfy: '', transLast: 'nl', autodl: true, gfont: 'amiri', pstyle: 'a', taf: 'en', theme: 'groen'};
 const saved = load('settings', {}) || {};
 const S = Object.assign({}, DEF, saved);
 S.adj = Object.assign({}, DEF.adj, saved.adj || {});
 if (saved.qnl === false && !saved.trans) S.trans = 'none';
 delete S.qnl; delete S.style;
 const saveS = () => save('settings', S);
+// ---------- Thema's: donkere, rustige varianten ----------
+// 'groen' is het huidige ontwerp. De andere zijn donkerder; daar wordt ook de gebedskaart gedempt:
+// dezelfde taferelen per gebedsmoment, maar in donkere, gedempte tinten.
+const THEMES = {
+  groen: ['Groen', 'Zoals Hikma nu is: donkergroen, goud, een kleurige gebedskaart.', {bg: '#0E2219', raised: '#1C3A2C', gold: '#E2C27A'}],
+  nacht: ['Nacht', 'Bijna zwart met een zweem groen, zachter goud, gedempte gebedskaart.', {bg: '#09140F', raised: '#15241C', gold: '#CDB37C', card: '#14241C'}],
+  inkt: ['Inkt', 'Diep petrol, bijna zwart, met zandkleur als accent.', {bg: '#081012', raised: '#132126', gold: '#C9B68C', card: '#13222A'}],
+  steen: ['Steen', 'Warm antraciet met olijf, als een stenen binnenplaats bij avond.', {bg: '#0E0F0C', raised: '#1D1F19', gold: '#C2A870', card: '#1F2019'}],
+  zwart: ['Zwart', 'Zo goed als zwart, met grijsgroen in plaats van goud. Het rustigst.', {bg: '#030504', raised: '#121613', gold: '#A9BEAF', card: '#121613'}]
+};
+const themeOf = () => THEMES[S.theme] ? S.theme : 'groen';
+const cssVar = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+function applyTheme() {
+  const k = themeOf();
+  if (k === 'groen') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = k;
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', THEMES[k][2].bg);
+}
+applyTheme();
+const hexRgb = h => h.slice(1).match(/../g).map(x => parseInt(x, 16));
+const mixHex = (a, b, t) => { const A = hexRgb(a), B = hexRgb(b); return '#' + A.map((c, i) => Math.round(c + (B[i] - c) * t).toString(16).padStart(2, '0')).join(''); };
+// de gebedskaart in een donker thema: de kleur van het moment blijft herkenbaar, maar ver teruggedraaid
+function themePal(p) {
+  const base = THEMES[themeOf()][2].card;
+  if (!base) return p;
+  // lichte momenten (zon, middag) eerst donker maken met behoud van hun tint, zodat de kaart niet grijs wordt
+  const q = {...p, ink: 'l', bg: p.ink === 'd' ? mixHex(base, mixHex('#000000', p.bg, .3), .55) : mixHex(base, p.bg, .4)};
+  const D = {lit: '#E2C27A', moon: '#F3E7C4', sun: '#FFF3D6', glow: '#FFF1CC', spark: '#FFF4D8'};
+  for (const k of Object.keys(D)) q[k] = mixHex(base, p[k] || D[k], .58);
+  if (p.water) q.water = mixHex(base, p.water, .3);
+  if (p.mid) q.mid = mixHex(base, p.mid, .5);
+  if (p.near) q.near = mixHex(base, p.near, .5);
+  return q;
+}
+// keuze in Instellingen, met een staaltje van elk thema
+const themeChoices = cur => Object.entries(THEMES).map(([k, [name, note, c]]) => `<label><input type="radio" name="o-pick" value="${k}"${k === cur ? ' checked' : ''}><span class="tsw" style="--a:${c.bg};--b:${c.raised};--c:${c.gold}" aria-hidden="true"><i></i></span><span><b>${esc(name)}</b><small>${esc(note)}</small></span></label>`).join('');
 const root = document.documentElement;
 root.style.setProperty('--ars', S.arSize + 'px');
 
@@ -854,7 +892,7 @@ function tones(p) {
 // keuze van de dag: elke dag een ander tafereel, om de drie dagen ook een andere tint
 const dayVariant = (dn, mi) => ({v: (dn + mi) % 3, c: Math.floor((dn + mi) / 3) % 2});
 function cardArt(m, dn) {
-  const mi = MOMENTS.indexOf(m), {v, c} = dayVariant(dn, mi), p = tones(PAL[m][c]), rnd = prng(dn * 31 + mi * 7 + 3);
+  const mi = MOMENTS.indexOf(m), {v, c} = dayVariant(dn, mi), p = tones(themePal(PAL[m][c])), rnd = prng(dn * 31 + mi * 7 + 3);
   const {S, C} = scene(m, v, rnd), id = 'pc' + m + dn;
   let o = '';
   for (const k of C) {
@@ -876,7 +914,7 @@ function cardArt(m, dn) {
 
 let cardKey = '';
 function drawCard(m) {
-  const dn = dayNo(today), key = m + dn;
+  const dn = dayNo(today), key = m + dn + themeOf();
   if (key === cardKey) return;
   cardKey = key;
   const a = cardArt(m, dn), el = $('#pcard');
@@ -1036,6 +1074,7 @@ $('#dotd').addEventListener('click', e => { pendingDua = e.currentTarget.dataset
 let lastFocus = null, sheetMode = '';
 function openSheet(title, html, mode = '') {
   sheetMode = mode;
+  $('#sheet .card').classList.toggle('tall', mode.startsWith('verse:'));
   lastFocus = document.activeElement;
   $('#sheetTitle').textContent = title;
   $('#sheetBody').innerHTML = html;
@@ -1338,16 +1377,98 @@ function toggleMark(s, v) {
   }
 }
 // ---------- Koran: wat je met een vers kunt doen ----------
+// Tik op de drie puntjes: bovenin wat je met het vers kunt doen, daaronder meteen de tafsir van Ibn Kathir
 function verseSheet(v) {
   const s = curSurah, m = META[s - 1], mk = marks.some(x => x.s === s && x.v === v);
-  openSheet(`${m[1]} ${s}:${v}`, `<div class="acts">
-    ${hasAudio(s) ? `<button class="act" data-act="play">${I.pc}<span>Afspelen vanaf hier</span></button>` : ''}
-    <button class="act" data-act="bm">${mk ? I.bm : I.bmo}<span>${mk ? 'Bladwijzer weghalen' : 'Bladwijzer toevoegen'}</span></button>
-    <button class="act" data-act="img">${I.share}<span>Deel als afbeelding</span></button>
-    <button class="act" data-act="copy">${I.copy}<span>Tekst kopi\u00ebren</span></button>
-    ${canShare() ? `<button class="act" data-act="share">${I.txt}<span>Deel als tekst</span></button>` : ''}
-    <button class="act" data-act="here">${I.flag}<span>Hier verder lezen</span></button></div>`, 'verse:' + v);
+  const b = (act, ic, label) => `<button class="vact" data-act="${act}">${ic}<span>${label}</span></button>`;
+  openSheet(`${m[1]} ${s}:${v}`, `<div class="vacts">
+    ${hasAudio(s) ? b('play', I.pc, 'Afspelen') : ''}${b('bm', mk ? I.bm : I.bmo, mk ? 'Bewaard' : 'Bewaren')}${b('img', I.share, 'Afbeelding')}${b('copy', I.copy, 'Kopi\u00ebren')}${canShare() ? b('share', I.txt, 'Tekst delen') : ''}${b('here', I.flag, 'Hier verder')}</div>
+    <section class="taf" id="taf" aria-live="polite"></section>`, 'verse:' + v);
+  tafShow(s, v);
 }
+// ---------- Tafsir van Ibn Kathir, via de quran.com-API ----------
+const TAF = {en: [169, 'Ibn Kathir, verkorte Engelse uitgave (Darussalam), via quran.com.'], ar: [14, 'Ibn Kathir, volledige Arabische tekst, via quran.com.']};
+const tafMem = new Map();
+async function tafGet(lang, s, a) {
+  const url = `https://api.quran.com/api/v4/tafsirs/${TAF[lang][0]}/by_ayah/${s}:${a}`;
+  if (tafMem.has(url)) return tafMem.get(url);
+  let c = null, res = null;
+  try { c = 'caches' in window ? await caches.open('hikma-tafsir') : null; res = c ? await c.match(url) : null; } catch (e) {}
+  if (!res) {
+    res = await fetch(url);
+    if (!res.ok) throw new Error('status ' + res.status);
+    if (c) c.put(url, res.clone()).catch(() => {});
+  }
+  const j = await res.json(), x = j.tafsir || {};
+  const keys = Object.keys(x.verses || {}).map(k => +k.split(':')[1]).filter(n => n > 0).sort((p, q) => p - q);
+  const r = {text: x.text || '', keys};
+  tafMem.set(url, r);
+  return r;
+}
+// sommige verzen delen hun uitleg met de verzen ervoor: zoek dan terug naar het begin van die groep
+async function tafFind(lang, s, v) {
+  for (let a = v, n = 0; a >= 1 && n < 15; a--, n++) {
+    const r = await tafGet(lang, s, a);
+    if (r.text.replace(/<[^>]*>/g, '').trim()) return {...r, keys: r.keys.length ? r.keys : [a]};
+  }
+  return null;
+}
+// alleen gewone opmaak overnemen, zonder attributen: geen scripts, links of afbeeldingen van buiten
+const TAF_OK = new Set(['P', 'B', 'STRONG', 'I', 'EM', 'BR', 'SPAN', 'DIV', 'SUP', 'SUB', 'OL', 'UL', 'LI', 'BLOCKQUOTE', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6']);
+function tafClean(html) {
+  const src = new DOMParser().parseFromString(html, 'text/html').body, out = document.createElement('div');
+  const walk = (from, to) => {
+    for (const n of from.childNodes) {
+      if (n.nodeType === 3) { to.appendChild(document.createTextNode(n.textContent)); continue; }
+      if (n.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|IMG|SVG|MATH|TEMPLATE|NOSCRIPT|VIDEO|AUDIO|LINK|META)$/.test(n.tagName)) continue;
+      if (!TAF_OK.has(n.tagName)) { walk(n, to); continue; }
+      const el = document.createElement(/^H\d$/.test(n.tagName) ? 'h4' : n.tagName.toLowerCase());
+      const cls = typeof n.className === 'string' ? n.className : '';
+      if (n.getAttribute('lang') === 'ar' || /\b(arabic|ar)\b/.test(cls)) { el.lang = 'ar'; el.dir = 'rtl'; el.className = 'tar'; }
+      walk(n, el);
+      to.appendChild(el);
+    }
+  };
+  walk(src, out);
+  return out;
+}
+let tafTok = 0;
+async function tafShow(s, v) {
+  const box = $('#taf');
+  if (!box) return;
+  const tok = ++tafTok, lang = S.taf === 'ar' ? 'ar' : 'en', m = META[s - 1];
+  box.innerHTML = `<div class="taf-h"><h3>Tafsir van Ibn Kathir</h3><div class="seg" role="group" aria-label="Taal van de tafsir"><button data-taf="en" aria-pressed="${lang === 'en'}">English</button><button data-taf="ar" aria-pressed="${lang === 'ar'}" lang="ar">\u0627\u0644\u0639\u0631\u0628\u064a\u0629</button></div></div><p class="taf-st">Tafsir laden</p>`;
+  let r = null, fail = false;
+  try { r = await tafFind(lang, s, v); } catch (e) { fail = true; }
+  if (tok !== tafTok || !box.isConnected) return;
+  const st = box.querySelector('.taf-st');
+  if (fail) { st.innerHTML = `${!SITE ? 'De tafsir kon hier niet worden geladen. Op de website van Hikma werkt hij wel.' : navigator.onLine ? 'De tafsir kon niet worden geladen.' : 'Geen internetverbinding. Tafsir die je eerder hebt geopend, staat ook offline klaar.'} <button class="btn" data-tafgo="retry">Opnieuw proberen</button>`; return; }
+  if (!r) { st.textContent = 'Bij dit vers staat geen uitleg in deze uitgave.'; return; }
+  const k0 = r.keys[0], k1 = r.keys[r.keys.length - 1], has = r.keys.includes(v);
+  st.remove();
+  const rng = document.createElement('p');
+  rng.className = 'taf-rng';
+  rng.textContent = (k0 === k1 ? `Uitleg bij vers ${k0}` : `Uitleg bij de verzen ${k0} tot en met ${k1}`) + (has ? '' : `. Vers ${v} valt onder deze uitleg.`);
+  const txt = tafClean(r.text);
+  txt.className = 'taf-txt';
+  if (lang === 'ar') { txt.lang = 'ar'; txt.dir = 'rtl'; }
+  const nav = document.createElement('div');
+  nav.className = 'taf-nav';
+  nav.innerHTML = `${k0 > 1 ? `<button class="btn" data-tafgo="${k0 - 1}">Vorige</button>` : '<span></span>'}${k1 < m[5] ? `<button class="btn" data-tafgo="${k1 + 1}">Volgende</button>` : ''}`;
+  const src = document.createElement('p');
+  src.className = 'src';
+  src.textContent = TAF[lang][1];
+  box.append(rng, txt, nav, src);
+}
+$('#sheetBody').addEventListener('click', e => {
+  if (!sheetMode.startsWith('verse:')) return;
+  const l = e.target.closest('[data-taf]');
+  if (l) { S.taf = l.dataset.taf; saveS(); tafShow(curSurah, +sheetMode.slice(6)); return; }
+  const g = e.target.closest('[data-tafgo]');
+  if (!g) return;
+  if (g.dataset.tafgo === 'retry') tafShow(curSurah, +sheetMode.slice(6));
+  else { verseSheet(+g.dataset.tafgo); $('#sheet .card').scrollTop = 0; }
+});
 $('#qBody').addEventListener('click', e => {
   const mv = e.target.closest('.mv');
   if (mv) { verseSheet(+mv.dataset.v); return; }
@@ -1426,17 +1547,21 @@ function visibleVerse() {
 }
 
 let playEnd = 0, playBegin = 0, rangeDone = false;
-// ---------- audio (website): één doorlopende opname per soera van quran.com, anders per vers van EveryAyah ----------
+// ---------- audio (website): een soera als één opname ----------
+// 1. quran.com heeft van tien reciteurs een doorlopende opname met verstijden (P.mode 'whole');
+// 2. van de andere reciteurs zet de app de verzen van EveryAyah naadloos achter elkaar in één audiostroom (P.mode 'join');
+// 3. lukt dat niet, dan speelt hij per vers (P.mode 'verse').
 const audio = $('#audio');
 const pre = new Audio();
 pre.preload = 'auto';
-const P = {s: 0, r: '', idx: 0, b: 0, n: 0, on: false, playing: false, rep: false, errs: 0, whole: null};
+const P = {s: 0, r: '', idx: 0, b: 0, n: 0, on: false, playing: false, rep: false, errs: 0, mode: 'verse', T: null, whole: null};
 const loaded = () => P.on;
 const pad3 = n => String(n).padStart(3, '0');
 const urlOf = (r, s, a) => `https://everyayah.com/data/${RECS[r][2]}/${pad3(s)}${pad3(a)}.mp3`;
 const ayahOf = i => P.b ? i : i + 1;
 const idxOf = v => v === 0 ? 0 : v - 1 + P.b;
 const segUrl = i => { const a = ayahOf(i); return a === 0 ? urlOf(P.r, 1, 1) : urlOf(P.r, P.s, a); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
 // reciteurs met een doorlopende opname per soera bij quran.com
 const QDC = {alafasy: 7, basit: 2, basit_m: 1, sudais: 3, shatri: 4, husary: 6, husary_t: 12, shuraim: 10, minshawi: 9, dossari: 97};
 let QT = load('qdc', {});
@@ -1457,7 +1582,8 @@ async function wholeOf(r, s) {
     return QT[k];
   } catch (e) { return null; } finally { clearTimeout(to); }
 }
-const span = i => { const a = ayahOf(i); return a === 0 ? [0, P.whole.t[0][0]] : P.whole.t[a - 1]; };
+const stdB = s => (s !== 1 && s !== 9) ? 1 : 0;
+const isBuf = t => { const b = audio.buffered; for (let k = 0; k < b.length; k++) if (t >= b.start(k) - 0.05 && t < b.end(k) - 0.05) return true; return false; };
 function showPlayer(on) { $('#player').hidden = !on; document.body.classList.toggle('has-player', on); }
 function setPlayIcons() {
   $('#plPlay').innerHTML = P.playing ? I.pause : I.play;
@@ -1472,11 +1598,153 @@ function plText() {
   $('#plSub').textContent = a === 0 ? 'Basmala' : `Vers ${a} van ${m[5]}`;
   uiVerse();
 }
-function cue(i) {
+
+// naadloos achter elkaar: elk vers gaat in dezelfde audiostroom (MediaSource, 'sequence').
+// Een MP3-encoder zet voor en achter elk bestand wat stilte; die knipt de app weg, zodat je geen pauze hoort tussen de verzen.
+const MBR = [[0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160], [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320]];
+const MSR = {3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000]};
+function mhead(d, p) {
+  if (p + 4 > d.length || d[p] !== 255 || (d[p + 1] & 224) !== 224) return null;
+  const ver = d[p + 1] >> 3 & 3, lay = d[p + 1] >> 1 & 3, bi = d[p + 2] >> 4, si = d[p + 2] >> 2 & 3;
+  if (ver === 1 || lay !== 1 || !bi || bi === 15 || si === 3) return null;
+  const v1 = ver === 3, sr = MSR[ver][si], mono = (d[p + 3] >> 6) === 3;
+  return {sr, spf: v1 ? 1152 : 576, len: Math.floor((v1 ? 144000 : 72000) * MBR[v1 ? 1 : 0][bi] / sr) + (d[p + 2] >> 1 & 1), side: v1 ? (mono ? 17 : 32) : (mono ? 9 : 17)};
+}
+// Chrome haalt de vaste vertraging van de decoder zelf al weg: alleen de stilte van de encoder (uit de LAME-kop) moet eraf
+function mp3(buf) {
+  const d = new Uint8Array(buf), str = (a, n) => String.fromCharCode(...d.subarray(a, a + n));
+  let p = 0, h = null;
+  while (p + 10 < d.length && str(p, 3) === 'ID3') p += 10 + ((d[p + 6] & 127) << 21 | (d[p + 7] & 127) << 14 | (d[p + 8] & 127) << 7 | d[p + 9] & 127) + (d[p + 5] & 16 ? 10 : 0);
+  for (const lim = Math.min(d.length, p + 65536); p < lim; p++) { h = mhead(d, p); if (h && mhead(d, p + h.len)) break; h = null; }
+  if (!h) return null;
+  let a = p, delay = 0, pad = 0, known = false;
+  const x = p + 4 + h.side, tag = str(x, 4);
+  if (tag === 'Xing' || tag === 'Info') {
+    const f = d[x + 7], q = x + 8 + (f & 1 ? 4 : 0) + (f & 2 ? 4 : 0) + (f & 4 ? 100 : 0) + (f & 8 ? 4 : 0);
+    if (q + 24 <= p + h.len && /^[\x20-\x7e]{4}$/.test(str(q, 4))) {
+      delay = d[q + 21] << 4 | d[q + 22] >> 4; pad = (d[q + 22] & 15) << 8 | d[q + 23];
+      known = delay <= 3000 && pad <= 3000;
+      if (!known) delay = pad = 0;
+    }
+    a = p + h.len;
+  } else if (str(p + 36, 4) === 'VBRI') a = p + h.len;
+  let n = 0, q = a, b = a;
+  for (let f; q < d.length && (f = mhead(d, q)) && q + f.len <= d.length; q += f.len) { n++; b = q + f.len; }
+  if (!n) return null;
+  const tot = n * h.spf;
+  return {data: buf.slice(a, b), front: delay / h.sr, dur: (known ? tot - delay - pad : tot) / h.sr};
+}
+let J = null, joinBroken = false, SPC = load('jk', {});
+const canJoin = () => !joinBroken && 'MediaSource' in window && MediaSource.isTypeSupported('audio/mpeg');
+function joinStop() { if (J) { J.dead = true; J = null; } }
+function idle(sb) { return sb.updating ? new Promise(r => sb.addEventListener('updateend', r, {once: true})) : Promise.resolve(); }
+function segData(job, i) {
+  if (!job.got.has(i)) job.got.set(i, grab(segUrl(i), S.autodl && dlOn()).then(b => { if (!b) throw new Error('niet leesbaar'); return b; }));
+  return job.got.get(i);
+}
+async function append(job, m) {
+  for (let tries = 0; ; tries++) {
+    await idle(job.sb);
+    if (job.dead) return;
+    const sb = job.sb;
+    try {
+      if (m.dur) { sb.timestampOffset = job.end - m.front; sb.appendWindowStart = job.end; }
+      sb.appendBuffer(m.data);
+      await new Promise((res, rej) => {
+        const off = () => { sb.removeEventListener('updateend', ok); sb.removeEventListener('error', bad); };
+        const ok = () => { off(); res(); }, bad = () => { off(); rej(new Error('append')); };
+        sb.addEventListener('updateend', ok); sb.addEventListener('error', bad);
+      });
+      return;
+    } catch (e) {
+      if (e.name !== 'QuotaExceededError' || tries > 30) throw e;
+      const cut = audio.currentTime - 20;   // wat al geklonken heeft, mag uit het geheugen
+      if (cut > job.base + 1) { sb.remove(0, cut); await idle(sb); } else await wait(2000);
+    }
+  }
+}
+async function pump(job) {
+  while (!job.dead && job.ni < P.n) {
+    if (job.end - audio.currentTime > 300) { await wait(1500); continue; }
+    const i = job.ni;
+    for (let k = i; k < Math.min(P.n, i + 4); k++) segData(job, k);
+    let buf;
+    try { buf = await segData(job, i); } catch (e) {
+      job.got.delete(i);
+      if (job.dead) return;
+      if (++job.fails > 3 || !navigator.onLine) { joinFail(job, false); return; }
+      await wait(800); continue;
+    }
+    job.got.delete(i);
+    if (job.dead) return;
+    const m = mp3(buf) || {data: buf, front: 0, dur: 0}, from = job.end;
+    try { await append(job, m); } catch (e) { if (!job.dead) joinFail(job, true); return; }
+    if (job.dead) return;
+    const bf = audio.buffered, to = m.dur ? from + m.dur : Math.max(from, bf.length ? bf.end(bf.length - 1) : 0);
+    P.T[i] = [from, to]; job.end = to; job.ni++; job.fails = 0;
+    if (i === job.i0 && !isBuf(audio.currentTime)) audio.currentTime = from + 0.01;
+    if (i === P.idx && !P.playing) plText();
+    if (job.ni - job.i0 >= 3) { SPC[P.r] = spc(job); if (job.ni - job.i0 === 3 || job.ni === P.n) save('jk', SPC); }
+  }
+  if (job.dead) return;
+  await idle(job.sb);
+  try { if (!job.dead && job.ms.readyState === 'open') job.ms.endOfStream(); } catch (e) {}
+}
+// hoe lang een vers duurt, geschat uit de lengte van de Arabische tekst; wordt exact zodra het vers binnen is
+function vlen(i) {
+  const a = ayahOf(i), t = DATA.simple || DATA.ar || DATA.tajweed;
+  const x = t ? (a === 0 ? t[0][0] : t[P.s - 1] && t[P.s - 1][a - 1]) : '';
+  return x ? String(x).replace(/<[^>]*>/g, '').length : 60;
+}
+function spc(job) {   // seconden per teken, gemeten aan wat al geladen is
+  let a = 0, l = 0;
+  for (let i = job.i0; i < job.ni; i++) if (P.T[i]) { a += P.T[i][1] - P.T[i][0]; l += vlen(i); }
+  return l ? a / l : job.k;
+}
+function tl() {   // waar elk vers begint in de doorlopende stroom, en (laatste) waar de soera eindigt
+  const st = new Array(P.n + 1), T = P.T || [], k = spc(J);
+  st[J.i0] = T[J.i0] ? T[J.i0][0] : J.base;
+  for (let i = J.i0 + 1; i <= P.n; i++) st[i] = i <= J.ni && T[i - 1] ? T[i - 1][1] : st[i - 1] + k * vlen(i - 1);
+  for (let i = J.i0 - 1; i >= 0; i--) st[i] = st[i + 1] - k * vlen(i);
+  return st;
+}
+function joinStart(i0) {
+  const st = J && !J.dead && J.s === P.s && J.r === P.r ? tl() : null, k = SPC[P.r] || 0.15;
+  let base = st ? st[i0] : 0;
+  if (!st) for (let i = 0; i < i0; i++) base += k * vlen(i);
+  joinStop();
+  const ms = new MediaSource(), job = {ms, sb: null, s: P.s, r: P.r, i0, ni: i0, base: Math.max(0, base), end: Math.max(0, base), k, dead: false, fails: 0, got: new Map()};
+  J = job; P.T = [];
+  const url = URL.createObjectURL(ms);
+  audio.src = url;
+  ms.addEventListener('sourceopen', () => {
+    URL.revokeObjectURL(url);
+    if (job.dead) return;
+    try { job.sb = ms.addSourceBuffer('audio/mpeg'); job.sb.mode = 'sequence'; } catch (e) { joinFail(job, true); return; }
+    pump(job);
+  }, {once: true});
+}
+function joinFail(job, broken) {
+  if (job !== J) return;
+  if (broken) joinBroken = true;
+  toVerse(P.playing || job.wantPlay);
+}
+// terugvallen op afspelen per vers, op hetzelfde vers
+function toVerse(go) {
+  const v = ayahOf(P.idx);
+  joinStop();
+  P.mode = 'verse'; P.T = null; P.whole = null; P.b = stdB(P.s); P.n = META[P.s - 1][5] + P.b;
+  cue(Math.min(idxOf(v), P.n - 1), go);
+}
+
+function cue(i, play) {
   P.idx = i;
-  if (P.whole) {
+  if (P.mode === 'whole') {
     if (audio.getAttribute('src') !== P.whole.u) audio.src = P.whole.u;
-    audio.currentTime = span(i)[0] + (i ? 0.02 : 0);
+    audio.currentTime = P.T[i][0] + (i ? 0.02 : 0);
+  } else if (P.mode === 'join') {
+    if (J && !J.dead && P.T[i] && isBuf(P.T[i][0] + 0.02)) audio.currentTime = P.T[i][0] + 0.01;
+    else { joinStart(i); J.wantPlay = !!play; }
   } else {
     audio.src = segUrl(i);
     if (i + 1 < P.n) pre.src = segUrl(i + 1);
@@ -1484,26 +1752,29 @@ function cue(i) {
   audio.defaultPlaybackRate = S.rate;
   audio.playbackRate = S.rate;
   plText(); markPlaying(true);
+  if (play) { const pr = audio.play(); if (pr) pr.catch(() => {}); }
 }
-function playIdx(i) {
-  cue(i);
-  const pr = audio.play();
-  if (pr) pr.catch(() => {});
-}
+function playIdx(i) { cue(i, true); }
 let prepTok = 0;
 async function prep(s, v, play) {
   const tok = ++prepTok;
   showPlayer(true);
+  joinStop();
   P.on = true; P.s = s; P.r = S.reciter; P.errs = 0;
   $('#plTitle').textContent = META[s - 1][1]; $('#plSub').textContent = 'Laden';
-  const W = await wholeOf(P.r, s);
+  const W = await wholeOf(P.r, s), n = META[s - 1][5];
   if (tok !== prepTok || !P.on) return;
   P.whole = W;
-  P.b = (s !== 1 && s !== 9 && (!W || W.t[0][0] >= 1)) ? 1 : 0;
-  P.n = META[s - 1][5] + P.b;
-  if (play) playIdx(Math.min(idxOf(v), P.n - 1)); else cue(Math.min(idxOf(v), P.n - 1));
+  if (W) {
+    P.mode = 'whole'; P.b = (stdB(s) && W.t[0][0] >= 1) ? 1 : 0;
+    P.T = P.b ? [[0, W.t[0][0]], ...W.t] : W.t.slice();
+  } else { P.mode = canJoin() ? 'join' : 'verse'; P.b = stdB(s); P.T = P.mode === 'join' ? [] : null; }
+  P.n = n + P.b;
+  cue(Math.min(idxOf(v), P.n - 1), play);
   media();
-  dlSurah(s, P.r);
+  // bij aan elkaar gezette verzen eerst de afspeler laten beginnen, dan pas de rest van de soera downloaden
+  if (P.mode === 'join') setTimeout(() => { if (P.on && P.s === s && P.r === S.reciter) dlSurah(s, P.r); }, 6000);
+  else dlSurah(s, P.r);
 }
 function playFrom(s, v) { prep(s, v, true); }
 function markPlaying(scroll) {
@@ -1518,33 +1789,47 @@ function markPlaying(scroll) {
     if (r.top < 70 || r.bottom > innerHeight - 240) el.scrollIntoView({block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
 }
-// in een doorlopende opname volgt de app zelf waar de voordracht is
+// in één opname volgt de app zelf bij welk vers de voordracht is
 function follow() {
-  if (!P.on || !P.whole) return;
-  const ct = audio.currentTime;
+  if (!P.on || !P.T || P.mode === 'verse') return;
+  const T = P.T, ct = audio.currentTime;
   let i = P.idx;
-  if (P.rep && ct >= span(i)[1] - 0.05) { audio.currentTime = span(i)[0] + 0.02; return; }
-  if (playEnd && ayahOf(i) >= playEnd && ct >= span(i)[1] - 0.04) { endRange(); return; }
-  while (i < P.n - 1 && ct >= span(i)[1]) i++;
-  while (i > 0 && ct < span(i)[0]) i--;
+  if (!T[i]) return;
+  if (P.rep && ct >= T[i][1] - 0.05) { audio.currentTime = T[i][0] + 0.02; return; }
+  if (playEnd && ayahOf(i) >= playEnd && ct >= T[i][1] - 0.04) { endRange(); return; }
+  while (i < P.n - 1 && T[i + 1] && ct >= T[i][1]) i++;
+  while (T[i - 1] && ct < T[i][0]) i--;
   if (i !== P.idx) { P.idx = i; plText(); markPlaying(true); }
 }
 let raf = 0;
-const loop = () => { follow(); raf = P.playing && P.whole ? requestAnimationFrame(loop) : 0; };
+const loop = () => { follow(); raf = P.playing && P.mode !== 'verse' ? requestAnimationFrame(loop) : 0; };
+// de klok van de hele soera: begin (o), lengte (d) en, bij aan elkaar gezette verzen, waar elk vers begint (st)
+function surahClock() {
+  if (P.mode === 'whole') { const d = audio.duration; return d > 0 && isFinite(d) ? {o: 0, d, st: null} : null; }
+  if (P.mode !== 'join' || !J) return null;
+  const st = tl(), d = st[P.n] - st[0];
+  return d > 0 ? {o: st[0], d, st} : null;
+}
+function seekTo(t, st) {
+  if (P.mode === 'whole' || isBuf(t)) { audio.currentTime = t; follow(); return; }
+  let i = 0;
+  while (i < P.n - 1 && st[i + 1] <= t) i++;
+  cue(i, P.playing);
+}
 audio.addEventListener('play', () => { if (!P.on) return; P.playing = true; setPlayIcons(); markPlaying(true); if (!raf) raf = requestAnimationFrame(loop); });
 audio.addEventListener('pause', () => { if (!P.on) return; P.playing = false; setPlayIcons(); });
 audio.addEventListener('playing', () => { P.errs = 0; plText(); });
 audio.addEventListener('waiting', () => { if (P.on) $('#plSub').textContent = 'Laden'; });
 audio.addEventListener('timeupdate', () => {
-  if (!P.on || !audio.duration) return;
-  if (P.whole) { if (document.hidden) follow(); $('#plProg').style.width = Math.min(100, audio.currentTime / audio.duration * 100) + '%'; return; }
-  $('#plProg').style.width = Math.min(100, (P.idx + audio.currentTime / audio.duration) / P.n * 100) + '%';
+  if (!P.on) return;
+  if (P.mode !== 'verse') { if (document.hidden) follow(); const c = surahClock(); if (c) $('#plProg').style.width = Math.max(0, Math.min(100, (audio.currentTime - c.o) / c.d * 100)) + '%'; return; }
+  if (audio.duration) $('#plProg').style.width = Math.min(100, (P.idx + audio.currentTime / audio.duration) / P.n * 100) + '%';
 });
 audio.addEventListener('ended', () => {
   if (!P.on) return;
-  if (P.rep) { audio.currentTime = P.whole ? span(P.idx)[0] + 0.02 : 0; audio.play().catch(() => {}); return; }
+  if (P.rep) { audio.currentTime = P.T && P.T[P.idx] ? P.T[P.idx][0] + 0.02 : 0; audio.play().catch(() => {}); return; }
   if (playEnd && ayahOf(P.idx) >= playEnd) { endRange(); return; }
-  if (!P.whole && P.idx + 1 < P.n) { playIdx(P.idx + 1); return; }
+  if (P.mode === 'verse' && P.idx + 1 < P.n) { playIdx(P.idx + 1); return; }
   const nx = P.s + 1;
   if (S.cont && nx <= 114) {
     if (!$('#v-koran').hidden && curSurah === P.s) { pendingVerse = 0; location.hash = 'soera-' + nx; }
@@ -1553,13 +1838,15 @@ audio.addEventListener('ended', () => {
 });
 audio.addEventListener('error', () => {
   if (!P.on || !audio.getAttribute('src')) return;
-  if (P.whole) {   // de doorlopende opname lukt niet: verder per vers
-    const v = ayahOf(P.idx), go = P.playing || !audio.paused;
-    P.whole = null; P.b = (P.s !== 1 && P.s !== 9) ? 1 : 0; P.n = META[P.s - 1][5] + P.b;
-    const i = Math.min(idxOf(v), P.n - 1);
-    if (go) playIdx(i); else cue(i);
+  const go = P.playing || !audio.paused;
+  if (P.mode === 'whole') {   // de opname van quran.com lukt niet: verzen naadloos achter elkaar, of per vers
+    const v = ayahOf(P.idx);
+    P.whole = null; P.b = stdB(P.s); P.n = META[P.s - 1][5] + P.b;
+    P.mode = canJoin() ? 'join' : 'verse'; P.T = P.mode === 'join' ? [] : null;
+    cue(Math.min(idxOf(v), P.n - 1), go);
     return;
   }
+  if (P.mode === 'join') { joinBroken = true; toVerse(go); return; }
   P.errs++;
   if (!navigator.onLine || P.errs >= 3) {
     P.playing = false; setPlayIcons();
@@ -1579,7 +1866,7 @@ $('#plPlay').addEventListener('click', () => {
 const step = d => {
   if (!P.on) return;
   const i = Math.max(0, Math.min(P.n - 1, P.idx + d));
-  if (P.playing) playIdx(i); else cue(i);
+  cue(i, P.playing);
 };
 $('#plPrev').addEventListener('click', () => step(-1));
 $('#plNext').addEventListener('click', () => step(1));
@@ -1588,7 +1875,7 @@ const RATES = [1, 1.25, 1.5, 0.75];
 const rateLabel = r => String(r).replace('.', ',') + '\u00d7';
 $('#plRate').textContent = rateLabel(S.rate);
 $('#plRate').addEventListener('click', e => { S.rate = RATES[(RATES.indexOf(S.rate) + 1) % RATES.length]; audio.defaultPlaybackRate = S.rate; audio.playbackRate = S.rate; saveS(); e.currentTarget.textContent = rateLabel(S.rate); });
-$('#plClose').addEventListener('click', () => { P.on = false; prepTok++; audio.pause(); audio.removeAttribute('src'); audio.load(); showPlayer(false); $$('.playing').forEach(x => x.classList.remove('playing')); P.s = 0; P.playing = false; P.whole = null; setPlayIcons(); });
+$('#plClose').addEventListener('click', () => { P.on = false; prepTok++; joinStop(); audio.pause(); audio.removeAttribute('src'); audio.load(); showPlayer(false); $$('.playing').forEach(x => x.classList.remove('playing')); P.s = 0; P.playing = false; P.whole = null; P.T = null; setPlayIcons(); });
 function setReciter(r) {
   if (!RECS[r] || r === S.reciter) return;
   S.reciter = r; saveS(); syncRecSel();
@@ -1603,12 +1890,16 @@ function media() {
     navigator.mediaSession.setActionHandler('nexttrack', () => step(1));
   } catch (e) {}
 }
+// de schuifbalk in Versfocus: de hele soera, zoals bij Sadiq
 function vclock() {
-  if (!P.on || !audio.duration || !isFinite(audio.duration)) return null;
-  if (P.whole) { const [a, b] = span(P.idx); return {t: Math.max(0, audio.currentTime - a), d: b - a, seek: f => { audio.currentTime = a + f * (b - a); }}; }
+  if (!P.on) return null;
+  const c = surahClock();
+  if (c) return {t: Math.max(0, Math.min(c.d, audio.currentTime - c.o)), d: c.d, seek: f => seekTo(c.o + f * c.d, c.st)};
+  if (P.mode !== 'verse' || !audio.duration || !isFinite(audio.duration)) return null;
   return {t: audio.currentTime, d: audio.duration, seek: f => { audio.currentTime = f * audio.duration; }};
 }
 
+try { if (localStorage.getItem('hikma-debug')) window.__hikma = {P, get J() { return J; }, vclock, tl: () => J && tl()}; } catch (e) {}
 // ---------- ronde 5: speler, versfocus, leesbalk, delen als afbeelding, meldingen ----------
 Object.assign(I, {
   pc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.3 8.9v6.2l4.9-3.1z"/></svg>',
@@ -1776,20 +2067,20 @@ async function shareImage(s, v, btn) {
     }
     const H = Math.max(1350, Math.round(body + 2 * pad + 80));
     c.width = W; c.height = H;
-    x.fillStyle = '#0E2219'; x.fillRect(0, 0, W, H);
+    x.fillStyle = cssVar('--bg') || '#0E2219'; x.fillRect(0, 0, W, H);
     let y = Math.max(pad, (H - 80 - body) / 2);
-    x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = '#E2C27A'; x.font = `600 34px ${uiF}`;
+    x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = cssVar('--gold') || '#E2C27A'; x.font = `600 34px ${uiF}`;
     x.fillText(`${m[1]} ${s}:${v}`, pad, y + 34); y += 44 + 52;
-    x.direction = 'rtl'; x.textAlign = 'right'; x.fillStyle = '#F1F4EE'; x.font = `${as}px ${arF}`;
+    x.direction = 'rtl'; x.textAlign = 'right'; x.fillStyle = cssVar('--ink') || '#F1F4EE'; x.font = `${as}px ${arF}`;
     for (const l of al) { x.fillText(l, W - pad, y + as * 1.35); y += as * 2; }
     if (tl.length) {
       y += 24; x.fillStyle = 'rgba(241,244,238,.14)'; x.fillRect(pad, y, W - 2 * pad, 2); y += 32;
-      x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = '#A5B8AB'; x.font = `400 26px ${uiF}`;
+      x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = cssVar('--muted') || '#A5B8AB'; x.font = `400 26px ${uiF}`;
       x.fillText(TRANS[S.trans][1], pad, y + 26); y += 40;
-      x.fillStyle = '#F1F4EE'; x.font = `400 ${ts}px ${uiF}`;
+      x.fillStyle = cssVar('--ink') || '#F1F4EE'; x.font = `400 ${ts}px ${uiF}`;
       for (const l of tl) { x.fillText(l, pad, y + ts * 1.1); y += ts * 1.5; }
     }
-    x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = '#A5B8AB'; x.font = `600 28px ${uiF}`;
+    x.direction = 'ltr'; x.textAlign = 'left'; x.fillStyle = cssVar('--muted') || '#A5B8AB'; x.font = `600 28px ${uiF}`;
     x.fillText('Hikma', pad, H - pad + 10);
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
     const name = `${m[1].replace(/[^A-Za-z0-9]+/g, '-')}-${s}-${v}.png`, file = new File([blob], name, {type: 'image/png'});
@@ -1887,6 +2178,27 @@ async function getAudio(url) {
   }
   return fetch(url, {mode: 'no-cors', credentials: 'omit'});
 }
+// haalt een versbestand één keer op, ook als de afspeler en het downloaden het tegelijk willen; met keep bewaart hij het
+const AFL = new Map();
+function grab(url, keep) {
+  let pr = AFL.get(url);
+  if (!pr) {
+    pr = (async () => {
+      const c = 'caches' in window ? await caches.open(AUD).catch(() => null) : null;
+      const hit = c ? await c.match(url, {ignoreVary: true}) : null;
+      if (hit && hit.type !== 'opaque') return hit.arrayBuffer();
+      const res = await getAudio(url);
+      if (res.type === 'opaque') { if (keep && c && !hit) await c.put(url, res); return null; }
+      if (!res.ok) throw new Error('status ' + res.status);
+      const buf = await res.arrayBuffer();
+      if (keep && c) await c.put(url, new Response(buf, {headers: {'content-type': 'audio/mpeg', 'content-length': String(buf.byteLength)}})).catch(() => {});
+      return buf;
+    })();
+    AFL.set(url, pr);
+    pr.then(() => AFL.delete(url), () => AFL.delete(url));
+  }
+  return pr;
+}
 async function dlRun() {
   if (dlCur || !dlQ.length || !navigator.onLine) return;
   dlCur = dlQ.shift();
@@ -1913,13 +2225,7 @@ async function dlRun() {
       while (i < urls.length) {
         const url = urls[i++];
         try {
-          if (!await cache.match(url, {ignoreVary: true})) {
-            const res = await getAudio(url);
-            if (res.type !== 'opaque' && !res.ok) throw new Error('status ' + res.status);
-            const b = res.type === 'opaque' ? 0 : +res.headers.get('content-length') || 0;
-            await cache.put(url, res);
-            bytes += b;
-          }
+          if (!await cache.match(url, {ignoreVary: true})) { const b = await grab(url, true); bytes += b ? b.byteLength : 0; }
           dlCur.got++;
         } catch (e) { fail++; }
         dlUi();
@@ -2129,6 +2435,7 @@ const PICK = {
   hlr: ['Zomernachten', () => HLRS, () => S.hlr, v => { S.hlr = v; changed(); }],
   madhab: ['Asr', () => ({shafi: ['Standaard', 'Maliki, Shafi\u2019i en Hanbali: schaduw even lang als het voorwerp.'], hanafi: ['Hanafi', 'Schaduw twee keer zo lang. Asr valt later.']}), () => S.madhab, v => { S.madhab = v; changed(); }],
   hadj: ['Islamitische datum', () => ({'-1': ['E\u00e9n dag later dan Saudi-Arabi\u00eb', 'Als jouw moskee de maand een dag later begint.'], '0': ['Umm al-Qura (Saudi-Arabi\u00eb)', 'Standaard.'], '1': ['E\u00e9n dag eerder', 'Als jouw moskee de maand een dag eerder begint.']}), () => String(+S.hijriAdj || 0), v => { S.hijriAdj = +v; cal = null; changed(); }],
+  theme: ['Thema', () => THEMES, () => themeOf(), v => { S.theme = v; saveS(); applyTheme(); cardKey = ''; tick(true); renderSettings(); }],
   script: ['Arabisch schrift', () => SCRIPTS, () => S.script, v => { S.script = v; saveS(); renderSettings(); }],
   trans: ['Vertaling', () => TRANS, () => S.trans, v => { S.trans = v; saveS(); renderSettings(); }]
 };
@@ -2137,7 +2444,7 @@ const srow = (k, label, val, info) => `<div class="srow"><button class="sbtn" da
 const sswitch = (id, label, on, info) => `<div class="srow"><label class="sbtn"><span class="sl">${esc(label)}</span><input type="checkbox" role="switch" id="${id}"${on ? ' checked' : ''}></label>${info ? `<button class="ibtn" data-info="${info}" aria-label="Uitleg: ${esc(label)}">${I.info}</button>` : ''}</div>`;
 function renderSettings() {
   const calc = S.source === 'calc', adjN = KEYS.filter(k => +S.adj[k]).length;
-  $('#setList').innerHTML = `<h2 class="sh">Gebedstijden</h2><div class="sgroup">
+  $('#setList').innerHTML = `<h2 class="sh">Weergave</h2><div class="sgroup">${srow('theme', 'Thema', pv('theme'))}</div><h2 class="sh">Gebedstijden</h2><div class="sgroup">
       ${srow('src', 'Bron', calc ? 'Zelf berekenen' : 'Moskee El Oumma')}
       ${calc ? srow('city', 'Plaats', pv('city')) + srow('method', 'Rekenmethode', pv('method'), 'method') + srow('hlr', 'Zomernachten', pv('hlr'), 'hlr') + srow('madhab', 'Asr', pv('madhab'), 'madhab') : sswitch('iqama', 'Iqama tonen', S.iqama, 'iqama')}
       ${srow('adj', 'Minuten bijstellen', adjN ? `${adjN} ${adjN === 1 ? 'tijd' : 'tijden'} aangepast` : 'Geen')}</div>
@@ -2148,13 +2455,13 @@ function renderSettings() {
     <h2 class="sh">Kalender</h2><div class="sgroup">${srow('hadj', 'Islamitische datum', {'-1': 'Dag later', '0': 'Umm al-Qura', '1': 'Dag eerder'}[String(+S.hijriAdj || 0)], 'hadj')}</div>
     <h2 class="sh">Over Hikma</h2><div class="sgroup">
       ${srow('privacy', 'Privacy', '')}${srow('bronnen', 'Bronnen en licenties', '')}
-      <div class="srow"><span class="sbtn"><span class="sl">Versie</span><span class="val">17 december 2026</span></span></div></div>
+      <div class="srow"><span class="sbtn"><span class="sl">Versie</span><span class="val">20 december 2026</span></span></div></div>
     <div class="sgroup"><button class="sbtn danger" id="wipe">Mijn gegevens wissen</button></div>`;
 }
 function changed() { cache.clear(); saveS(); today = null; tick(true); renderSettings(); }
 function pickSheet(k) {
   const [title, opts, get] = PICK[k], o = opts(), cur = get();
-  const body = radioHtml('o-pick', o, cur);
+  const body = k === 'theme' ? themeChoices(cur) : radioHtml('o-pick', o, cur);
   openSheet(title, `<div class="choice">${body}</div>`, 'pick:' + k);
 }
 function recSheet() {
@@ -2252,7 +2559,11 @@ function route() {
   if (prev !== v) window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-if (SITE && 'serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (SITE && 'serviceWorker' in navigator && window.isSecureContext) {
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && performance.now() < 15000 && !P.playing) location.reload(); });
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(true); });
 tick(true);
 route();
@@ -2523,6 +2834,39 @@ body:not(.reading) .player{bottom:calc(86px + env(safe-area-inset-bottom))}
 #pDl{margin:12px 2px 0}
 #pDl:empty{display:none}
 .dl-all{margin-top:16px}
+/* thema's: donkerder en rustiger. 'groen' staat hierboven */
+:root[data-theme=nacht]{--bg:#09140F;--surface:#0F1C16;--raised:#15241C;--line:rgba(232,238,233,.075);--ink:#E8EEE9;--muted:#90A197;--gold:#CDB37C;--on-gold:#141A0F;--tint:rgba(205,179,124,.13);--warn:#D9987E;--glass:rgba(2,8,6,.55);--scrim:rgba(2,7,5,.68)}
+:root[data-theme=inkt]{--bg:#081012;--surface:#0E191C;--raised:#132126;--line:rgba(226,236,238,.075);--ink:#E4ECEE;--muted:#8D9FA4;--gold:#C9B68C;--on-gold:#161811;--tint:rgba(201,182,140,.13);--warn:#D79A86;--glass:rgba(2,7,9,.55);--scrim:rgba(2,6,8,.68)}
+:root[data-theme=steen]{--bg:#0E0F0C;--surface:#161712;--raised:#1D1F19;--line:rgba(236,234,224,.075);--ink:#ECEAE1;--muted:#9C998C;--gold:#C2A870;--on-gold:#17150D;--tint:rgba(194,168,112,.13);--warn:#D8987F;--glass:rgba(6,6,4,.55);--scrim:rgba(5,5,4,.68)}
+:root[data-theme=zwart]{--bg:#030504;--surface:#0B0E0C;--raised:#121613;--line:rgba(230,234,231,.07);--ink:#E3E7E4;--muted:#848C87;--gold:#A9BEAF;--on-gold:#0B0F0C;--tint:rgba(169,190,175,.12);--warn:#C99482;--glass:rgba(0,0,0,.6);--scrim:rgba(0,0,0,.72)}
+.tsw{flex:none;width:44px;height:44px;border-radius:12px;background:var(--a);border:1px solid rgba(255,255,255,.08);display:grid;place-items:end start;padding:6px;box-sizing:border-box;margin-inline-end:4px}
+.tsw i{display:block;width:22px;height:14px;border-radius:5px;background:var(--b);box-shadow:inset 0 -4px 0 var(--c)}
+.choice label:has(.tsw){align-items:center}
+/* het menu bij een vers: acties in een rij, daaronder de tafsir */
+#sheet .card.tall{height:88vh}
+.vacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:2px;margin:2px -6px 4px}
+.vact{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px 8px;border:0;border-radius:14px;background:none;color:var(--muted);font:500 12px/1.2 var(--ui);text-align:center}
+.vact svg{width:22px;height:22px;padding:11px;box-sizing:content-box;border-radius:50%;background:var(--surface);color:var(--gold)}
+.vact:active svg{background:var(--tint)}
+.taf{border-top:1px solid var(--line);margin-top:6px}
+.taf-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 10px}
+.sheet .taf-h h3{margin:0;font-size:15px;color:var(--ink)}
+.seg{display:inline-flex;flex:none;background:var(--surface);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);font:600 13px/1 var(--ui);padding:8px 12px;min-height:34px;border-radius:999px}
+.seg button[lang=ar]{font-family:var(--ar);font-size:15px;font-weight:400}
+.seg button[aria-pressed=true]{background:var(--tint);color:var(--ink)}
+.taf-st{color:var(--muted);font-size:15px;line-height:1.5}
+.taf-st .btn{margin-top:12px;display:flex}
+.taf-rng{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.taf-txt{font-size:16.5px;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.taf-txt p{margin:0 0 14px}
+.taf-txt h4{font:600 15px/1.4 var(--ui);color:var(--gold);margin:22px 0 8px}
+.taf-txt .tar,.taf-txt[lang=ar]{font-family:var(--ar);font-size:21px;line-height:1.95;text-align:right}
+.taf-txt .tar{display:block;margin:6px 0}
+.taf-txt span.tar{display:inline}
+.taf-txt[lang=ar] h4{font-family:var(--ar);font-size:20px}
+.taf-nav{display:flex;justify-content:space-between;gap:12px;margin:20px 0 4px}
+.taf-nav .btn{background:var(--surface)}
 </style>
 </body>
 </html>

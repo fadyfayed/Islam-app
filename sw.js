@@ -1,5 +1,5 @@
 // Bewaart Hikma op de telefoon, zodat hij ook zonder internet opent. Gedownloade soera's spelen ook offline.
-const V = 'islam-app-a4f81e6bf4';
+const V = 'islam-app-34dfe9ae75';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2', 'fonts/figtree-latin-700-normal.woff2',
   'fonts/amiri-quran-arabic-400-normal.woff2', 'data/quran-ar.json', 'data/quran-nl.json'];
