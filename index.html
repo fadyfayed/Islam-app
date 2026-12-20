@@ -1074,7 +1074,7 @@ $('#dotd').addEventListener('click', e => { pendingDua = e.currentTarget.dataset
 let lastFocus = null, sheetMode = '';
 function openSheet(title, html, mode = '') {
   sheetMode = mode;
-  $('#sheet .card').classList.toggle('tall', mode.startsWith('verse:'));
+  $('#sheet .card').classList.toggle('tall', mode.startsWith('tafsir:'));
   lastFocus = document.activeElement;
   $('#sheetTitle').textContent = title;
   $('#sheetBody').innerHTML = html;
@@ -1377,13 +1377,22 @@ function toggleMark(s, v) {
   }
 }
 // ---------- Koran: wat je met een vers kunt doen ----------
-// Tik op de drie puntjes: bovenin wat je met het vers kunt doen, daaronder meteen de tafsir van Ibn Kathir
+// Tik op de drie puntjes: wat je met het vers kunt doen, met de tafsir als eerste keuze
 function verseSheet(v) {
   const s = curSurah, m = META[s - 1], mk = marks.some(x => x.s === s && x.v === v);
-  const b = (act, ic, label) => `<button class="vact" data-act="${act}">${ic}<span>${label}</span></button>`;
-  openSheet(`${m[1]} ${s}:${v}`, `<div class="vacts">
-    ${hasAudio(s) ? b('play', I.pc, 'Afspelen') : ''}${b('bm', mk ? I.bm : I.bmo, mk ? 'Bewaard' : 'Bewaren')}${b('img', I.share, 'Afbeelding')}${b('copy', I.copy, 'Kopi\u00ebren')}${canShare() ? b('share', I.txt, 'Tekst delen') : ''}${b('here', I.flag, 'Hier verder')}</div>
-    <section class="taf" id="taf" aria-live="polite"></section>`, 'verse:' + v);
+  openSheet(`${m[1]} ${s}:${v}`, `<div class="acts">
+    <button class="act" data-act="taf">${I.txt}<span>Tafsir van Ibn Kathir</span></button>
+    ${hasAudio(s) ? `<button class="act" data-act="play">${I.pc}<span>Afspelen vanaf hier</span></button>` : ''}
+    <button class="act" data-act="bm">${mk ? I.bm : I.bmo}<span>${mk ? 'Bladwijzer weghalen' : 'Bladwijzer toevoegen'}</span></button>
+    <button class="act" data-act="img">${I.share}<span>Deel als afbeelding</span></button>
+    <button class="act" data-act="copy">${I.copy}<span>Tekst kopi\u00ebren</span></button>
+    ${canShare() ? `<button class="act" data-act="share">${I.txt}<span>Deel als tekst</span></button>` : ''}
+    <button class="act" data-act="here">${I.flag}<span>Hier verder lezen</span></button></div>`, 'verse:' + v);
+}
+function tafsirSheet(v) {
+  const s = curSurah, m = META[s - 1];
+  openSheet(`${m[1]} ${s}:${v}`, '<section class="taf" id="taf" aria-live="polite"></section>', 'tafsir:' + v);
+  $('#sheet .card').scrollTop = 0;
   tafShow(s, v);
 }
 // ---------- Tafsir van Ibn Kathir, via de quran.com-API ----------
@@ -1461,13 +1470,13 @@ async function tafShow(s, v) {
   box.append(rng, txt, nav, src);
 }
 $('#sheetBody').addEventListener('click', e => {
-  if (!sheetMode.startsWith('verse:')) return;
+  if (!sheetMode.startsWith('tafsir:')) return;
   const l = e.target.closest('[data-taf]');
-  if (l) { S.taf = l.dataset.taf; saveS(); tafShow(curSurah, +sheetMode.slice(6)); return; }
+  if (l) { S.taf = l.dataset.taf; saveS(); tafShow(curSurah, +sheetMode.slice(7)); return; }
   const g = e.target.closest('[data-tafgo]');
   if (!g) return;
-  if (g.dataset.tafgo === 'retry') tafShow(curSurah, +sheetMode.slice(6));
-  else { verseSheet(+g.dataset.tafgo); $('#sheet .card').scrollTop = 0; }
+  if (g.dataset.tafgo === 'retry') tafShow(curSurah, +sheetMode.slice(7));
+  else tafsirSheet(+g.dataset.tafgo);
 });
 $('#qBody').addEventListener('click', e => {
   const mv = e.target.closest('.mv');
@@ -1494,7 +1503,8 @@ $('#sheetBody').addEventListener('click', e => {
     $$('.ayah.cur').forEach(x => x.classList.remove('cur'));
     if (el && el.classList.contains('ayah')) el.classList.add('cur');
     closeSheet();
-  } else if (act === 'play') { closeSheet(); startPlay(s, v, 0); }
+  } else if (act === 'taf') tafsirSheet(v);
+  else if (act === 'play') { closeSheet(); startPlay(s, v, 0); }
   else if (act === 'bm') { toggleMark(s, v); closeSheet(); }
   else if (act === 'img') { closeSheet(); shareImage(s, v); }
   else if (act === 'share') { navigator.share({text: verseText(s, v)}).catch(() => {}); closeSheet(); }
@@ -2848,7 +2858,7 @@ body:not(.reading) .player{bottom:calc(86px + env(safe-area-inset-bottom))}
 .vact{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 2px 8px;border:0;border-radius:14px;background:none;color:var(--muted);font:500 12px/1.2 var(--ui);text-align:center}
 .vact svg{width:22px;height:22px;padding:11px;box-sizing:content-box;border-radius:50%;background:var(--surface);color:var(--gold)}
 .vact:active svg{background:var(--tint)}
-.taf{border-top:1px solid var(--line);margin-top:6px}
+.taf{margin-top:-6px}
 .taf-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 10px}
 .sheet .taf-h h3{margin:0;font-size:15px;color:var(--ink)}
 .seg{display:inline-flex;flex:none;background:var(--surface);border-radius:999px;padding:3px}
